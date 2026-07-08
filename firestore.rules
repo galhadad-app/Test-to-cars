@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /businesses/{businessId}/orders/{orderId} {
+      allow read: if true;
+      allow create: if businessId == 'shinua';
+      allow update: if businessId == 'shinua';
+      allow delete: if businessId == 'shinua';
+    }
+
+    match /businesses/{businessId}/messageRequests/{requestId} {
+      allow read: if businessId == 'shinua';
+      allow create: if businessId == 'shinua';
+      allow update: if businessId == 'shinua';
+      allow delete: if businessId == 'shinua';
+    }
+
+    match /businesses/{businessId}/whatsappConversations/{conversationId} {
+      allow read: if businessId == 'shinua';
+      allow create: if businessId == 'shinua';
+      allow update: if businessId == 'shinua';
+      allow delete: if businessId == 'shinua';
+
+      match /messages/{messageId} {
+        allow read: if businessId == 'shinua';
+        allow create: if businessId == 'shinua';
+        allow update: if businessId == 'shinua';
+        allow delete: if businessId == 'shinua';
+      }
+
+      match /statusEvents/{eventId} {
+        allow read: if businessId == 'shinua';
+        allow create: if businessId == 'shinua';
+        allow update: if businessId == 'shinua';
+        allow delete: if businessId == 'shinua';
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

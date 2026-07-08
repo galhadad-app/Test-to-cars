@@ -1,0 +1,16 @@
+cd /d "G:\my projects\shinua"
+firebase deploy --only hosting
+
+
+
+להעלות את קובץ הניהול המעודכן ל־Firebase Hosting, תריץ מהתיקייה של הפרויקט:
+
+firebase deploy --only hosting
+
+אם שינית גם Functions:
+
+firebase deploy --only functions
+
+ואם שינית גם Hosting וגם Functions:
+
+firebase deploy

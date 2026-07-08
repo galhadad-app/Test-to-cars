@@ -1,0 +1,4835 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef8fb" />
+  <title>שינוע רכבים לטסט</title>
+  <style>
+    :root{
+      --bg:#07131d;
+      --text:#f8fbff;
+      --muted:rgba(248,251,255,.72);
+      --soft:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.13);
+      --glass2:rgba(255,255,255,.2);
+      --line:rgba(255,255,255,.18);
+      --accent:#7ce8d4;
+      --accent2:#9ec8ff;
+      --gold:#d9c18b;
+      --danger:#ff837f;
+      --ok:#4fe59b;
+      --shadow:0 24px 80px rgba(0,0,0,.36);
+      --radius:28px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);touch-action:manipulation}
+    button,input,textarea{font:inherit}
+    button{border:0;cursor:pointer;color:inherit}
+    .app{height:100%;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 0%,rgba(124,232,212,.28),transparent 33%),radial-gradient(circle at 85% 15%,rgba(158,200,255,.22),transparent 30%),#07131d}
+    .video-bg{position:absolute;inset:0;background:url('background.jpg') center center/cover no-repeat;animation:none;filter:none}
+    .video-bg:after{display:none}
+    @keyframes cinema{0%{transform:none}100%{transform:none}}
+    .home{height:100%;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:180px 26px 26px;text-align:center}
+    .home-inner{width:min(100%,430px);animation:floatIn .8s ease both}
+    @keyframes floatIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .brand-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.09);backdrop-filter:blur(18px);color:rgba(255,255,255,.82);font-size:13px;margin-bottom:18px}
+    .brand-dot{width:8px;height:8px;border-radius:99px;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+    h1{font-size:clamp(35px,9vw,48px);line-height:1.05;margin:0 0 10px;font-weight:850;letter-spacing:-.04em;text-shadow:0 8px 34px rgba(0,0,0,.45)}
+    .subtitle{margin:0 auto 30px;color:var(--muted);font-size:17px;line-height:1.5;max-width:330px}
+    .plate-wrap{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(22px)}
+    .plate-label{font-size:13px;color:rgba(255,255,255,.72);margin-bottom:10px;text-align:right;padding-inline:6px}
+    .plate{display:flex;align-items:center;direction:ltr;height:66px;border-radius:18px;background:linear-gradient(#fff8d8,#f4eaa9);box-shadow:inset 0 0 0 3px rgba(13,35,55,.86),0 18px 42px rgba(0,0,0,.22);overflow:hidden}
+    .il{height:100%;width:44px;background:#1456ad;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:800;line-height:1;font-size:13px;letter-spacing:.02em;flex:0 0 44px}
+    .il small{font-size:8px;margin-top:3px;opacity:.9}
+    #plateInput{min-width:0;width:100%;height:100%;border:0;background:transparent;text-align:center;font-size:clamp(30px,8vw,40px);font-weight:900;letter-spacing:.04em;color:#111;outline:0;padding:0 10px;text-transform:uppercase;direction:ltr}
+    .cta{
+      width:50%;
+      max-width:82%;
+      height:64px;
+      margin:18px auto 0;
+      display:block;
+      border-radius:999px;
+      background:linear-gradient(135deg,#22c7b6 0%,#35c0c1 48%,#64aef5 100%);
+      color:#ffffff;
+      font-weight:900;
+      font-size:19px;
+      letter-spacing:-.01em;
+      box-shadow:
+        0 22px 42px rgba(33,199,177,.24),
+        0 12px 30px rgba(105,174,247,.18),
+        inset 0 1px 0 rgba(255,255,255,.28);
+      transform:translateY(10px);
+      opacity:0;
+      pointer-events:none;
+      transition:.35s ease;
+    }
+    .cta.show{transform:translateY(0);opacity:1;pointer-events:auto}
+
+    .cta:disabled,.btn:disabled{opacity:.72;cursor:wait;filter:saturate(.85);}
+    .modal-shell{position:absolute;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;background:rgba(2,7,13,.42);backdrop-filter:blur(14px);padding:14px}
+    .modal-shell.active{display:flex;animation:fade .25s ease both}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    .modal{width:min(100%,460px);max-height:88vh;overflow:auto;border-radius:32px;background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow);backdrop-filter:blur(26px);padding:20px;animation:sheet .38s cubic-bezier(.2,.9,.2,1) both;color:#fff}
+    @keyframes sheet{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .progress{height:5px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden;margin-bottom:18px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:.4s ease}
+    .modal h2{font-size:25px;margin:0 0 16px;letter-spacing:-.03em;text-align:center}.hint{margin:-5px 0 17px;color:rgba(255,255,255,.68);font-size:14px;line-height:1.45;text-align:center}
+    .vehicle-card,.summary-card{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.1);border-radius:24px;padding:16px;margin-bottom:16px}.car-icon{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,232,212,.24),rgba(158,200,255,.18));font-size:30px;margin-bottom:12px}
+    .grid{display:grid;gap:10px}.info-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}.info-row:last-child{border-bottom:0}.info-row span{color:rgba(255,255,255,.64);font-size:14px}.info-row b{font-size:15px;text-align:left;direction:rtl}
+    .actions{display:grid;gap:10px}.btn{height:56px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-weight:800;font-size:15px;transition:.2s ease}.btn:active{transform:scale(.98)}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04141d}.btn.danger{background:rgba(255,131,127,.14);border-color:rgba(255,131,127,.32);color:#ffd5d3}.btn.active{outline:2px solid rgba(124,232,212,.75);background:rgba(124,232,212,.18)}
+    .option{display:flex;align-items:center;gap:13px;min-height:72px;padding:14px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);text-align:right}.option i{width:36px;height:36px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal;font-size:21px}.option strong{display:block;font-size:16px}.option small{display:block;color:rgba(255,255,255,.62);margin-top:4px}
+    .fields{display:grid;gap:10px;margin:12px 0}.field{height:54px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.1);border-radius:17px;color:#fff;outline:0;padding:0 15px;text-align:right}.field::placeholder,textarea::placeholder{color:rgba(255,255,255,.48)}textarea.field{height:84px;padding-top:14px;resize:none}
+    .calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;direction:ltr}.calendar-head .month-title{direction:rtl}.month-title{font-weight:850}.navbtn{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.12)}.week,.days{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;text-align:center}.week{color:rgba(255,255,255,.55);font-size:12px;margin-bottom:8px}.day{
+      width:44px;
+      height:44px;
+      margin:auto;
+      border-radius:999px;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      font-weight:850;
+      border:0;
+      box-shadow:none;
+    }
+    .day.disabled{opacity:.25}
+    .day.selected{
+      background:#102033;
+      color:#fff;
+    }
+    .slots,.payments{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.slot,.pay{height:58px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-weight:850}.slot.active,.pay.active{background:linear-gradient(135deg,rgba(124,232,212,.3),rgba(158,200,255,.22));border-color:rgba(124,232,212,.7)}
+    .upload{position:relative;display:flex;align-items:center;gap:13px;min-height:74px;padding:14px;border-radius:21px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.28);overflow:hidden}.upload input{position:absolute;inset:0;opacity:0}.upload .uicon{width:44px;height:44px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center}.upload.done{border-style:solid;border-color:rgba(79,229,155,.65);background:rgba(79,229,155,.13)}.upload.done .uicon{background:rgba(79,229,155,.22)}.upload small{color:rgba(255,255,255,.58)}
+    .success-screen{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 18%,rgba(79,229,155,.24),transparent 35%),linear-gradient(180deg,#07131d,#091927)}.success-screen.active{display:flex}.check{width:94px;height:94px;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;background:rgba(79,229,155,.16);border:1px solid rgba(79,229,155,.45);font-size:46px;color:var(--ok);box-shadow:0 0 48px rgba(79,229,155,.2);animation:pulse 2s ease infinite}@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 70px rgba(79,229,155,.32)}}
+    .success-screen h2{font-size:31px;margin:0 0 10px}.success-screen p{color:rgba(255,255,255,.7);margin:0 0 22px}.success-card{width:min(100%,420px);margin:auto}.hidden{display:none!important}
+
+
+    /* License plate imported from clean plate file */
+    .home-inner{
+      width:min(92vw,560px) !important;
+      margin-top:0 !important;
+    }
+    .plate-wrap{
+      width:min(92vw,560px) !important;
+      background:transparent !important;
+      border:none !important;
+      box-shadow:none !important;
+      padding:0 !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      gap:12px !important;
+      position:relative !important;
+    }
+    .plate-wrap:before{display:none !important;
+      content:"" !important;
+      position:absolute !important;
+      inset:-10px !important;
+      padding:0 !important;
+      border-radius:24px !important;
+      border:3px solid #2c3036 !important;
+      background:transparent !important;
+      opacity:1 !important;
+      pointer-events:none !important;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.18),
+        0 6px 12px rgba(0,0,0,.28) !important;
+    }
+    .plate-wrap:after{
+      content:"IL";
+      position:relative;
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      background:linear-gradient(180deg,#1b78df 0%,#0956bd 100%);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:900;
+      font-size:20px;
+      line-height:1;
+      letter-spacing:.2px;
+      box-shadow:inset -2px 0 0 rgba(0,0,0,.16), inset 0 0 0 1px rgba(255,255,255,.14);
+      z-index:2;
+    }
+    .plate-label{display:none !important;}
+    .plate-input,
+    #plateInput.plate-input{
+      position:relative !important;
+      width:300px !important;
+      height:74px !important;
+      left:auto !important;
+      right:auto !important;
+      background:linear-gradient(180deg,#f8e6b0 0%,#efcf78 100%) !important;
+      border-radius:24px !important;
+      box-shadow:0 22px 40px rgba(0,0,0,.16),0 6px 0 rgba(215,185,96,.85),inset 0 1px 0 rgba(255,255,255,.55) !important;
+      color:#111 !important;
+      font-size:42px !important;
+      font-weight:900 !important;
+      line-height:74px !important;
+      text-align:center !important;
+      border:0 !important;
+      outline:0 !important;
+    }
+    .plate-input::placeholder,
+    #plateInput.plate-input::placeholder{
+      color:rgba(0,0,0,.88) !important;
+      opacity:1 !important;
+      font-size:0.65em !important;
+      font-weight:700 !important;
+      letter-spacing:0 !important;
+      transform:translateY(-4px) !important;
+    }
+    .plate-input:focus,
+    #plateInput.plate-input:focus{
+      outline:none !important;
+      filter:drop-shadow(0 0 10px rgba(255,216,74,.35));
+    }
+    @media (max-width:390px){
+      .plate-wrap{width:96vw !important;height:104px !important;border-width:4px !important;}
+      .plate-wrap:after{width:58px;font-size:10.5px;}
+      .plate-input,#plateInput.plate-input{left:66px !important;right:8px !important;top:5px !important;bottom:5px !important;font-size:clamp(39px,11.2vw,46px) !important;letter-spacing:-.8px !important;line-height:94px !important;}
+    }
+
+
+    /* Vehicle confirmation popup - simple clean details */
+    .modal-shell{align-items:center !important;}
+    .modal{max-height:92vh;}
+    .vehicle-card.premium-vehicle{
+      position:relative;
+      overflow:hidden;
+      padding:18px !important;
+      border-radius:28px !important;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(124,232,212,.12), transparent 34%),
+        linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.065)) !important;
+      border:1px solid rgba(255,255,255,.18) !important;
+      box-shadow:0 20px 58px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12) !important;
+    }
+    .mini-plate{
+      position:relative;
+      direction:ltr;
+      height:48px;
+      border-radius:12px;
+      border:3px solid #11151a;
+      background:linear-gradient(180deg,#ffd84a 0%,#f5bd22 55%,#dfa011 100%);
+      color:#08090b;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 12px 0 46px;
+      margin:0 0 14px;
+      font-family:Arial Black, Impact, system-ui, sans-serif;
+      font-size:23px;
+      font-weight:950;
+      letter-spacing:.02em;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 12px 24px rgba(0,0,0,.17);
+    }
+    .mini-plate:before{
+      content:"🇮🇱";
+      position:absolute;
+      left:0;
+      top:0;
+      bottom:0;
+      width:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:linear-gradient(180deg,#1b78df 0%,#0956bd 100%);
+      color:#fff;
+      font-size:18px;
+      line-height:1;
+      border-radius:8px 0 0 8px;
+      font-family:system-ui, sans-serif;
+      letter-spacing:0;
+    }
+    .vehicle-minimal-details{
+      margin:12px 0 0;
+      text-align:center;
+    }
+    .vehicle-main-line{
+      font-size:23px;
+      line-height:1.18;
+      font-weight:900;
+      letter-spacing:-.035em;
+      color:#fff;
+    }
+    .vehicle-model-line{
+      font-size:28px;
+      line-height:1.14;
+      font-weight:950;
+      letter-spacing:.01em;
+      color:#102033;
+      direction:ltr;
+      font-family:Arial Black, Impact, system-ui, sans-serif;
+    }
+    .vehicle-make-year-line{
+      margin-top:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      color:rgba(16,32,51,.72);
+      font-size:16px;
+      font-weight:800;
+      line-height:1.25;
+      flex-wrap:wrap;
+    }
+    .vehicle-make-year-line .dot{
+      color:rgba(16,32,51,.5);
+      font-weight:900;
+    }
+
+    .vehicle-license-line{
+      margin:8px auto 0;
+      color:rgba(255,255,255,.66);
+      font-size:13px;
+      font-weight:700;
+      text-align:center;
+      line-height:1.35;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+    .vehicle-license-date{
+      direction:ltr;
+      font-weight:900;
+      letter-spacing:.01em;
+    }
+    .vehicle-license-date.valid{color:#68f0b5;}
+    .vehicle-license-date.invalid{color:#ff8a91;}
+
+    .vehicle-booking-info{
+      margin:14px auto 0;
+      padding:12px 13px;
+      border-radius:16px;
+      background:rgba(75,163,255,.09);
+      border:1px solid rgba(75,163,255,.16);
+      color:rgba(16,32,51,.66);
+      font-size:14px;
+      font-weight:750;
+      line-height:1.55;
+      text-align:center;
+    }
+    .calendar-limit-note{
+      margin:-4px 0 16px;
+      padding:10px 12px;
+      border-radius:16px;
+      background:#f1f8ff;
+      border:1px solid #dcebfa;
+      color:#287bd8;
+      font-size:14px;
+      font-weight:850;
+      line-height:1.45;
+      text-align:center;
+    }
+    .day.disabled{
+      cursor:not-allowed!important;
+      color:rgba(16,32,51,.28)!important;
+      background:#f6f8f9!important;
+    }
+    @media (max-width:390px){
+      .mini-plate{font-size:21px;height:46px;}
+      .vehicle-main-line{font-size:21px;}
+      .vehicle-note{font-size:11.5px;}
+    }
+
+  
+/* Day mode only override */
+    :root{
+      --bg:#eef8fb;
+      --text:#102033;
+      --muted:rgba(16,32,51,.68);
+      --soft:rgba(16,32,51,.08);
+      --glass:rgba(255,255,255,.72);
+      --glass2:rgba(255,255,255,.9);
+      --line:rgba(16,32,51,.13);
+      --accent:#21c7b1;
+      --accent2:#69aef7;
+      --gold:#c7a14f;
+      --danger:#d94e4e;
+      --ok:#19a96c;
+      --shadow:0 24px 70px rgba(30,65,90,.18);
+    }
+    html,body{background:#eef8fb;color:var(--text);}
+    .app{
+      background:
+        radial-gradient(circle at 18% 0%, rgba(33,199,177,.22), transparent 34%),
+        radial-gradient(circle at 84% 12%, rgba(105,174,247,.20), transparent 32%),
+        linear-gradient(180deg,#f7fcff 0%,#eaf7f9 100%) !important;
+      color:var(--text) !important;
+    }
+    .video-bg{background:url('background.jpg') center center/cover no-repeat !important;filter:none !important;opacity:1 !important;}
+    .video-bg:after{display:none !important;}
+    .brand-pill{
+      background:rgba(255,255,255,.74) !important;
+      border-color:rgba(16,32,51,.14) !important;
+      color:rgba(16,32,51,.76) !important;
+      box-shadow:0 12px 34px rgba(30,65,90,.10);
+    }
+    h1{color:#102033 !important;text-shadow:0 8px 28px rgba(255,255,255,.78),0 10px 34px rgba(30,65,90,.10) !important;}
+    .subtitle{color:rgba(16,32,51,.68) !important;}
+    .btn.primary,.day.selected{
+      background:linear-gradient(135deg,var(--accent),var(--accent2)) !important;
+      color:#ffffff !important;
+      box-shadow:0 18px 44px rgba(33,199,177,.22) !important;
+    }
+    .cta{
+      background:linear-gradient(135deg,#22c7b6 0%,#35c0c1 48%,#64aef5 100%) !important;
+      color:#ffffff !important;
+      box-shadow:
+        0 22px 42px rgba(33,199,177,.24),
+        0 12px 30px rgba(105,174,247,.18),
+        inset 0 1px 0 rgba(255,255,255,.28) !important;
+    }
+    .modal-shell{background:rgba(238,248,251,.52) !important;backdrop-filter:blur(14px) !important;}
+    .modal{
+      background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(244,251,253,.90)) !important;
+      border:1px solid rgba(16,32,51,.12) !important;
+      color:#102033 !important;
+      box-shadow:0 28px 80px rgba(30,65,90,.22) !important;
+    }
+    .progress{background:rgba(16,32,51,.08) !important;}
+    .hint{color:rgba(16,32,51,.62) !important;}
+    .vehicle-card,.summary-card,.option,.field,.slot,.pay,.upload,.btn{
+      background:rgba(255,255,255,.78) !important;
+      border-color:rgba(16,32,51,.12) !important;
+      color:#102033 !important;
+      box-shadow:0 10px 28px rgba(30,65,90,.08);
+    }
+    .vehicle-card.premium-vehicle{
+      background:
+        radial-gradient(circle at 88% 12%, rgba(33,199,177,.12), transparent 34%),
+        linear-gradient(150deg, rgba(255,255,255,.95), rgba(244,251,253,.88)) !important;
+      border-color:rgba(16,32,51,.12) !important;
+      box-shadow:0 20px 58px rgba(30,65,90,.14), inset 0 1px 0 rgba(255,255,255,.72) !important;
+    }
+    .vehicle-main-line{color:#102033 !important;}
+    .vehicle-license-line,.info-row span,.option small,.upload small{color:rgba(16,32,51,.62) !important;}
+    .info-row{border-bottom-color:rgba(16,32,51,.08) !important;}
+    .field::placeholder,textarea::placeholder{color:rgba(16,32,51,.42) !important;}
+    .option i,.upload .uicon,.car-icon{background:rgba(33,199,177,.10) !important;color:#102033 !important;}
+    .week{color:rgba(16,32,51,.48) !important;}
+    .day{background:rgba(255,255,255,.82) !important;color:#102033 !important;border:1px solid rgba(16,32,51,.08);}
+    .day.selected{color:#fff !important;}
+    .slot.active,.pay.active,.btn.active{background:rgba(33,199,177,.14) !important;border-color:rgba(33,199,177,.55) !important;}
+    .btn.danger{background:rgba(217,78,78,.10) !important;border-color:rgba(217,78,78,.24) !important;color:#b73535 !important;}
+    .upload.done{border-color:rgba(25,169,108,.52) !important;background:rgba(25,169,108,.10) !important;}
+    .success-screen{
+      background:radial-gradient(circle at 50% 18%,rgba(25,169,108,.17),transparent 35%),linear-gradient(180deg,#f7fcff,#eaf7f9) !important;
+      color:#102033 !important;
+    }
+    .success-screen p{color:rgba(16,32,51,.64) !important;}
+    .check{background:rgba(25,169,108,.12) !important;border-color:rgba(25,169,108,.35) !important;color:var(--ok) !important;}
+
+    .pac-container{z-index:99999 !important;direction:rtl;text-align:right;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
+    .pac-item{text-align:right;padding:9px 12px;}
+
+
+.logo-top{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  display:flex;
+  justify-content:center;
+}
+.logo-top img{
+  max-width:100px;
+  width:100%;
+  height:auto;
+  display:block;
+}
+.logo-spacer{
+  display:flex;
+  justify-content:center;
+  margin:0 auto 18px;
+  visibility:hidden;
+  pointer-events:none;
+}
+.logo-spacer img{
+  max-width:180px;
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+
+    .inline-address-search{display:none;width:100%;margin-top:8px;border:0;background:transparent;color:#102033;outline:0;font-weight:700;font-size:15px;text-align:right;padding:0;}
+    .inline-address-search::placeholder{color:rgba(16,32,51,.42);}
+    .address-search-option.searching .inline-address-search{display:block;}
+    .address-search-option.searching strong{display:none;}
+
+    /* Compact time tag picker */
+    .time-date-label{
+      margin:-8px 0 22px;
+      text-align:center;
+      color:rgba(16,32,51,.62);
+      font-size:16px;
+      font-weight:800;
+      line-height:1.3;
+    }
+    .time-tags{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:12px;
+      margin:0 auto 24px;
+      max-width:360px;
+      direction:ltr;
+    }
+    .time-tag{
+      min-width:108px;
+      height:52px;
+      border-radius:999px;
+      border:1px solid rgba(16,32,51,.12);
+      background:rgba(255,255,255,.86);
+      color:#102033;
+      font-size:21px;
+      font-weight:950;
+      direction:ltr;
+      box-shadow:0 10px 26px rgba(30,65,90,.08);
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .time-tag:active{transform:scale(.96);}
+    .time-tag.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 16px 38px rgba(33,199,177,.24);
+    }
+    .time-tag.occupied,
+    .time-tag:disabled{
+      background:rgba(16,32,51,.07) !important;
+      color:rgba(16,32,51,.34) !important;
+      border-color:rgba(16,32,51,.08) !important;
+      box-shadow:none !important;
+      cursor:not-allowed;
+      opacity:.78;
+    }
+    .time-tag.occupied:active,
+    .time-tag:disabled:active{transform:none;}
+    .time-pick-note{
+      margin:0 0 24px;
+      text-align:center;
+      color:rgba(16,32,51,.58);
+      font-size:16px;
+      font-weight:800;
+    }
+    .time-continue-wrap{
+      margin-top:6px;
+      display:none;
+    }
+    .time-continue-wrap.show{
+      display:grid;
+    }
+
+
+.back-link-btn{
+display:block;
+width:100%;
+background:transparent!important;
+border:none!important;
+box-shadow:none!important;
+outline:none!important;
+appearance:none!important;
+-webkit-appearance:none!important;
+color:#7b8794!important;
+font-weight:800;
+font-size:16px;
+margin-top:2px;
+padding:8px 0;
+}
+
+/* Home plate position is controlled in the responsive layout block below */
+
+/* Service area restriction popup */
+.service-alert-shell{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(238,248,251,.58);
+  backdrop-filter:blur(16px);
+}
+.service-alert-shell.active{display:flex;}
+.service-alert-box{
+  width:min(100%,360px);
+  border-radius:28px;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(244,251,253,.94));
+  border:1px solid rgba(16,32,51,.12);
+  box-shadow:0 28px 80px rgba(30,65,90,.22);
+  padding:24px 18px 18px;
+  text-align:center;
+  color:#102033;
+  animation:servicePop .24s ease both;
+}
+.service-alert-title{
+  font-size:21px;
+  line-height:1.35;
+  font-weight:900;
+  letter-spacing:-.035em;
+  margin:0 0 18px;
+}
+.service-alert-btn{
+  width:100%;
+  height:54px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#22c7b6 0%,#35c0c1 48%,#64aef5 100%);
+  color:#fff;
+  font-weight:900;
+  font-size:17px;
+  box-shadow:0 18px 38px rgba(33,199,177,.22);
+}
+@keyframes servicePop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* Active order / eligibility popup */
+.order-block-shell{
+  position:fixed;
+  inset:0;
+  z-index:999998;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(238,248,251,.58);
+  backdrop-filter:blur(16px);
+}
+.order-block-shell.active{display:flex;}
+.order-block-box{
+  width:min(100%,380px);
+  border-radius:28px;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(244,251,253,.94));
+  border:1px solid rgba(16,32,51,.12);
+  box-shadow:0 28px 80px rgba(30,65,90,.22);
+  padding:24px 18px 18px;
+  text-align:center;
+  color:#102033;
+  animation:servicePop .24s ease both;
+}
+.order-block-title{
+  font-size:21px;
+  line-height:1.35;
+  font-weight:900;
+  letter-spacing:-.035em;
+  margin:0 0 8px;
+}
+.order-block-text{
+  font-size:15px;
+  line-height:1.55;
+  font-weight:700;
+  color:rgba(16,32,51,.66);
+  margin:0 0 18px;
+}
+.order-block-btn{
+  width:100%;
+  height:54px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#22c7b6 0%,#35c0c1 48%,#64aef5 100%);
+  color:#fff;
+  font-weight:900;
+  font-size:17px;
+  box-shadow:0 18px 38px rgba(33,199,177,.22);
+}
+
+
+/* Old vehicle / brake approval popup */
+.approval-alert-card{
+  text-align:center;
+  padding:2px 0 0;
+}
+.approval-badge{
+  width:58px;
+  height:58px;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 14px;
+  background:rgba(217,161,79,.13);
+  border:1px solid rgba(199,161,79,.24);
+  font-size:28px;
+}
+.approval-title{
+  margin:0 0 8px;
+  color:#102033;
+  font-size:23px;
+  line-height:1.25;
+  font-weight:950;
+  letter-spacing:-.035em;
+}
+.approval-text{
+  margin:0 0 16px;
+  color:rgba(16,32,51,.64);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.55;
+}
+.approval-actions{
+  display:grid;
+  gap:10px;
+}
+.approval-choice{
+  min-height:58px;
+  border-radius:18px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(16,32,51,.12);
+  color:#102033;
+  font-weight:900;
+  font-size:16px;
+  box-shadow:0 10px 28px rgba(30,65,90,.08);
+}
+.approval-choice.primary{
+  background:linear-gradient(135deg,#22c7b6 0%,#35c0c1 48%,#64aef5 100%);
+  color:#fff;
+  border-color:transparent;
+}
+.approval-choice.service{
+  background:rgba(199,161,79,.12);
+  border-color:rgba(199,161,79,.26);
+}
+.approval-doc-note{
+  margin:0 0 10px;
+  padding:11px 12px;
+  border-radius:17px;
+  background:rgba(199,161,79,.10);
+  border:1px solid rgba(199,161,79,.20);
+  color:#735c27;
+  font-size:14px;
+  font-weight:850;
+  line-height:1.35;
+  text-align:center;
+}
+
+
+/* Upload documents spacing fix - keep approved rows separated */
+#modalContent .upload{
+  margin:0 0 7px 0 !important;
+  border-radius:18px !important;
+  overflow:hidden !important;
+}
+#modalContent .upload + .upload{
+  margin-top:7px !important;
+}
+#modalContent .upload:last-of-type{
+  margin-bottom:0 !important;
+}
+#modalContent .upload.done{
+  border:1px solid rgba(25,169,108,.18) !important;
+}
+
+
+/* Uploaded document rows - no plus icon after upload */
+.upload.done:after{
+  content:"✓" !important;
+  margin-inline-start:auto !important;
+  color:#15966f !important;
+  font-weight:950 !important;
+}
+.upload.done .uicon{
+  display:none !important;
+}
+
+
+/* Center supplemental upload and success popups */
+.supplement-upload-home{
+  min-height:100vh !important;
+  height:100vh !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:22px !important;
+}
+.supplement-upload-home .supplement-upload-card,
+#supplementUploadCard{
+  margin:0 auto !important;
+  transform:none !important;
+}
+#supplementUploadCard.success{
+  margin:0 auto !important;
+  transform:none !important;
+}
+@supports (height:100dvh){
+  .supplement-upload-home{
+    min-height:100dvh !important;
+    height:100dvh !important;
+  }
+}
+
+
+.float-wrap{position:relative;height:60px;margin-top:46px;display:flex;justify-content:center;align-items:center}
+.float-word{position:absolute;font-size:17px;color:rgba(16,32,51,.65);font-weight:700;animation:floatWord 3s infinite}
+@keyframes floatWord{0%{opacity:0;transform:translateY(14px)}20%,70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-16px)}}
+
+</style>
+
+
+<style id="executive-soft-popup-redesign">
+/* Executive soft minimal popup redesign - option 18 */
+.modal-shell{
+  align-items:center!important;
+  justify-content:center!important;
+  padding:20px!important;
+  background:rgba(238,248,251,.44)!important;
+  backdrop-filter:blur(12px)!important;
+}
+.modal{
+  width:min(100%,406px)!important;
+  max-height:90vh!important;
+  border-radius:26px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdfe 100%)!important;
+  border:1px solid rgba(16,32,51,.09)!important;
+  box-shadow:0 22px 60px rgba(30,65,90,.14)!important;
+  padding:0!important;
+  color:#102033!important;
+  overflow:hidden!important;
+}
+.progress{
+  height:3px!important;
+  margin:0!important;
+  background:#edf3f5!important;
+  border-radius:0!important;
+}
+.bar{
+  background:linear-gradient(90deg,#22b8a7,#64aef5)!important;
+  border-radius:0!important;
+}
+#modalContent{
+  padding:26px 22px 20px!important;
+}
+.modal h2,
+.approval-title,
+.service-alert-title,
+.order-block-title{
+  font-size:20px!important;
+  line-height:1.25!important;
+  margin:0 0 7px!important;
+  font-weight:900!important;
+  letter-spacing:-.025em!important;
+  text-align:center!important;
+  color:#102033!important;
+}
+.hint,
+.approval-text,
+.order-block-text{
+  color:rgba(16,32,51,.54)!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+  margin:0 0 22px!important;
+  font-weight:650!important;
+  text-align:center!important;
+}
+.vehicle-card,
+.summary-card{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0 0 20px!important;
+}
+.vehicle-card.premium-vehicle{
+  background:#fff!important;
+  border:1px solid rgba(16,32,51,.08)!important;
+  border-radius:22px!important;
+  box-shadow:0 10px 32px rgba(30,65,90,.08)!important;
+  padding:20px 18px!important;
+  margin:0 0 16px!important;
+}
+.mini-plate{
+  width:auto!important;
+  max-width:none!important;
+  height:auto!important;
+  margin:0 auto 18px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#102033!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  font-size:31px!important;
+  line-height:1!important;
+  font-weight:950!important;
+  letter-spacing:.03em!important;
+  direction:ltr!important;
+  text-align:center!important;
+}
+.mini-plate:before{display:none!important;}
+.vehicle-model-line{
+  font-size:22px!important;
+  line-height:1.26!important;
+  color:#102033!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  font-weight:900!important;
+  letter-spacing:-.02em!important;
+  text-align:center!important;
+}
+.vehicle-make-year-line{
+  margin-top:7px!important;
+  justify-content:center!important;
+  color:rgba(16,32,51,.54)!important;
+  font-size:14px!important;
+  font-weight:700!important;
+}
+.vehicle-license-line{
+  margin:18px auto 0!important;
+  padding-top:16px!important;
+  border-top:1px solid rgba(16,32,51,.08)!important;
+  color:rgba(16,32,51,.54)!important;
+  font-size:14px!important;
+  font-weight:700!important;
+}
+.vehicle-license-date.valid{color:#15966f!important;}
+.vehicle-license-date.invalid{color:#c94b4b!important;}
+.actions,
+.fields,
+.approval-actions{
+  display:grid!important;
+  gap:10px!important;
+}
+.btn,
+.approval-choice,
+.service-alert-btn,
+.order-block-btn{
+  height:52px!important;
+  border-radius:16px!important;
+  font-size:15px!important;
+  font-weight:850!important;
+  box-shadow:none!important;
+  border:1px solid rgba(16,32,51,.10)!important;
+  background:#f8fbfc!important;
+  color:#102033!important;
+}
+.btn.primary,
+.approval-choice.primary,
+.service-alert-btn,
+.order-block-btn{
+  background:#102033!important;
+  color:#fff!important;
+  border-color:#102033!important;
+  box-shadow:0 12px 28px rgba(16,32,51,.18)!important;
+}
+.btn.danger,
+.back-link-btn{
+  height:38px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#7a8794!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.option,
+.upload{
+  min-height:60px!important;
+  padding:13px 0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(16,32,51,.08)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#102033!important;
+}
+.option:first-child,
+.upload:first-child{border-top:1px solid rgba(16,32,51,.08)!important;}
+.option i,
+.upload .uicon,
+.car-icon{
+  width:34px!important;
+  height:34px!important;
+  border-radius:12px!important;
+  background:#f3f7f8!important;
+  font-size:17px!important;
+  color:#102033!important;
+}
+.option strong{font-size:15px!important;font-weight:850!important;}
+.option small,
+.upload small,
+.info-row span{
+  color:rgba(16,32,51,.50)!important;
+  font-size:13px!important;
+  font-weight:650!important;
+}
+.field{
+  height:52px!important;
+  border:1px solid rgba(16,32,51,.10)!important;
+  border-radius:16px!important;
+  background:#f8fbfc!important;
+  color:#102033!important;
+  box-shadow:none!important;
+}
+textarea.field{height:80px!important;}
+.info-row{
+  padding:14px 0!important;
+  border-bottom:1px solid rgba(16,32,51,.08)!important;
+}
+.info-row b{font-size:14px!important;font-weight:850!important;}
+.calendar-head{margin-bottom:15px!important;}
+.navbtn{
+  background:#f8fbfc!important;
+  border:1px solid rgba(16,32,51,.08)!important;
+  color:#102033!important;
+  box-shadow:none!important;
+}
+.day{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#102033!important;
+  border-radius:13px!important;
+}
+.day.selected{
+  background:#102033!important;
+  color:#fff!important;
+}
+.time-tags{
+  display:grid!important;
+  grid-template-columns:repeat(2,1fr)!important;
+  gap:10px!important;
+  max-width:none!important;
+  margin:0 0 18px!important;
+  direction:ltr!important;
+}
+.time-tag{
+  width:100%!important;
+  min-width:0!important;
+  height:50px!important;
+  border-radius:16px!important;
+  border:1px solid rgba(16,32,51,.10)!important;
+  background:#fff!important;
+  color:#102033!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  box-shadow:0 6px 18px rgba(30,65,90,.06)!important;
+  text-align:center!important;
+}
+.time-tag.active{
+  background:#102033!important;
+  color:#fff!important;
+  border-color:#102033!important;
+}
+.time-tag.active:before{content:""!important;}
+.time-tag.occupied,
+.time-tag:disabled{
+  background:#f6f8f9!important;
+  color:rgba(16,32,51,.32)!important;
+  box-shadow:none!important;
+}
+.time-pick-note,
+.time-date-label{
+  color:rgba(16,32,51,.52)!important;
+  font-size:14px!important;
+  font-weight:700!important;
+}
+.upload.done{background:transparent!important;border-color:rgba(16,32,51,.08)!important;}
+.upload.done:after{
+  content:"✓";
+  margin-inline-start:auto;
+  color:#15966f;
+  font-weight:950;
+}
+.approval-badge{
+  width:46px!important;
+  height:46px!important;
+  border-radius:16px!important;
+  margin:0 auto 14px!important;
+  background:#f7f4ec!important;
+  border:1px solid rgba(199,161,79,.18)!important;
+  box-shadow:none!important;
+}
+.approval-alert-card{padding:0!important;}
+.approval-choice.service{
+  background:#fff!important;
+  border-color:rgba(16,32,51,.10)!important;
+}
+.service-alert-box,
+.order-block-box{
+  width:min(100%,360px)!important;
+  border-radius:26px!important;
+  background:#fff!important;
+  border:1px solid rgba(16,32,51,.09)!important;
+  box-shadow:0 22px 60px rgba(30,65,90,.14)!important;
+  padding:24px 20px 18px!important;
+}
+.draft-step-nav{
+  display:flex!important;
+  gap:9px!important;
+  margin:16px -2px 0!important;
+  padding-top:16px!important;
+  border-top:1px solid rgba(16,32,51,.08)!important;
+}
+.draft-step-btn{
+  flex:1!important;
+  height:42px!important;
+  border-radius:14px!important;
+  background:#f8fbfc!important;
+  border:1px solid rgba(16,32,51,.09)!important;
+  color:#687584!important;
+  font-weight:850!important;
+  font-size:13px!important;
+  box-shadow:none!important;
+}
+.draft-step-btn.primary{
+  background:#102033!important;
+  border-color:#102033!important;
+  color:#fff!important;
+}
+.draft-step-label{
+  margin-top:8px!important;
+  text-align:center!important;
+  color:rgba(16,32,51,.38)!important;
+  font-size:12px!important;
+  font-weight:650!important;
+}
+@media (max-width:390px){
+  #modalContent{padding:24px 18px 18px!important;}
+  .modal{border-radius:24px!important;}
+  .mini-plate{font-size:29px!important;}
+  .time-tags{grid-template-columns:1fr 1fr!important;gap:8px!important;}
+}
+</style>
+
+<style id="executive-color-variant-fresh_blue">
+/* אפשרות 3 - Fresh Blue - color layer only */
+:root{
+  --variant-primary:#4BA3FF;
+  --variant-primary-2:#78C4FF;
+  --variant-soft:#F1F8FF;
+  --variant-soft-2:#F8FCFF;
+  --variant-accent:#287BD8;
+  --variant-title:#102033;
+  --variant-line:#DCEBFA;
+}
+.modal-shell{
+  background:linear-gradient(180deg,rgba(247,252,255,.68),rgba(238,248,251,.52))!important;
+}
+.modal{
+  background:linear-gradient(180deg,var(--variant-soft-2),#ffffff)!important;
+  border:1px solid var(--variant-line)!important;
+  box-shadow:0 18px 46px rgba(30,65,90,.14)!important;
+  overflow:hidden!important;
+}
+.modal:before{
+  content:"";
+  display:block;
+  height:5px;
+  margin:-22px -20px 18px;
+  background:linear-gradient(90deg,#4BA3FF,#78C4FF);
+}
+.modal h2,
+.approval-title,
+.service-alert-title,
+.order-block-title{
+  color:var(--variant-title)!important;
+}
+.progress{
+  background:var(--variant-soft)!important;
+}
+.bar{
+  background:linear-gradient(90deg,var(--variant-primary),var(--variant-primary-2))!important;
+}
+.vehicle-card.premium-vehicle{
+  border-bottom:1px solid var(--variant-line)!important;
+}
+.mini-plate{
+  color:var(--variant-title)!important;
+}
+.vehicle-license-date.valid{
+  color:var(--variant-accent)!important;
+}
+.vehicle-license-line{
+  border-top-color:var(--variant-line)!important;
+}
+.btn.primary,
+.approval-choice.primary,
+.service-alert-btn,
+.order-block-btn,
+.draft-step-btn.primary{
+  background:linear-gradient(135deg,var(--variant-primary),var(--variant-primary-2))!important;
+  border-color:transparent!important;
+  color:#ffffff!important;
+  box-shadow:0 12px 26px color-mix(in srgb, var(--variant-primary) 26%, transparent)!important;
+}
+.option i,
+.upload .uicon,
+.car-icon{
+  background:var(--variant-soft)!important;
+  color:var(--variant-title)!important;
+}
+.field{
+  background:var(--variant-soft-2)!important;
+  border-color:var(--variant-line)!important;
+}
+.day.selected{
+  background:linear-gradient(135deg,var(--variant-primary),var(--variant-primary-2))!important;
+  color:#fff!important;
+}
+.time-tag.active{
+  background:var(--variant-soft)!important;
+  color:var(--variant-accent)!important;
+  border-color:var(--variant-line)!important;
+}
+.time-tag.active:before{color:var(--variant-accent)!important;}
+.upload.done:after{
+  color:var(--variant-accent)!important;
+}
+.service-alert-box,
+.order-block-box{
+  border-color:var(--variant-line)!important;
+}
+.approval-choice.service{
+  background:var(--variant-soft)!important;
+  border-color:var(--variant-line)!important;
+  color:var(--variant-title)!important;
+}
+</style>
+
+
+<style id="summary-popup-final-design">
+/* Final summary popup - matched to the selected clean option */
+.summary-clean{
+  background:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+  color:#122c3f!important;
+}
+.summary-clean .summary-header{
+  text-align:center;
+  margin:0 0 22px;
+}
+.summary-clean .summary-title{
+  font-size:25px;
+  font-weight:950;
+  line-height:1.2;
+  letter-spacing:-.035em;
+  color:#122c3f;
+}
+.summary-clean .summary-subtitle{
+  margin-top:8px;
+  color:#6f818e;
+  line-height:1.6;
+  font-size:14px;
+  font-weight:650;
+}
+.summary-clean .summary-section{
+  margin:0;
+}
+.summary-clean .summary-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  padding:10px 0;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.summary-clean .summary-label{
+  color:#7c8b96;
+  font-weight:700;
+  font-size:15px;
+  white-space:nowrap;
+}
+.summary-clean .summary-value{
+  font-weight:900;
+  font-size:15px;
+  color:#122c3f;
+  text-align:left;
+  direction:rtl;
+  line-height:1.35;
+}
+.summary-clean .summary-price{
+  direction:ltr;
+  unicode-bidi:isolate;
+  white-space:nowrap;
+}
+.summary-clean .summary-sep{
+  height:1px;
+  background:#e7eef4;
+  margin:14px 0;
+}
+.summary-clean .summary-total{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:18px;
+}
+.summary-clean .summary-total span{
+  color:#122c3f;
+  font-weight:850;
+  font-size:16px;
+}
+.summary-clean .summary-total b{
+  color:#122c3f;
+  font-size:40px;
+  line-height:1;
+  font-weight:950;
+  letter-spacing:-.04em;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+.summary-clean-actions{
+  margin-top:20px!important;
+}
+.summary-clean-actions .btn.primary{
+  border:0!important;
+  width:100%!important;
+  margin:0 auto!important;
+  display:block!important;
+  border-radius:18px!important;
+  padding:0 17px!important;
+  height:54px!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#2fa8f7,#77ceff)!important;
+  box-shadow:0 13px 24px rgba(47,168,247,.20)!important;
+}
+</style>
+
+
+<style id="pickup-address-option1-clean-compact">
+/* Address step only - option 1 visual skin. Logic, IDs and function calls stay unchanged. */
+.pickup-clean-step{
+  padding:0 2px;
+}
+.pickup-clean-step .modal h2,
+.pickup-clean-step h2{
+  margin:0!important;
+  font-size:24px!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  font-weight:950!important;
+  letter-spacing:-.035em!important;
+  color:#102033!important;
+}
+.pickup-clean-divider{
+  height:1px;
+  background:#e3eaf0;
+  margin:18px 0 0;
+}
+.pickup-clean-options{
+  gap:0!important;
+  margin:0!important;
+}
+.pickup-action-row.option,
+.pickup-action-row{
+  min-height:54px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  padding:0!important;
+  border:0!important;
+  border-bottom:1px solid #e3eaf0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:right!important;
+  color:#102033!important;
+}
+.pickup-action-row i{
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  border-radius:16px!important;
+  display:grid!important;
+  place-items:center!important;
+  background:#f2f8fd!important;
+  color:#102033!important;
+  font-style:normal!important;
+  font-size:22px!important;
+  order:2;
+}
+.pickup-action-row span{
+  order:1;
+  flex:1;
+}
+.pickup-action-row strong{
+  display:block!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  line-height:1.25!important;
+  color:#102033!important;
+}
+.pickup-action-row small{
+  display:block!important;
+  font-size:13px!important;
+  color:#7f8b96!important;
+  font-weight:800!important;
+  margin-top:3px!important;
+}
+.pickup-action-row.address-search-option.searching{
+  align-items:flex-start!important;
+  padding:12px 0!important;
+}
+.pickup-action-row.address-search-option.searching .inline-address-search{
+  display:block!important;
+  width:100%!important;
+  margin-top:0!important;
+  height:30px!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  color:#102033!important;
+  text-align:right!important;
+}
+.pickup-action-row.address-search-option.searching small{
+  display:none!important;
+}
+.pickup-address-fields{
+  margin:0!important;
+  gap:0!important;
+  display:grid!important;
+  justify-items:center!important;
+}
+.pickup-selected-address{
+  width:100%;
+  text-align:center;
+  margin:18px 0 12px;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.pickup-selected-label{
+  display:block;
+  color:#7f8b96;
+  font-weight:900;
+  font-size:13px;
+  margin-bottom:8px;
+}
+.pickup-selected-address strong{
+  display:block;
+  color:#102033;
+  font-size:20px;
+  line-height:1.25;
+  font-weight:950;
+  margin-bottom:4px;
+}
+.pickup-selected-address span{
+  display:block;
+  color:#7f8b96;
+  font-size:14px;
+  line-height:1.35;
+  font-weight:800;
+}
+.pickup-house-input.field{
+  width:112px!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0 12px!important;
+  margin:0 auto!important;
+  border-radius:14px!important;
+  background:#eaf3ff!important;
+  border:1px solid #d4e3f1!important;
+  color:#102033!important;
+  text-align:center!important;
+  direction:ltr!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  box-shadow:none!important;
+}
+.pickup-house-input.field::placeholder{
+  color:rgba(16,32,51,.42)!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.pickup-confirm-btn.btn.primary{
+  width:100%!important;
+  height:52px!important;
+  margin-top:14px!important;
+  border-radius:17px!important;
+  background:linear-gradient(135deg,#4BA3FF,#78C4FF)!important;
+  color:#fff!important;
+  font-size:17px!important;
+  font-weight:950!important;
+  border:0!important;
+  box-shadow:0 13px 24px rgba(47,168,247,.20)!important;
+}
+.pickup-address-fields .back-link-btn{
+  margin-top:10px!important;
+}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<style id="success-lottie-clean-style">
+/* Clean success screen Lottie replacement - visual only */
+.success-card{
+  width:min(100%,420px);
+  margin:auto;
+}
+.success-lottie-wrap{
+  width:188px;
+  height:188px;
+  margin:0 auto 4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#successAnim{
+  width:188px;
+  height:188px;
+  display:block;
+}
+.success-fallback-check{
+  width:132px;
+  height:132px;
+  border-radius:50%;
+  background:#2cd994;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:72px;
+  font-weight:900;
+  line-height:1;
+  animation:successFallbackPop .55s cubic-bezier(.2,1.4,.35,1) both;
+}
+.success-fallback-check:after{
+  content:"✓";
+  transform:translateY(-4px);
+}
+.success-screen h2{
+  margin-top:8px !important;
+}
+.success-screen .actions{
+  margin-top:28px;
+}
+.success-screen .actions .btn{
+  width:100%;
+}
+@keyframes successFallbackPop{
+  0%{transform:scale(.72);opacity:0}
+  70%{transform:scale(1.06);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+</style>
+
+  <!-- Firebase Hosting SDKs: works automatically when uploaded to Firebase Hosting -->
+  <script src="/__/firebase/10.12.5/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/10.12.5/firebase-storage-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+
+
+<style id="brand-loader-overlay-fixed">
+.brand-loader-overlay{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:9999999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(90,185,255,.08) 0%, transparent 38%),
+    linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 45%, #F2F9FC 100%);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .34s ease, visibility .34s ease;
+}
+.brand-loader-overlay.show{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.brand-loader-mark{
+  position:relative;
+  width:340px;
+  height:340px;
+  display:grid;
+  place-items:center;
+  filter:drop-shadow(0 20px 18px rgba(30,65,90,.16));
+}
+.brand-loader-mark:before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(90,185,255,.08),rgba(34,199,182,.05),transparent 68%);
+  animation:brandLoaderHalo 3.7s ease-in-out infinite;
+}
+.brand-loader-logo{
+  position:relative;
+  z-index:2;
+  width:220px;
+  max-width:none;
+  height:auto;
+  display:none;
+}
+.brand-loader-lottie{
+  position:relative;
+  z-index:2;
+  width:154px;
+  height:154px;
+  display:none;
+}
+.brand-loader-fallback{
+  position:relative;
+  z-index:2;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  border:5px solid rgba(75,163,255,.18);
+  border-top-color:#4BA3FF;
+  display:none;
+  animation:brandLoaderFallbackSpin .85s linear infinite;
+}
+.brand-loader-overlay.logo-mode .brand-loader-mark{
+  animation:brandLogoBreath 3.7s ease-in-out infinite;
+}
+.brand-loader-overlay.logo-mode .brand-loader-logo{
+  display:block;
+}
+.brand-loader-overlay.logo-mode .brand-loader-lottie,
+.brand-loader-overlay.logo-mode .brand-loader-fallback{
+  display:none!important;
+}
+.brand-loader-overlay.lottie-mode .brand-loader-mark{
+  animation:none;
+}
+.brand-loader-overlay.lottie-mode .brand-loader-logo{
+  display:none!important;
+}
+.brand-loader-overlay.lottie-mode .brand-loader-lottie{
+  display:block;
+}
+.brand-loader-overlay.lottie-mode.fallback-mode .brand-loader-lottie{
+  display:none!important;
+}
+.brand-loader-overlay.lottie-mode.fallback-mode .brand-loader-fallback{
+  display:flex;
+}
+@keyframes brandLogoBreath{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.035)}
+}
+@keyframes brandLoaderFallbackSpin{
+  to{transform:rotate(360deg)}
+}
+@keyframes brandLoaderHalo{
+  0%,100%{transform:scale(.92);opacity:.48}
+  50%{transform:scale(1.06);opacity:.78}
+}
+</style>
+
+
+<style id="upload-row-clean-final-fix">
+/* Upload rows final fix: remove right icon after upload, keep one check on the left with inner spacing */
+.upload.done{
+  position:relative!important;
+  background:rgba(25,169,108,.12)!important;
+  border-color:rgba(25,169,108,.26)!important;
+  border-radius:18px!important;
+  padding-left:46px!important;
+  padding-right:16px!important;
+}
+.upload.done .uicon{
+  display:none!important;
+}
+.upload.done:after{
+  content:"✓"!important;
+  position:absolute!important;
+  left:18px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+  color:#15966f!important;
+  font-weight:950!important;
+  font-size:19px!important;
+  line-height:1!important;
+}
+.upload.done strong{
+  color:#102033!important;
+}
+.upload.done small{
+  display:none!important;
+}
+</style>
+
+
+<style id="success-close-button-width">
+.success-screen .actions .btn.primary{
+  width:20%!important;
+  margin:0 auto!important;
+  display:block!important;
+}
+</style>
+
+
+<style id="supplement-upload-option-4-clean">
+/* Supplement document upload page - clean option 4 */
+.supplement-upload-home{
+  align-items:center!important;
+  justify-content:center!important;
+  padding:22px!important;
+  min-height:100svh;
+}
+.supplement-upload-wrap{
+  width:min(100%,430px)!important;
+  margin-top:0!important;
+}
+.supplement-soft-card{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:30px;
+  padding:24px 18px 20px;
+  box-shadow:0 18px 55px rgba(30,90,130,.13);
+  color:#102033;
+  text-align:center;
+}
+.supplement-soft-card.success{
+  padding:30px 20px 24px;
+}
+.supplement-doc-icon{
+  width:58px;
+  height:58px;
+  margin:0 auto 18px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  box-shadow:0 12px 28px rgba(40,110,150,.12);
+  font-size:28px;
+}
+.supplement-soft-card h2{
+  margin:0;
+  text-align:center;
+  font-size:34px;
+  line-height:1.1;
+  letter-spacing:-.8px;
+  color:#102033;
+  font-weight:950;
+}
+.supplement-sub{
+  text-align:center;
+  color:#71808c;
+  font-weight:800;
+  margin:10px auto 28px;
+  font-size:16px;
+  line-height:1.45;
+}
+.supplement-file-pill{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:8px;
+  padding:16px;
+  border-radius:22px;
+  background:#f7fbfd;
+  border:1px dashed #bdd6e5;
+  text-align:right;
+  cursor:pointer;
+}
+.supplement-file-pill input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+}
+.supplement-file-pill b{
+  display:block;
+  font-size:17px;
+  color:#102033;
+  font-weight:900;
+  line-height:1.25;
+  word-break:break-word;
+}
+.supplement-file-pill small{
+  display:block;
+  color:#71808c;
+  margin-top:4px;
+  font-weight:800;
+  font-size:13px;
+}
+.supplement-paperclip{
+  width:42px;
+  height:42px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  background:#f4f9fc;
+  color:#71808c;
+  font-size:23px;
+  flex:0 0 auto;
+}
+.supplement-file-pill.done{
+  border-style:solid;
+  border-color:rgba(35,183,126,.45);
+  background:rgba(35,183,126,.08);
+}
+.supplement-file-pill.done .supplement-paperclip{
+  background:rgba(35,183,126,.14);
+  color:#19a96c;
+}
+.supplement-upload-actions{
+  margin-top:18px;
+}
+.supplement-upload-btn{
+  width:100%;
+  height:62px!important;
+  border:0!important;
+  border-radius:22px!important;
+  color:#fff!important;
+  font-size:20px!important;
+  font-weight:900!important;
+  background:linear-gradient(135deg,#47a7f5,#73c9f7)!important;
+  box-shadow:0 16px 30px rgba(71,167,245,.22)!important;
+}
+.supplement-note{
+  margin-top:14px;
+  color:#8795a0;
+  font-size:12px;
+  text-align:center;
+  line-height:1.6;
+  font-weight:700;
+}
+.supplement-success-check{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  margin:0 auto 18px;
+  display:grid;
+  place-items:center;
+  background:rgba(25,169,108,.12);
+  color:#19a96c;
+  border:1px solid rgba(25,169,108,.28);
+  font-size:38px;
+  font-weight:950;
+}
+@media(max-width:390px){
+  .supplement-soft-card{padding:22px 16px 18px;border-radius:28px;}
+  .supplement-soft-card h2{font-size:31px;}
+  .supplement-upload-btn{height:58px!important;font-size:19px!important;}
+}
+</style>
+
+
+<style id="home-cta-sync-final">
+/* Main home CTA synced with the app's internal primary buttons */
+.cta{
+  width:50% !important;
+  max-width:50% !important;
+  height:54px !important;
+  margin:20px auto 0 !important;
+  border-radius:18px !important;
+  background:linear-gradient(135deg,#2fa8f7,#77ceff) !important;
+  color:#ffffff !important;
+  font-size:18px !important;
+  font-weight:900 !important;
+  letter-spacing:-.02em !important;
+  box-shadow:0 13px 24px rgba(47,168,247,.20) !important;
+}
+.cta:active{
+  transform:translateY(0) scale(.98) !important;
+}
+.cta.show{
+  transform:translateY(0) !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+}
+</style>
+
+
+<style id="embedded-tracking-screen-style">
+.tracking-shell{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:
+    radial-gradient(circle at 18% 0%,rgba(47,168,247,.18),transparent 34%),
+    radial-gradient(circle at 84% 12%,rgba(100,174,245,.22),transparent 32%),
+    linear-gradient(180deg,#f7fcff,#eaf7f9);
+}
+.tracking-shell.active{display:flex;}
+.tracking-card{
+  width:min(100%,430px);
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);
+  border:1px solid rgba(16,32,51,.08);
+  border-radius:30px;
+  padding:28px 24px 22px;
+  box-shadow:0 24px 70px rgba(30,65,90,.16);
+  color:#102033;
+}
+.tracking-title{margin:0 0 30px;text-align:center;}
+.tracking-title-main{font-size:28px;font-weight:950;margin-bottom:8px;line-height:1.2;letter-spacing:-.035em;color:#122c3f;}
+.tracking-title-sub{font-size:14px;font-weight:650;color:#6d7f8c;line-height:1.4;}
+.tracking-timeline{position:relative;padding:0 2px;}
+.tracking-step{position:relative;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:0 0 16px;align-items:start;}
+.tracking-step:last-child{padding-bottom:0;}
+.tracking-step:after{content:"";position:absolute;right:16px;top:36px;width:3px;height:calc(100% - 6px);border-radius:99px;background:#dbeaf3;z-index:0;}
+.tracking-step:last-child:after{display:none;}
+.tracking-step.done:after{background:linear-gradient(180deg,#1dbf73,#bfeeda);}
+.tracking-dot{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:950;background:#e8f3fa;color:#78909f;border:4px solid #fff;box-shadow:0 8px 18px rgba(30,65,90,.12);}
+.tracking-step.done .tracking-dot{background:#1dbf73;color:#fff;}
+.tracking-step.current .tracking-dot{background:linear-gradient(135deg,#2fa8f7,#64aef5);color:#fff;box-shadow:0 12px 28px rgba(47,168,247,.24);animation:trackingSoftBreath 2.4s ease-in-out infinite;}
+@keyframes trackingSoftBreath{0%,100%{transform:scale(1);box-shadow:0 10px 22px rgba(47,168,247,.18)}50%{transform:scale(1.045);box-shadow:0 12px 26px rgba(47,168,247,.24)}}
+.tracking-content{min-width:0;padding-top:2px;}
+.tracking-step-title{font-size:17px;line-height:1.3;font-weight:900;color:#122c3f;margin:0;}
+.tracking-step-sub{margin:5px 0 0;font-size:13px;line-height:1.45;font-weight:650;color:#6d7f8c;}
+
+.tracking-status-alert{margin:0 0 26px;padding:15px 15px 14px;border-radius:20px;border:1px solid #ffd58a;background:linear-gradient(180deg,#fff8eb 0%,#fff4dc 100%);box-shadow:0 12px 26px rgba(245,158,11,.10);}
+.tracking-status-alert-title{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.35;font-weight:950;color:#9a5b00;}
+.tracking-status-alert-icon{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#f59e0b;font-size:15px;box-shadow:0 7px 16px rgba(245,158,11,.13);flex:0 0 auto;}
+.tracking-status-alert-text{margin:0;font-size:13px;line-height:1.55;font-weight:700;color:#85623a;}
+.tracking-missing-list{margin:10px 0 0;padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.72);border:1px solid rgba(245,158,11,.18);font-size:13px;line-height:1.45;font-weight:850;color:#704500;white-space:pre-line;}
+.tracking-step.docs-current .tracking-dot{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff;box-shadow:0 12px 28px rgba(245,158,11,.22);animation:trackingWarnBreath 2.4s ease-in-out infinite;}
+.tracking-step.docs-current .tracking-step-title{color:#8a5200;}
+.tracking-step.docs-current .tracking-step-sub{color:#8d6a39;}
+.tracking-inline-missing{margin-top:10px;padding:10px 12px;border-radius:15px;background:#fff8eb;border:1px solid rgba(245,158,11,.22);color:#7a4b00;font-size:13px;line-height:1.45;font-weight:800;white-space:pre-line;}
+@keyframes trackingWarnBreath{0%,100%{transform:scale(1);box-shadow:0 10px 22px rgba(245,158,11,.16)}50%{transform:scale(1.045);box-shadow:0 12px 26px rgba(245,158,11,.24)}}
+
+.tracking-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:34px;}
+.tracking-btn{height:54px;border:0;border-radius:18px;font:inherit;font-size:16px;font-weight:900;cursor:pointer;}
+.tracking-btn.primary{color:#fff;background:linear-gradient(135deg,#4aa8f5 0%,#5db8fb 55%,#6ec7ff 100%);box-shadow:0 14px 28px rgba(74,168,245,.20);}
+.tracking-btn.secondary{color:#8a96a3;background:transparent;border:none;box-shadow:none;}
+
+.tracking-btn.cancel{color:#d94e4e;background:#fff5f5;border:1px solid rgba(217,78,78,.20);box-shadow:none;}
+.cancel-shell{position:fixed;inset:0;z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,rgba(247,252,255,.68),rgba(238,248,251,.52));backdrop-filter:blur(12px);}
+.cancel-shell.active{display:flex;}
+.cancel-modal{width:min(100%,406px);max-height:90vh;overflow:hidden;border-radius:26px;background:linear-gradient(180deg,#F8FCFF,#ffffff);border:1px solid #DCEBFA;box-shadow:0 18px 46px rgba(30,65,90,.14);color:#102033;animation:popCancel .24s ease both;}
+.cancel-modal:before{content:"";display:block;height:5px;background:linear-gradient(90deg,#4BA3FF,#78C4FF);}
+.cancel-content{padding:26px 22px 20px;}
+.cancel-title{margin:0 0 7px;text-align:center;color:#102033;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.025em;}
+.cancel-text{margin:0 0 22px;text-align:center;color:rgba(16,32,51,.54);font-size:14px;line-height:1.5;font-weight:650;}
+.cancel-reason-box{margin:0 0 14px;}
+.cancel-reason-label{display:block;margin:0 0 8px;color:#687584;font-size:13px;font-weight:850;}
+.cancel-reason-select,.cancel-reason-note{width:100%;height:52px;border-radius:16px;border:1px solid #DCEBFA;background:#fff;color:#102033;font-size:15px;font-weight:750;outline:none;padding:0 14px;box-shadow:0 6px 18px rgba(30,65,90,.06);}
+.cancel-reason-note{display:none;height:78px;resize:none;padding-top:13px;line-height:1.4;margin-top:10px;}
+.cancel-reason-note.show{display:block;}
+.cancel-info{margin:0 0 18px;padding:11px 12px;border-radius:16px;background:#F1F8FF;border:1px solid #DCEBFA;color:#287BD8;font-size:13px;font-weight:800;line-height:1.45;text-align:center;}
+.cancel-actions{display:grid;gap:10px;}
+.cancel-btn{width:100%;height:52px;border:0;border-radius:16px;font-size:15px;font-weight:850;cursor:pointer;}
+.cancel-btn.primary{background:linear-gradient(135deg,#f07f7f,#e46b6b);color:#fff;box-shadow:0 12px 26px rgba(217,78,78,.18);}
+.cancel-btn.back{height:38px;background:transparent;color:#7a8794;font-size:14px;font-weight:800;}
+.cancel-btn:disabled{opacity:.7;cursor:wait;}
+@keyframes popCancel{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.tracking-special{display:grid;gap:16px;text-align:center;}
+.tracking-special-icon{width:66px;height:66px;border-radius:24px;margin:0 auto;display:grid;place-items:center;font-size:30px;font-weight:950;background:#eef7ff;color:#2f8de4;border:1px solid rgba(47,141,228,.14);}
+.tracking-special-icon.warning{background:#fff7e8;color:#b87500;border-color:rgba(184,117,0,.16);}
+.tracking-special-icon.rejected{background:#fff0f0;color:#d94e4e;border-color:rgba(217,78,78,.18);}
+.tracking-special h2{margin:0;font-size:25px;line-height:1.25;font-weight:950;letter-spacing:-.035em;color:#122c3f;}
+.tracking-special p{margin:0;color:#6d7f8c;font-size:14px;line-height:1.55;font-weight:700;}
+.tracking-note-box{border-radius:22px;background:#f8fbfd;border:1px solid rgba(16,32,51,.08);padding:15px 14px;text-align:right;color:#102033;font-size:15px;line-height:1.55;font-weight:800;white-space:pre-line;}
+.tracking-note-label{display:block;margin-bottom:6px;color:#6d7f8c;font-size:12px;font-weight:950;}
+.order-block-actions{display:grid;gap:10px;}
+.order-block-btn.secondary{background:transparent!important;border:0!important;box-shadow:none!important;color:#8a96a3!important;}
+@media (max-width:380px){.tracking-shell{padding:16px}.tracking-card{padding:24px 20px 20px;border-radius:26px}}
+</style>
+
+
+<style id="tracking-real-status-style">
+.tracking-step.done .tracking-step-sub{display:none!important;}
+</style>
+
+<style id="active-order-phone-clean-final">
+#activeOrderPhoneInput::placeholder{
+  color:transparent!important;
+}
+#activeOrderPhoneInput{
+  direction:ltr!important;
+  text-align:center!important;
+}
+</style>
+
+
+
+<style id="responsive-device-safety-layer">
+/* Final responsive safety layer - CSS only. No logic, IDs, Firebase, WhatsApp or payment code changed. */
+:root{
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --screen-pad:clamp(14px,4vw,26px);
+}
+
+html,
+body{
+  width:100%;
+  max-width:100%;
+  min-height:100%;
+  overflow-x:hidden!important;
+}
+
+body{
+  min-height:100vh;
+  min-height:100dvh;
+}
+
+.app{
+  width:100%;
+  max-width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-height:100dvh;
+  overflow:hidden!important;
+}
+
+.home{
+  min-height:100dvh!important;
+  height:100dvh!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  padding:
+    calc(var(--safe-top) + clamp(12px,3.4vh,26px))
+    calc(var(--safe-right) + var(--screen-pad))
+    calc(var(--safe-bottom) + clamp(18px,4vh,34px))
+    calc(var(--safe-left) + var(--screen-pad))!important;
+  overflow:hidden!important;
+}
+
+.logo-top{
+  top:calc(var(--safe-top) + clamp(10px,2.6vh,20px))!important;
+  width:100%!important;
+  padding-inline:calc(var(--safe-left) + 14px) calc(var(--safe-right) + 14px)!important;
+  pointer-events:none!important;
+}
+
+.logo-top img{
+  width:130px!important;
+  max-width:100%!important;
+  height:auto!important;
+}
+
+.home-inner{
+  width:min(92vw,560px)!important;
+  max-width:100%!important;
+  margin-top:clamp(300px,39dvh,380px)!important;
+}
+
+.plate-wrap{
+  width:min(92vw,560px)!important;
+  max-width:100%!important;
+  height:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(7px,2.4vw,12px)!important;
+  padding-inline:0!important;
+  overflow:visible!important;
+}
+
+.plate-wrap:after{
+  flex:0 0 clamp(42px,14vw,58px)!important;
+  width:clamp(42px,14vw,58px)!important;
+  height:clamp(46px,15vw,58px)!important;
+  border-radius:clamp(13px,4vw,18px)!important;
+  font-size:clamp(14px,4.8vw,20px)!important;
+}
+
+.plate-input,
+#plateInput.plate-input{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  flex:1 1 auto!important;
+  width:clamp(228px,calc(100vw - 98px),330px)!important;
+  max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 92px)!important;
+  min-width:0!important;
+  height:clamp(58px,17vw,74px)!important;
+  line-height:clamp(58px,17vw,74px)!important;
+  border-radius:clamp(18px,5.5vw,24px)!important;
+  font-size:clamp(28px,10vw,42px)!important;
+  letter-spacing:clamp(-1px,.7vw,1px)!important;
+  padding:0 clamp(6px,2vw,10px)!important;
+}
+
+.plate-input::placeholder,
+#plateInput.plate-input::placeholder{
+  font-size:clamp(18px,6vw,27px)!important;
+  transform:none!important;
+}
+
+.cta{
+  width:clamp(150px,50%,230px)!important;
+  max-width:92%!important;
+  height:clamp(54px,14vw,64px)!important;
+  font-size:clamp(16px,4.8vw,19px)!important;
+}
+
+.home-icons{
+  width:min(100vw,700px)!important;
+  max-width:100vw!important;
+  bottom:calc(var(--safe-bottom) - clamp(76px,16vw,52px))!important;
+  overflow:hidden!important;
+}
+
+.home-icons img{
+  width:min(100vw,700px)!important;
+  max-width:100vw!important;
+}
+
+.modal-shell,
+.service-alert-shell,
+.order-block-shell{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  padding:
+    calc(var(--safe-top) + 12px)
+    calc(var(--safe-right) + 14px)
+    calc(var(--safe-bottom) + 12px)
+    calc(var(--safe-left) + 14px)!important;
+  overflow:hidden!important;
+}
+
+.modal,
+.service-alert-box,
+.order-block-box{
+  width:min(100%,406px)!important;
+  max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 28px)!important;
+  max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+}
+
+#modalContent{
+  max-width:100%!important;
+  overflow-x:hidden!important;
+}
+
+.fields,
+.actions,
+.approval-actions,
+.time-tags,
+.slots,
+.payments{
+  max-width:100%!important;
+}
+
+.field,
+.btn,
+.approval-choice,
+.service-alert-btn,
+.order-block-btn,
+.time-tag,
+.slot,
+.pay{
+  max-width:100%!important;
+  min-width:0!important;
+}
+
+.info-row,
+.summary-clean .summary-row,
+.summary-clean .summary-total{
+  min-width:0!important;
+}
+
+.info-row b,
+.summary-clean .summary-value,
+.summary-clean .summary-label{
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+}
+
+.summary-clean .summary-price,
+.summary-clean .summary-total b{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+
+.week,
+.days{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:clamp(4px,1.8vw,7px)!important;
+}
+
+.day{
+  width:clamp(35px,11vw,44px)!important;
+  height:clamp(35px,11vw,44px)!important;
+  font-size:clamp(13px,3.8vw,16px)!important;
+}
+
+.mini-plate,
+.vehicle-model-line,
+.vehicle-main-line,
+.vehicle-make-year-line,
+.vehicle-license-line{
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+
+@media (max-width:390px){
+  .home{
+    align-items:flex-start!important;
+  }
+  .home-inner{
+    margin-top:clamp(286px,38dvh,330px)!important;
+  }
+  .plate-wrap{
+    width:min(96vw,360px)!important;
+    max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 14px)!important;
+    height:auto!important;
+    gap:7px!important;
+  }
+  .plate-wrap:after{
+    flex-basis:44px!important;
+    width:44px!important;
+    height:48px!important;
+    border-radius:14px!important;
+    font-size:14px!important;
+  }
+  .plate-input,
+  #plateInput.plate-input{
+    width:calc(100vw - var(--safe-left) - var(--safe-right) - 78px)!important;
+    max-width:286px!important;
+    height:60px!important;
+    line-height:60px!important;
+    font-size:clamp(28px,9.4vw,36px)!important;
+    letter-spacing:-.4px!important;
+  }
+  .plate-input::placeholder,
+  #plateInput.plate-input::placeholder{
+    font-size:clamp(17px,5.5vw,22px)!important;
+  }
+  .modal-shell,
+  .service-alert-shell,
+  .order-block-shell{
+    padding:
+      calc(var(--safe-top) + 8px)
+      calc(var(--safe-right) + 10px)
+      calc(var(--safe-bottom) + 8px)
+      calc(var(--safe-left) + 10px)!important;
+  }
+  .modal,
+  .service-alert-box,
+  .order-block-box{
+    max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 20px)!important;
+    border-radius:22px!important;
+  }
+  #modalContent{
+    padding:22px 16px 16px!important;
+  }
+  .summary-clean .summary-title{font-size:22px!important;}
+  .summary-clean .summary-total b{font-size:34px!important;}
+}
+
+@media (max-width:340px){
+  .logo-top img{
+    width:clamp(172px,66vw,220px)!important;
+  }
+  .home-inner{
+    margin-top:clamp(260px,36dvh,300px)!important;
+  }
+  h1{font-size:clamp(28px,8.8vw,35px)!important;}
+  .subtitle{font-size:14px!important;margin-bottom:20px!important;}
+  .plate-wrap:after{
+    flex-basis:38px!important;
+    width:38px!important;
+    height:44px!important;
+    font-size:12px!important;
+  }
+  .plate-input,
+  #plateInput.plate-input{
+    width:calc(100vw - var(--safe-left) - var(--safe-right) - 68px)!important;
+    height:54px!important;
+    line-height:54px!important;
+    font-size:clamp(24px,8.8vw,31px)!important;
+    border-radius:17px!important;
+  }
+  .cta{
+    width:clamp(138px,55%,190px)!important;
+    height:52px!important;
+    font-size:15px!important;
+  }
+  .time-tags,
+  .slots,
+  .payments{
+    grid-template-columns:1fr!important;
+  }
+  .day{
+    width:33px!important;
+    height:33px!important;
+  }
+}
+
+@media (min-width:700px){
+  .modal{
+    max-height:min(760px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 40px))!important;
+  }
+}
+</style>
+
+<style id="supplement-upload-exact-center-final">
+/* Exact center fix for supplemental document upload flow only */
+body.supplement-upload-mode,
+body:has(.supplement-upload-home){
+  height:100vh !important;
+  min-height:100vh !important;
+  overflow:hidden !important;
+}
+body.supplement-upload-mode .app,
+body:has(.supplement-upload-home) .app{
+  height:100vh !important;
+  min-height:100vh !important;
+  overflow:hidden !important;
+}
+body.supplement-upload-mode .home-inner,
+body:has(.supplement-upload-home) .home-inner{
+  margin-top:0 !important;
+}
+.supplement-upload-home{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  min-height:100vh !important;
+  margin:0 !important;
+  padding:22px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+.supplement-upload-home .supplement-upload-card,
+#supplementUploadCard,
+#supplementUploadCard.success{
+  position:relative !important;
+  margin:0 auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  left:auto !important;
+  right:auto !important;
+  transform:none !important;
+}
+@supports (height:100dvh){
+  body.supplement-upload-mode,
+  body:has(.supplement-upload-home),
+  body.supplement-upload-mode .app,
+  body:has(.supplement-upload-home) .app,
+  .supplement-upload-home{
+    height:100dvh !important;
+    min-height:100dvh !important;
+  }
+}
+
+/* Corrected home license plate bottom placement */
+.home{
+  justify-content:flex-start!important;
+}
+.home-inner{
+  position:absolute!important;
+  left:50%!important;
+  bottom:calc(var(--safe-bottom) + 18px)!important;
+  transform:translateX(-50%)!important;
+  margin-top:0!important;
+  width:min(92vw,560px)!important;
+  max-width:100%!important;
+  z-index:12!important;
+}
+.home-inner .plate-wrap{
+  margin:0 auto!important;
+}
+.home-inner .cta{
+  margin:16px auto 0!important;
+}
+.home-icons{
+  bottom:calc(var(--safe-bottom) - 80px)!important;
+}
+@media (max-width:390px){
+  .home-inner{
+    bottom:calc(var(--safe-bottom) + 14px)!important;
+    margin-top:0!important;
+  }
+  .home-inner .cta{
+    margin-top:14px!important;
+  }
+}
+@media (max-width:340px){
+  .home-inner{
+    bottom:calc(var(--safe-bottom) + 12px)!important;
+    margin-top:0!important;
+  }
+}
+
+
+
+/* Requested update: home logo stays static + slightly narrower home license plate */
+.logo-top{
+  filter:drop-shadow(0 20px 18px rgba(30,65,90,.16))!important;
+  animation:none!important;
+  transform-origin:center center!important;
+}
+
+.plate-wrap{
+  width:min(88vw,520px)!important;
+}
+.plate-input,
+#plateInput.plate-input{
+  width:clamp(222px,calc(100vw - 112px),310px)!important;
+  max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 104px)!important;
+  font-size:clamp(27px,9.4vw,39px)!important;
+  letter-spacing:clamp(-1px,.45vw,.5px)!important;
+}
+.plate-input::placeholder,
+#plateInput.plate-input::placeholder{
+  font-size:clamp(17px,5.5vw,25px)!important;
+}
+
+@media (max-width:390px){
+  .plate-wrap{
+    width:min(92vw,344px)!important;
+  }
+  .plate-input,
+  #plateInput.plate-input{
+    width:calc(100vw - var(--safe-left) - var(--safe-right) - 88px)!important;
+    max-width:268px!important;
+    font-size:clamp(26px,8.8vw,34px)!important;
+  }
+}
+
+@media (max-width:340px){
+  .plate-wrap{
+    width:min(92vw,316px)!important;
+  }
+  .plate-input,
+  #plateInput.plate-input{
+    width:calc(100vw - var(--safe-left) - var(--safe-right) - 78px)!important;
+    max-width:244px!important;
+    font-size:clamp(23px,8.1vw,29px)!important;
+  }
+}
+</style>
+
+
+<style id="plate-width-final-fix">
+/* Final plate width fix: reduce the input plate itself, keep text sizing unchanged */
+.plate-wrap{
+  width:min(84vw,490px)!important;
+}
+.plate-input,
+#plateInput.plate-input{
+  width:clamp(222px,calc(100vw - 128px),286px)!important;
+  max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 122px)!important;
+}
+.plate-input::placeholder,
+#plateInput.plate-input::placeholder{
+  font-size:clamp(18px,6vw,27px)!important;
+}
+@media (max-width:390px){
+  .plate-wrap{
+    width:min(88vw,326px)!important;
+  }
+  .plate-input,
+  #plateInput.plate-input{
+    width:calc(100vw - var(--safe-left) - var(--safe-right) - 104px)!important;
+    max-width:252px!important;
+  }
+}
+@media (max-width:340px){
+  .plate-wrap{
+    width:min(88vw,304px)!important;
+  }
+  .plate-input,
+  #plateInput.plate-input{
+    width:calc(100vw - var(--safe-left) - var(--safe-right) - 96px)!important;
+    max-width:232px!important;
+  }
+}
+</style>
+
+
+
+<style id="yellow-plate-height-match-il-final">
+/* Match yellow license input height to the blue IL block without changing the IL */
+.plate-input,
+#plateInput.plate-input{
+  height:clamp(46px,15vw,58px)!important;
+  line-height:clamp(46px,15vw,58px)!important;
+}
+@media (max-width:390px){
+  .plate-input,
+  #plateInput.plate-input{
+    height:48px!important;
+    line-height:48px!important;
+  }
+}
+@media (max-width:340px){
+  .plate-input,
+  #plateInput.plate-input{
+    height:44px!important;
+    line-height:44px!important;
+  }
+}
+</style>
+
+<style id="plate-typing-placeholder-style">
+
+/* Animated license plate placeholder */
+.plate-typing-placeholder{
+  position:absolute;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  color:rgba(0,0,0,.88);
+  font-size:clamp(18px,6vw,27px);
+  font-weight:700;
+  letter-spacing:0;
+  line-height:1;
+  direction:rtl;
+  text-align:center;
+  white-space:nowrap;
+}
+.plate-typing-placeholder.hidden{
+  display:none;
+}
+.plate-typing-placeholder .typing-cursor{
+  display:inline-block;
+  width:1px;
+  margin-inline-start:2px;
+  color:rgba(0,0,0,.86);
+  animation:plateTypingCursorBlink .85s steps(1,end) infinite;
+}
+@keyframes plateTypingCursorBlink{
+  0%,48%{opacity:1;}
+  49%,100%{opacity:0;}
+}
+
+
+/* Floating Whisper under logo - added */
+.hero-floating-whisper{
+  position:absolute;
+  top:calc(var(--safe-top) + clamp(170px,23dvh,232px));
+  left:50%;
+  z-index:49;
+  width:min(86vw,380px);
+  height:54px;
+  padding:0 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  pointer-events:none;
+  transform:translateX(-50%);
+}
+.hero-floating-word{
+  position:absolute;
+  color:rgba(16,32,51,.66);
+  font-size:clamp(14px,3.7vw,17px);
+  font-weight:750;
+  line-height:1.45;
+  letter-spacing:-.01em;
+  text-shadow:0 8px 24px rgba(255,255,255,.72);
+  animation:heroFloatingWhisper 3.4s cubic-bezier(.2,.8,.2,1) infinite;
+  will-change:opacity,transform;
+}
+@keyframes heroFloatingWhisper{
+  0%{opacity:0;transform:translateY(16px) scale(.98);}
+  20%,70%{opacity:1;transform:translateY(0) scale(1);}
+  100%{opacity:0;transform:translateY(-18px) scale(1.02);}
+}
+
+</style>
+</head>
+<body>
+  <main class="app">
+    <div class="video-bg" aria-hidden="true"></div>
+    <section class="home" id="home">
+      <div class="logo-top">
+        <img src="logo.png" alt="לוגו">
+      </div>
+      <div class="home-inner">
+        <div class="logo-spacer" aria-hidden="true">
+          <img src="logo.png" alt="">
+        </div>
+        <div class="plate-wrap">
+          <div class="plate-label">הזן מספר רכב</div>
+          <input id="plateInput" class="plate-input" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="" />
+          <span id="plateTypingPlaceholder" class="plate-typing-placeholder" aria-hidden="true"></span>
+        </div>
+        <button class="cta" id="bookBtn">הזמן שינוע</button>
+      </div>
+    </section>
+
+<section class="modal-shell" id="modalShell" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <div id="modalContent"></div>
+      </div>
+    </section>
+
+
+    <section class="service-alert-shell" id="serviceAlert" role="dialog" aria-modal="true">
+      <div class="service-alert-box">
+        <div class="service-alert-title">לא ניתן להזמין שינוע לכתובת שנבחרה</div>
+        <button class="service-alert-btn" onclick="closeServiceAlert()">הבנתי</button>
+      </div>
+    </section>
+
+
+    <section class="order-block-shell" id="orderBlockAlert" role="dialog" aria-modal="true">
+      <div class="order-block-box">
+        <div class="order-block-title" id="orderBlockTitle">קיימת הזמנה פעילה לרכב זה</div>
+        <div class="order-block-text" id="orderBlockText">כדי לצפות בסטטוס ההזמנה,<br>הזן את מספר הפלאפון שלך.</div>
+        <div class="order-block-actions" id="orderBlockActions">
+          <button class="order-block-btn" onclick="closeOrderBlockAlert()">הבנתי</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracking-shell" id="trackingShell" role="dialog" aria-modal="true">
+      <main class="tracking-card" id="trackingCard"></main>
+    </section>
+
+    <section class="cancel-shell" id="cancelShell" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+      <div class="cancel-modal">
+        <div class="cancel-content">
+          <h1 class="cancel-title" id="cancelTitle">ביטול בקשת שינוע</h1>
+          <p class="cancel-text">נשמח להבין מה הסיבה לביטול הבקשה.</p>
+          <div class="cancel-reason-box">
+            <label class="cancel-reason-label" for="cancelReason">סיבת הביטול</label>
+            <select class="cancel-reason-select" id="cancelReason" onchange="toggleOtherCancelReason(this)">
+              <option value="">בחר סיבת ביטול</option>
+              <option>קבעתי מועד אחר</option>
+              <option>כבר טיפלתי ברכב</option>
+              <option>איני זקוק לשירות כרגע</option>
+              <option>בעיה בתאריך או בשעה</option>
+              <option>סיבה אחרת</option>
+            </select>
+            <textarea class="cancel-reason-note" id="otherCancelReasonNote" placeholder="הערה נוספת (אופציונלי)"></textarea>
+          </div>
+          <div class="cancel-info" id="cancelInfo">ניתן לבטל עד 24 שעות לפני מועד השינוע.</div>
+          <div class="cancel-actions">
+            <button class="cancel-btn primary" id="confirmCancelBtn" type="button" onclick="confirmCancelOrder()">בטל בקשה</button>
+            <button class="cancel-btn back" type="button" onclick="closeCancelPopup()">חזור למעקב</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="success-screen" id="successScreen">
+      <div class="success-card">
+        <div class="success-lottie-wrap">
+          <div id="successAnim" aria-hidden="true"></div>
+          <div class="success-fallback-check" id="successFallbackCheck" aria-hidden="true"></div>
+        </div>
+        <h2>הבקשה התקבלה</h2>
+        <p>נעדכן אותך בהודעת WhatsApp<br>לאחר בדיקה ואישור.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="restartApp()">סיום</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = s => document.querySelector(s);
+
+    const successAnimationData = {"nm":"Main Scene","ddd":0,"h":512,"w":512,"meta":{"g":"@lottiefiles/creator 1.59.0"},"layers":[{"ty":4,"nm":"check","sr":1,"st":0,"op":240,"ip":0,"hd":false,"ddd":0,"bm":0,"hasMask":false,"ao":0,"ks":{"a":{"a":0,"k":[0,0,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6},"sk":{"a":0,"k":0},"p":{"a":0,"k":[256,256,0],"ix":2},"r":{"a":0,"k":0,"ix":10},"sa":{"a":0,"k":0},"o":{"a":0,"k":100,"ix":11}},"shapes":[{"ty":"gr","bm":0,"hd":false,"mn":"ADBE Vector Group","nm":"Shape 1","ix":1,"cix":2,"np":4,"it":[{"ty":"sh","bm":0,"hd":false,"mn":"ADBE Vector Shape - Group","nm":"Path 1","ix":1,"d":1,"ks":{"a":0,"k":{"c":false,"i":[[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0]],"v":[[-82.5,4.5],[-31,55],[73,-52.5]]},"ix":2}},{"ty":"tm","bm":0,"hd":false,"mn":"ADBE Vector Filter - Trim","nm":"Trim Paths 1","ix":2,"e":{"a":1,"k":[{"o":{"x":1,"y":0.076},"i":{"x":0.667,"y":1},"s":[0],"t":60},{"s":[100],"t":85}],"ix":2},"o":{"a":0,"k":0,"ix":3},"s":{"a":0,"k":0,"ix":1},"m":1},{"ty":"st","bm":0,"hd":false,"mn":"ADBE Vector Graphic - Stroke","nm":"Stroke 1","lc":2,"lj":2,"ml":1,"o":{"a":0,"k":100,"ix":4},"w":{"a":0,"k":30,"ix":5},"c":{"a":0,"k":[1,1,1],"ix":3}},{"ty":"tr","a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"sk":{"a":0,"k":0,"ix":4},"p":{"a":0,"k":[0,0],"ix":2},"r":{"a":0,"k":0,"ix":6},"sa":{"a":0,"k":0,"ix":5},"o":{"a":0,"k":100,"ix":7}}]}],"ind":1},{"ty":4,"nm":"Shape Layer 2","sr":1,"st":0,"op":240,"ip":0,"hd":false,"ddd":0,"bm":0,"hasMask":false,"ao":0,"ks":{"a":{"a":0,"k":[0,0,0],"ix":1},"s":{"a":1,"k":[{"o":{"x":0.656,"y":0.872},"i":{"x":0,"y":0.98},"s":[0,0,100],"t":20},{"s":[150,150,100],"t":60}],"ix":6},"sk":{"a":0,"k":0},"p":{"a":0,"k":[256,257.86,0],"ix":2},"r":{"a":0,"k":0,"ix":10},"sa":{"a":0,"k":0},"o":{"a":0,"k":100,"ix":11}},"shapes":[{"ty":"gr","bm":0,"hd":false,"mn":"ADBE Vector Group","nm":"Ellipse 1","ix":1,"cix":2,"np":3,"it":[{"ty":"el","bm":0,"hd":false,"mn":"ADBE Vector Shape - Ellipse","nm":"Ellipse Path 1","d":1,"p":{"a":0,"k":[0,0],"ix":3},"s":{"a":0,"k":[236,236],"ix":2}},{"ty":"fl","bm":0,"hd":false,"mn":"ADBE Vector Graphic - Fill","nm":"Fill 1","c":{"a":0,"k":[0.1725,0.8549,0.5804],"ix":4},"r":1,"o":{"a":0,"k":100,"ix":5}},{"ty":"tr","a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"sk":{"a":0,"k":0,"ix":4},"p":{"a":0,"k":[0,-3],"ix":2},"r":{"a":0,"k":0,"ix":6},"sa":{"a":0,"k":0,"ix":5},"o":{"a":0,"k":100,"ix":7}}]}],"ind":2}],"v":"5.7.0","fr":60,"op":130,"ip":0,"assets":[]};
+    let successAnimationInstance = null;
+
+    function showSuccessFallback(){
+      const animEl = document.getElementById('successAnim');
+      const fallbackEl = document.getElementById('successFallbackCheck');
+      if(animEl) animEl.style.display = 'none';
+      if(fallbackEl) fallbackEl.style.display = 'flex';
+      if(navigator.vibrate) navigator.vibrate(35);
+    }
+
+    function playSuccessAnimation(){
+      const animEl = document.getElementById('successAnim');
+      const fallbackEl = document.getElementById('successFallbackCheck');
+      if(!animEl) return;
+      animEl.style.display = 'block';
+      if(fallbackEl) fallbackEl.style.display = 'none';
+
+      if(!window.lottie){
+        showSuccessFallback();
+        return;
+      }
+
+      try{
+        if(successAnimationInstance){
+          successAnimationInstance.destroy();
+          successAnimationInstance = null;
+        }
+        successAnimationInstance = lottie.loadAnimation({
+          container: animEl,
+          renderer: 'svg',
+          loop: false,
+          autoplay: true,
+          animationData: successAnimationData
+        });
+        successAnimationInstance.addEventListener('complete', () => {
+          if(navigator.vibrate) navigator.vibrate(35);
+        });
+        setTimeout(() => {
+          if(!document.querySelector('#successAnim svg')) showSuccessFallback();
+        }, 900);
+      }catch(e){
+        showSuccessFallback();
+      }
+    }
+
+
+function backButton(stepNum){
+return `<button class="back-link-btn" onclick="openStep(${stepNum})">חזרה</button>`;
+}
+function backButtonToVehicle(){
+return `<button class="back-link-btn" onclick="showVehicleConfirm()">חזרה</button>`;
+}
+
+    const VEHICLE_API_URL = 'https://vehicle-api-81941134785.us-central1.run.app/vehicle';
+    const GOOGLE_MAPS_API_KEY = 'AIzaSyCAxMKUWT0raBOsotHR8-dp3zmmrOjqiL8';
+    const BUSINESS_ID = 'shinua';
+    const TEST_BOOKING_WINDOW_DAYS = 60;
+    const state = { plate:'', vehicleApproved:false, vehicle:{make:'',model:'',year:'',licenseExpiry:'',licenseValid:false}, oldCarApproval:{ required:false, type:'', vehicleAge:null, mode:'', extraPrice:0, label:'' }, address:{city:'',street:'',house:'',formatted:'',lat:null,lng:null}, date:'', time:'', name:'', phone:'', notes:'', docs:{license:null,insurance:null,id:null,oldApproval:null}, payment:'', basePrice:349, price:'₪349' };
+    const SERVICE_AREA = {
+      minLat: 32.145,
+      maxLat: 32.470,
+      minLng: 34.765,
+      maxLng: 35.065
+    };
+    const SERVICE_CITY_KEYWORDS = [
+      'הרצליה','רעננה','כפר סבא','הוד השרון','רמת השרון','נתניה','אבן יהודה','קדימה','צורן','תל מונד','כפר יונה','עמק חפר','פרדסיה','פרדס חנה','כרכור','חדרה','יקום','געש','שפיים','רשפון','בני ציון','בצרה','חרוצים','שדה ורבורג','גן חיים','רמות השבים','נווה ימין','גני עם','ירקונה','מתן','נירית','צופית','אלישמע','נווה ירק','צור יצחק','כוכב יאיר','צור יגאל','קלנסווה','טירה','טייבה','נורדיה','תנובות','ינוב','בורגתה','חניאל','בית יצחק','שער חפר','בת חפר','יד חנה','בחן','גן יאשיה','עין החורש','כפר הרא"ה','אליכין','אור עקיבא','קיסריה','בנימינה','גבעת עדה','זכרון יעקב','פוריידיס','ג׳סר א-זרקא','גסר א-זרקא'
+    ];
+
+    const ACTIVE_ORDER_STATUSES_FOR_DUPLICATE = [
+      'pending_approval','waiting_documents','waiting_payment','waiting_pickup','approved','new','assigned','picked','picked_up','at_test','in_process','returning','returning_to_customer',
+      'rejected','declined',
+      'ממתין','בתהליך','נאסף','בדרך חזרה','נדחה','נדחו','נדחתה'
+    ];
+    const COMPLETED_ORDER_STATUSES = ['returned','completed','done','הוחזר','הושלם'];
+
+    function parseHebrewDate(value){
+      if(!value) return null;
+      const str = String(value).trim();
+      const hebrewMatch = str.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+      if(hebrewMatch){
+        const day = Number(hebrewMatch[1]);
+        const month = Number(hebrewMatch[2]) - 1;
+        const year = Number(hebrewMatch[3]);
+        const date = new Date(year, month, day);
+        return Number.isNaN(date.getTime()) ? null : date;
+      }
+      const isoDate = new Date(str);
+      return Number.isNaN(isoDate.getTime()) ? null : isoDate;
+    }
+
+    function daysUntilDate(date){
+      if(!date) return null;
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const target = new Date(date);
+      target.setHours(0,0,0,0);
+      return Math.ceil((target - today) / 86400000);
+    }
+
+    function getLicenseTestWindowInfo(){
+      const expiryDate = parseHebrewDate(state.vehicle.licenseExpiry);
+      const daysUntilExpiry = daysUntilDate(expiryDate);
+      return {
+        licenseExpiryRaw: state.vehicle.licenseExpiry || '',
+        licenseExpiryParsedIso: expiryDate ? expiryDate.toISOString() : '',
+        daysUntilExpiry,
+        withinTestWindow60Days: typeof daysUntilExpiry === 'number' ? daysUntilExpiry <= TEST_BOOKING_WINDOW_DAYS : null,
+        licenseAlreadyExpired: typeof daysUntilExpiry === 'number' ? daysUntilExpiry < 0 : null,
+        source: 'vehicle_api'
+      };
+    }
+
+    function formatHebrewDate(date){
+      if(!date || Number.isNaN(date.getTime())) return '';
+      return date.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'});
+    }
+
+    function getEarliestBookingDate(){
+      const expiryDate = parseHebrewDate(state.vehicle.licenseExpiry);
+      if(!expiryDate) return null;
+      const earliest = new Date(expiryDate);
+      earliest.setHours(0,0,0,0);
+      earliest.setDate(earliest.getDate() - TEST_BOOKING_WINDOW_DAYS);
+      return earliest;
+    }
+
+    function getBookingAvailabilityInfo(){
+      const earliest = getEarliestBookingDate();
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      return {
+        earliest,
+        earliestText: earliest ? formatHebrewDate(earliest) : '',
+        canBookNow: earliest ? earliest <= today : true
+      };
+    }
+
+    function validateLicenseTestWindow(){
+      const testWindow = getLicenseTestWindowInfo();
+
+      if(typeof testWindow.daysUntilExpiry !== 'number'){
+        showOrderBlockAlert(
+          'לא ניתן לאמת את תוקף הרישיון',
+          'לא נמצא תוקף רישיון תקין לרכב זה. יש לבדוק את מספר הרכב ולנסות שוב.'
+        );
+        return false;
+      }
+
+      if(testWindow.daysUntilExpiry > TEST_BOOKING_WINDOW_DAYS){
+        showOrderBlockAlert(
+          'מוקדם מדי להזמין שינוע לטסט',
+          `ניתן להזמין שינוע רק כאשר מועד הטסט נמצא בטווח של ${TEST_BOOKING_WINDOW_DAYS} יום. תוקף הרישיון של הרכב הוא ${state.vehicle.licenseExpiry}.`
+        );
+        return false;
+      }
+
+      return true;
+    }
+
+
+    function getVehicleAge(){
+      const year = Number(state.vehicle.year);
+      if(!year || year < 1900) return null;
+      return new Date().getFullYear() - year;
+    }
+
+    function getOldCarRequirement(){
+      const age = getVehicleAge();
+      if(age === null || age < 15) return { required:false, type:'', vehicleAge:age, label:'', title:'', text:'' };
+      if(age >= 19){
+        return {
+          required:true,
+          type:'old_vehicle',
+          vehicleAge:age,
+          label:'אישור רכב מיושן',
+          title:'נדרש אישור לרכב מיושן',
+          text:'זיהינו שהרכב בן ' + age + ' שנים. כדי להמשיך נדרש אישור מתאים לרכב מיושן.'
+        };
+      }
+      return {
+        required:true,
+        type:'brakes',
+        vehicleAge:age,
+        label:'אישור בלמים',
+        title:'נדרש אישור בלמים',
+        text:'זיהינו שהרכב בן ' + age + ' שנים. כדי להמשיך נדרש אישור בלמים מתאים.'
+      };
+    }
+
+    function updateDisplayedPrice(){
+      const total = Number(state.basePrice || 0) + Number(state.oldCarApproval?.extraPrice || 0);
+      state.price = `₪${total}`;
+      return total;
+    }
+
+    function oldCarModeText(){
+      const mode = state.oldCarApproval?.mode;
+      if(!state.oldCarApproval?.required) return '';
+      if(mode === 'upload') return 'קובץ מצורף';
+      if(mode === 'service') return 'הפקה על ידינו (+₪200)';
+      return 'לא נבחר';
+    }
+
+    function setOldCarApprovalMode(mode){
+      const req = getOldCarRequirement();
+      state.oldCarApproval = {
+        required: Boolean(req.required),
+        type: req.type || '',
+        vehicleAge: req.vehicleAge,
+        mode,
+        extraPrice: mode === 'service' ? 200 : 0,
+        label: req.label || ''
+      };
+      if(mode !== 'upload') state.docs.oldApproval = null;
+      updateDisplayedPrice();
+      closeModal();
+      openStep(1);
+    }
+
+    function showOldCarApprovalPopup(){
+      const req = getOldCarRequirement();
+      if(!req.required) return false;
+      state.oldCarApproval = {
+        required:true,
+        type:req.type,
+        vehicleAge:req.vehicleAge,
+        mode:'',
+        extraPrice:0,
+        label:req.label
+      };
+      updateDisplayedPrice();
+      openModal(`
+        <div class="approval-alert-card">
+          <div class="approval-badge">⚠</div>
+          <h2 class="approval-title">${req.title}</h2>
+          <p class="approval-text">${req.text}<br>בחר איך תרצה לטפל בזה:</p>
+          <div class="approval-actions">
+            <button class="approval-choice primary" onclick="setOldCarApprovalMode('upload')">אצרף בהמשך ההרשמה</button>
+            <button class="approval-choice service" onclick="setOldCarApprovalMode('service')">הפיקו עבורי אישור (+₪200)</button>
+          </div>
+          ${backButtonToVehicle()}
+        </div>`, 16);
+      return true;
+    }
+
+    function isCompletedOrderStatus(status){
+      const normalized = String(status || '').trim().toLowerCase();
+      return COMPLETED_ORDER_STATUSES.some(s => String(s).trim().toLowerCase() === normalized);
+    }
+
+    function isActiveOrderStatus(status){
+      const normalized = String(status || 'new').trim().toLowerCase();
+      if(isCompletedOrderStatus(normalized)) return false;
+      return ACTIVE_ORDER_STATUSES_FOR_DUPLICATE.some(s => String(s).trim().toLowerCase() === normalized);
+    }
+
+    let blockedOrderForTracking = null;
+
+    function normalizePhone(v){
+      const digits = String(v || '').replace(/\D/g,'').slice(0,12);
+      if(digits.startsWith('972')) return ('0' + digits.slice(3)).slice(0,10);
+      return digits.slice(0,10);
+    }
+
+    function getOrderPhone(order){
+      return order?.customer?.phone ||
+        order?.customer?.phoneNumber ||
+        order?.client?.phone ||
+        order?.client?.phoneNumber ||
+        order?.customerPhone ||
+        order?.phone ||
+        order?.phoneNumber ||
+        order?.clientPhone ||
+        order?.contactPhone ||
+        '';
+    }
+
+    function cleanActiveOrderPhoneInput(){
+      const input = $('#activeOrderPhoneInput');
+      if(input) input.value = normalizePhone(input.value);
+      const error = $('#activeOrderPhoneError');
+      if(error) error.textContent = '';
+    }
+
+    function verifyBlockedOrderPhone(){
+      const input = $('#activeOrderPhoneInput');
+      const error = $('#activeOrderPhoneError');
+      const entered = normalizePhone(input?.value || '');
+      const expected = normalizePhone(getOrderPhone(blockedOrderForTracking));
+
+      if(!entered || entered.length !== 10){
+        if(error) error.textContent = 'נא להזין מספר פלאפון תקין.';
+        if(input) input.focus();
+        return false;
+      }
+
+      if(!expected || entered !== expected){
+        if(error) error.textContent = 'מספר הפלאפון אינו תואם להזמנה.';
+        if(input) input.focus();
+        return false;
+      }
+
+      if(error) error.textContent = '';
+      return true;
+    }
+
+    function showOrderBlockAlert(title, text, options = {}){
+      const shell = $('#orderBlockAlert');
+      if(!shell){ alert(text || title); return; }
+      blockedOrderForTracking = options.order || null;
+      const titleEl = $('#orderBlockTitle');
+      const textEl = $('#orderBlockText');
+      const actionsEl = $('#orderBlockActions');
+      if(titleEl) titleEl.textContent = title || 'קיימת הזמנה פעילה לרכב זה';
+      if(textEl){
+        textEl.innerHTML = blockedOrderForTracking ? `
+          כדי לצפות בסטטוס ההזמנה,<br>הזן את מספר הפלאפון שלך.
+          <div style="margin-top:18px;text-align:right;">
+            <input id="activeOrderPhoneInput" class="field" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="" style="width:100%;text-align:center;direction:ltr;font-weight:900;" oninput="cleanActiveOrderPhoneInput();">
+            <div id="activeOrderPhoneError" style="min-height:20px;margin-top:8px;color:#c94b4b;font-size:13px;font-weight:800;text-align:center;"></div>
+          </div>
+        ` : (text || '');
+      }
+      if(actionsEl){
+        actionsEl.innerHTML = blockedOrderForTracking ? `
+          <button class="order-block-btn" onclick="openTrackingFromBlockedOrder()">מעבר למעקב הזמנה</button>
+          <button class="order-block-btn secondary" onclick="closeOrderBlockAlert()">חזרה למסך הראשי</button>
+        ` : `
+          <button class="order-block-btn" onclick="closeOrderBlockAlert()">הבנתי</button>
+        `;
+      }
+      shell.classList.add('active');
+      setTimeout(() => {
+        const phoneInput = $('#activeOrderPhoneInput');
+        if(phoneInput){
+          phoneInput.focus();
+          phoneInput.onkeydown = (event) => {
+            const allowed = ['Backspace','Delete','ArrowLeft','ArrowRight','Tab','Home','End'];
+            if(allowed.includes(event.key) || event.ctrlKey || event.metaKey) return;
+            if(!/^\d$/.test(event.key)) event.preventDefault();
+          };
+        }
+      }, 120);
+    }
+
+    function closeOrderBlockAlert(){
+      $('#orderBlockAlert')?.classList.remove('active');
+      blockedOrderForTracking = null;
+    }
+
+    function getOrderCustomerName(order){
+      return order?.customerName || order?.customer?.name || order?.name || state.name || 'לקוח יקר';
+    }
+
+    function escapeTrackingHtml(value){
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function getOrderStatus(order){
+      return String(order?.status || order?.rawStatus || '').trim();
+    }
+
+    function isCancelledOrderStatus(status){
+      const normalized = String(status || '').trim().toLowerCase();
+      return ['cancelled','canceled','cancelled_by_customer','בוטל'].includes(normalized);
+    }
+
+    function isOrderCancellable(order){
+      const status = getOrderStatus(order);
+      const rawStatus = String(order?.rawStatus || '').trim();
+      if(isCancelledOrderStatus(status) || isCancelledOrderStatus(rawStatus)) return false;
+      const allowed = ['pending_approval','waiting_payment','waiting_pickup','approved','new','ממתין לאישור','ממתין לתשלום','ממתין'];
+      const allowedStatus = allowed.includes(status) || allowed.includes(rawStatus);
+      if(!allowedStatus) return false;
+      return !isLessThan24HoursBeforePickup(order);
+    }
+
+    function isLessThan24HoursBeforePickup(order){
+      if(!order?.date || !order?.time) return false;
+      const pickup = new Date(`${order.date}T${String(order.time).trim()}:00`);
+      if(Number.isNaN(pickup.getTime())) return false;
+      return pickup.getTime() - Date.now() < 24 * 60 * 60 * 1000;
+    }
+
+    function getCancelBlockedMessage(order){
+      return isLessThan24HoursBeforePickup(order) ? 'לא ניתן לבטל דרך האפליקציה פחות מ־24 שעות לפני מועד השינוע. ניתן ליצור קשר בווצאפ.' : '';
+    }
+
+
+    function getCustomerActionNote(order){
+      return String(order?.documentsRequest || order?.documentsUpdateNote || order?.missingDocument || order?.reason || '').trim();
+    }
+
+    function getRejectedNote(order){
+      const notes = String(order?.notes || '').trim();
+      const reasonFromNotes = (notes.match(/נדחה[^\n]*\n\n([\s\S]*)$/) || [])[1];
+      return String(order?.rejectionReason || order?.reason || reasonFromNotes || '').trim();
+    }
+
+    function getUploadLink(order){
+      if(order?.documentsUploadLink) return order.documentsUploadLink;
+      const orderId = encodeURIComponent(order?.orderId || order?.id || state.orderId || '');
+      return `index.html?upload=1&orderId=${orderId}`;
+    }
+
+    function getPaymentStatus(order){
+      return String(order?.paymentStatus || order?.payment?.status || '').trim();
+    }
+
+    function isTrackingPaymentPaid(order){
+      const status = getOrderStatus(order);
+      const rawStatus = String(order?.rawStatus || '').trim();
+      const paymentStatus = getPaymentStatus(order);
+      return ['paid','שולם','success','completed'].includes(paymentStatus) ||
+             ['waiting_pickup','ממתין','assigned'].includes(status) ||
+             ['waiting_pickup','ממתין','assigned'].includes(rawStatus);
+    }
+
+    function isTrackingWaitingPayment(order){
+      const status = getOrderStatus(order);
+      const rawStatus = String(order?.rawStatus || '').trim();
+      return ['waiting_payment','approved','ממתין לתשלום'].includes(status) ||
+             ['waiting_payment','approved','ממתין לתשלום'].includes(rawStatus);
+    }
+
+    function getTrackingStepIndex(order){
+      const status = getOrderStatus(order);
+      const rawStatus = String(order?.rawStatus || '').trim();
+
+      if(isCompletedOrderStatus(status) || isCompletedOrderStatus(rawStatus)) return 6;
+      if(['returning','בדרך חזרה'].includes(status) || ['returning','בדרך חזרה'].includes(rawStatus)) return 5;
+      if(['picked','picked_up','at_test','in_process','בתהליך','נאסף'].includes(status) || ['picked','picked_up','at_test','in_process','בתהליך','נאסף'].includes(rawStatus)) return 4;
+      if(isTrackingPaymentPaid(order)) return 4;
+      if(isTrackingWaitingPayment(order)) return 3;
+      if(['pending_approval','new',''].includes(status) || ['pending_approval','new',''].includes(rawStatus)) return 1;
+
+      return 1;
+    }
+
+    function buildTrackingSteps(order){
+      const current = getTrackingStepIndex(order);
+      const paymentPaid = isTrackingPaymentPaid(order) || current > 3;
+      const waitingPayment = isTrackingWaitingPayment(order) && !paymentPaid;
+      const status = getOrderStatus(order);
+      const rawStatus = String(order?.rawStatus || '').trim();
+      const pickedStatuses = ['picked','picked_up','at_test','in_process','בתהליך','נאסף'];
+      const isPicked = pickedStatuses.includes(status) || pickedStatuses.includes(rawStatus);
+      const isReturned = isCompletedOrderStatus(status) || isCompletedOrderStatus(rawStatus);
+      const isReturning = ['returning','בדרך חזרה'].includes(status) || ['returning','בדרך חזרה'].includes(rawStatus);
+
+      const step4Title = (isPicked || isReturning || isReturned) ? 'הרכב בטיפול' : 'ממתין לאיסוף הרכב';
+      const step4Sub = (isPicked || isReturning || isReturned) ? 'הנהג מטפל בתהליך השינוע' : 'השינוע אושר והנהג יגיע במועד שנקבע';
+
+      const steps = [
+        {title:'הבקשה התקבלה', sub:'הפרטים נקלטו ונשלחו לבדיקה'},
+        {title:'הבקשה אושרה', sub:'הבקשה נבדקה ואושרה להמשך טיפול'},
+        {
+          title: waitingPayment ? 'ממתין לתשלום' : 'התשלום התקבל',
+          sub: waitingPayment ? 'להמשך אישור ההזמנה יש להשלים את התשלום' : 'התשלום אושר וההזמנה פעילה'
+        },
+        {title:step4Title, sub:step4Sub},
+        {title:'הרכב בדרך חזרה', sub:''},
+        {title:'השינוע הושלם', sub:''}
+      ];
+      return steps.map((item, i) => {
+        const num = i + 1;
+        const state = num < current ? 'done' : (num === current ? 'current' : 'pending');
+        return {...item, num, state, sub: state === 'done' ? '' : item.sub};
+      });
+    }
+
+    function renderTrackingSpecialScreen(order, type){
+      const card = $('#trackingCard');
+      if(!card) return;
+      const customerName = escapeTrackingHtml(getOrderCustomerName(order));
+      const isRejected = type === 'rejected';
+      const isCancelled = type === 'cancelled';
+      const note = isRejected ? getRejectedNote(order) : (isCancelled ? (order?.cancellationReason || order?.cancelReason || order?.reason || '') : getCustomerActionNote(order));
+      const safeNote = escapeTrackingHtml(note || (isRejected || isCancelled ? 'לא צוינה סיבה.' : 'יש להשלים פרטים לצורך המשך הטיפול בבקשה.'));
+      const uploadLinkJs = escapeTrackingHtml(JSON.stringify(getUploadLink(order)));
+
+      if(isCancelled){
+        card.innerHTML = `
+        <section class="tracking-special" aria-label="סטטוס השינוע">
+          <div class="tracking-special-icon rejected">×</div>
+          <h2>הבקשה בוטלה</h2>
+          <div class="tracking-note-box">
+            <span class="tracking-note-label">סיבת הביטול</span>
+            ${safeNote || 'לא צוינה סיבה.'}
+          </div>
+        </section>
+        <div class="tracking-actions">
+          <button class="tracking-btn primary" type="button" onclick="closeTrackingScreen()">סגור</button>
+        </div>`;
+        return;
+      }
+
+      if(!isRejected){
+        card.innerHTML = `
+          <div class="tracking-title">
+            <div class="tracking-title-main">שלום ${customerName},</div>
+            <div class="tracking-title-sub">להלן סטטוס השינוע העדכני שלך</div>
+          </div>
+<section class="tracking-timeline" aria-label="ציר התקדמות השינוע">
+            <div class="tracking-step done">
+              <div class="tracking-dot">✓</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">הבקשה התקבלה</p>
+                
+              </div>
+            </div>
+
+            <div class="tracking-step done">
+              <div class="tracking-dot">✓</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">הבקשה נבדקה</p>
+                
+              </div>
+            </div>
+
+            <div class="tracking-step current docs-current">
+              <div class="tracking-dot">!</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">נדרשת פעולה מצדך</p>
+                <p class="tracking-step-sub">לאחר השלמת הפעולה נמשיך את הטיפול בבקשה</p>
+                <div class="tracking-inline-missing">${safeNote}</div>
+              </div>
+            </div>
+
+            <div class="tracking-step pending">
+              <div class="tracking-dot">4</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">הבקשה תאושר להמשך</p>
+                <p class="tracking-step-sub">לאחר בדיקת העדכון יישלח קישור לתשלום</p>
+              </div>
+            </div>
+
+            <div class="tracking-step pending">
+              <div class="tracking-dot">5</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">הרכב בטיפול</p>
+                
+              </div>
+            </div>
+
+            <div class="tracking-step pending">
+              <div class="tracking-dot">6</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">השינוע הושלם</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="tracking-actions">
+            <button class="tracking-btn primary" type="button" onclick="window.location.href=${uploadLinkJs}">העלה מסמכים</button>
+            <button class="tracking-btn secondary" type="button" onclick="closeTrackingScreen()">חזרה</button>
+          </div>
+        `;
+        return;
+      }
+
+      card.innerHTML = `
+        <div class="tracking-title">
+          <div class="tracking-title-main">שלום ${customerName},</div>
+          <div class="tracking-title-sub">להלן סטטוס השינוע העדכני שלך</div>
+        </div>
+        <section class="tracking-special" aria-label="סטטוס השינוע">
+          <div class="tracking-special-icon rejected">×</div>
+          <h2>הבקשה נדחתה</h2>
+          <p>לצערנו לא ניתן להמשיך בטיפול בבקשה.</p>
+          <div class="tracking-note-box">
+            <span class="tracking-note-label">סיבת הדחייה</span>
+            ${safeNote}
+          </div>
+        </section>
+        <div class="tracking-actions">
+          <button class="tracking-btn primary" type="button" onclick="window.location.href='tel:0523971954'">צור קשר</button>
+          <button class="tracking-btn secondary" type="button" onclick="closeTrackingScreen()">חזרה</button>
+        </div>
+      `;
+    }
+
+    function renderTrackingScreen(order){
+      const card = $('#trackingCard');
+      if(!card) return;
+      const status = getOrderStatus(order);
+      if(status === 'waiting_documents' || status === 'ממתין למסמכים'){
+        renderTrackingSpecialScreen(order, 'waiting_documents');
+        return;
+      }
+      if(status === 'rejected' || status === 'נדחה'){
+        renderTrackingSpecialScreen(order, 'rejected');
+        return;
+      }
+      if(isCancelledOrderStatus(status) || isCancelledOrderStatus(order?.rawStatus)){
+        renderTrackingSpecialScreen(order, 'cancelled');
+        return;
+      }
+      const customerName = escapeTrackingHtml(getOrderCustomerName(order));
+      const steps = buildTrackingSteps(order);
+      card.innerHTML = `
+        <div class="tracking-title">
+          <div class="tracking-title-main">שלום ${customerName},</div>
+          <div class="tracking-title-sub">להלן סטטוס השינוע העדכני שלך</div>
+        </div>
+        <section class="tracking-timeline" aria-label="ציר התקדמות השינוע">
+          ${steps.map(step => `
+            <div class="tracking-step ${step.state}">
+              <div class="tracking-dot">${step.state === 'done' ? '✓' : step.num}</div>
+              <div class="tracking-content">
+                <p class="tracking-step-title">${escapeTrackingHtml(step.title)}</p>
+                ${step.sub ? `<p class="tracking-step-sub">${escapeTrackingHtml(step.sub)}</p>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </section>
+        <div class="tracking-actions">
+          ${isOrderCancellable(order) ? `<button class="tracking-btn cancel" type="button" onclick="openCancelPopup()">ביטול בקשה</button>` : (getCancelBlockedMessage(order) ? `<div class="cancel-info">${escapeTrackingHtml(getCancelBlockedMessage(order))}</div>` : '')}
+          <button class="tracking-btn primary" type="button" onclick="closeTrackingScreen()">חזרה</button>
+        </div>
+      `;
+    }
+
+    async function getFreshTrackingOrder(order){
+      const baseOrder = order || blockedOrderForTracking || {};
+      const directId = baseOrder.id || baseOrder.orderId || state.orderId || '';
+      const db = getFirestoreDb();
+
+      try{
+        if(directId){
+          const ref = db.collection('businesses').doc(BUSINESS_ID).collection('orders');
+          const snap = await ref.doc(directId).get();
+          if(snap.exists){
+            return { id:snap.id, ...(snap.data() || {}) };
+          }
+          for(const field of ['orderId','orderCode','id']){
+            const q = await ref.where(field,'==',directId).limit(1).get();
+            if(!q.empty){
+              const doc = q.docs[0];
+              return { id:doc.id, ...(doc.data() || {}) };
+            }
+          }
+        }
+
+        const plateDigits = baseOrder.plateDigits || digitsOnly(baseOrder.plate || state.plate || '');
+        if(plateDigits){
+          const snap = await db.collection('businesses')
+            .doc(BUSINESS_ID)
+            .collection('orders')
+            .where('plateDigits','==',plateDigits)
+            .limit(20)
+            .get();
+
+          let latest = null;
+          snap.forEach(doc => {
+            const data = { id:doc.id, ...(doc.data() || {}) };
+            if(!latest){
+              latest = data;
+              return;
+            }
+            const a = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : (data.createdAt?.toMillis ? data.createdAt.toMillis() : 0);
+            const b = latest.updatedAt?.toMillis ? latest.updatedAt.toMillis() : (latest.createdAt?.toMillis ? latest.createdAt.toMillis() : 0);
+            if(a > b) latest = data;
+          });
+
+          if(latest) return latest;
+        }
+      }catch(err){
+        console.warn('tracking_fresh_order_failed', err);
+      }
+
+      return baseOrder;
+    }
+
+    async function openTrackingScreen(order){
+      const freshOrder = await getFreshTrackingOrder(order || blockedOrderForTracking || {});
+      blockedOrderForTracking = freshOrder || order || blockedOrderForTracking || {};
+      renderTrackingScreen(blockedOrderForTracking);
+      $('#orderBlockAlert')?.classList.remove('active');
+      $('#modalShell')?.classList.remove('active');
+      $('#trackingShell')?.classList.add('active');
+    }
+
+
+    function toggleOtherCancelReason(select){
+      const note = $('#otherCancelReasonNote');
+      const isOther = select?.value === 'סיבה אחרת';
+      note?.classList.toggle('show', isOther);
+      if(!isOther && note) note.value = '';
+    }
+
+    function openCancelPopup(){
+      const order = blockedOrderForTracking || {};
+      const msg = getCancelBlockedMessage(order);
+      if(msg){ alert(msg); return; }
+      const reason = $('#cancelReason');
+      const note = $('#otherCancelReasonNote');
+      if(reason) reason.value = '';
+      if(note){ note.value = ''; note.classList.remove('show'); }
+      $('#cancelShell')?.classList.add('active');
+    }
+
+    function closeCancelPopup(){
+      $('#cancelShell')?.classList.remove('active');
+    }
+
+    async function confirmCancelOrder(){
+      const order = blockedOrderForTracking || {};
+      const reasonEl = $('#cancelReason');
+      const noteEl = $('#otherCancelReasonNote');
+      const reason = String(reasonEl?.value || '').trim();
+      const note = String(noteEl?.value || '').trim();
+      if(!reason){ alert('יש לבחור סיבת ביטול'); return; }
+      if(reason === 'סיבה אחרת' && !note){ alert('יש לרשום הערה קצרה לסיבת הביטול'); return; }
+      const msg = getCancelBlockedMessage(order);
+      if(msg){ alert(msg); return; }
+      const orderId = order?.id || order?.orderId || state.orderId || '';
+      if(!orderId){ alert('לא הצלחנו לזהות את ההזמנה לביטול'); return; }
+      const btn = $('#confirmCancelBtn');
+      if(btn) btn.disabled = true;
+      try{
+        const db = getFirestoreDb();
+        await db.collection('businesses').doc(BUSINESS_ID).collection('orders').doc(orderId).update({
+          status:'cancelled',
+          cancellationReason:reason,
+          cancellationNote:note,
+          cancelledAt:firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        blockedOrderForTracking = { ...order, status:'cancelled', rawStatus:'cancelled', cancellationReason:reason, cancellationNote:note };
+        closeCancelPopup();
+        renderTrackingScreen(blockedOrderForTracking);
+      }catch(err){
+        console.error('cancel_order_failed', err);
+        alert('לא הצלחנו לבטל את הבקשה. נסה שוב או צור קשר בווצאפ.');
+      }finally{
+        if(btn) btn.disabled = false;
+      }
+    }
+
+    async function openTrackingFromUrlParams(){
+      try{
+        const params = new URLSearchParams(window.location.search || '');
+        const cancelValue = (params.get('cancel') || '').trim();
+        const orderId = (params.get('orderId') || params.get('order') || params.get('id') || (cancelValue && cancelValue !== '1' ? cancelValue : '')).trim();
+        const shouldTrack = params.get('track') === '1' || params.get('tracking') === '1' || cancelValue === '1' || Boolean(cancelValue);
+        if(!shouldTrack || !orderId) return;
+        blockedOrderForTracking = { id:orderId, orderId };
+        await openTrackingScreen(blockedOrderForTracking);
+        if(cancelValue) openCancelPopup();
+      }catch(err){
+        console.warn('tracking_url_params_failed', err);
+      }
+    }
+
+    function openTrackingFromBlockedOrder(){
+      if(!verifyBlockedOrderPhone()) return;
+      openTrackingScreen(blockedOrderForTracking);
+    }
+
+    function closeTrackingScreen(){
+      $('#trackingShell')?.classList.remove('active');
+      if(blockedOrderForTracking){
+        $('#orderBlockAlert')?.classList.add('active');
+      }
+    }
+
+    setTimeout(openTrackingFromUrlParams, 0);
+
+    let step = 0, currentMonth = new Date();
+    const modal = $('#modalShell'), content = $('#modalContent'), bar = $('#bar'), plateInput = $('#plateInput'), bookBtn = $('#bookBtn');
+
+    function initPlateTypingPlaceholder(){
+      const typingEl = document.querySelector('#plateTypingPlaceholder');
+      if(!typingEl || !plateInput) return;
+
+      const fullText = 'הקלד מספר רכב';
+      let index = 0;
+      let deleting = false;
+      let timer = null;
+      let isAnimating = true;
+
+      function syncPosition(){
+        const inputRect = plateInput.getBoundingClientRect();
+        const wrapRect = plateInput.parentElement.getBoundingClientRect();
+        typingEl.style.left = (inputRect.left - wrapRect.left) + 'px';
+        typingEl.style.top = (inputRect.top - wrapRect.top) + 'px';
+        typingEl.style.width = inputRect.width + 'px';
+        typingEl.style.height = inputRect.height + 'px';
+      }
+
+      function syncVisibility(){
+        syncPosition();
+        typingEl.classList.toggle('hidden', !isAnimating || !!plateInput.value);
+      }
+
+      function render(){
+        typingEl.innerHTML = fullText.slice(0, index) + '<span class="typing-cursor">|</span>';
+      }
+
+      function stopTypingAnimation(){
+        isAnimating = false;
+        if(timer){
+          clearTimeout(timer);
+          timer = null;
+        }
+        typingEl.innerHTML = '';
+        syncVisibility();
+      }
+
+      function startTypingAnimation(){
+        if(plateInput.value) return;
+        if(timer) clearTimeout(timer);
+        isAnimating = true;
+        index = 0;
+        deleting = false;
+        syncVisibility();
+        tick();
+      }
+
+      function tick(){
+        if(!isAnimating || plateInput.value){
+          stopTypingAnimation();
+          return;
+        }
+
+        syncVisibility();
+        render();
+
+        if(!deleting && index < fullText.length){
+          index++;
+          timer = setTimeout(tick, 90);
+          return;
+        }
+
+        if(!deleting && index === fullText.length){
+          deleting = true;
+          timer = setTimeout(tick, 1700);
+          return;
+        }
+
+        if(deleting && index > 0){
+          index--;
+          timer = setTimeout(tick, 30);
+          return;
+        }
+
+        deleting = false;
+        timer = setTimeout(tick, 450);
+      }
+
+      plateInput.addEventListener('click', stopTypingAnimation);
+      plateInput.addEventListener('focus', stopTypingAnimation);
+      plateInput.addEventListener('input', stopTypingAnimation);
+      plateInput.addEventListener('blur', () => {
+        if(!plateInput.value) startTypingAnimation();
+      });
+      window.addEventListener('resize', syncPosition);
+      window.addEventListener('orientationchange', () => setTimeout(syncPosition, 120));
+
+      syncPosition();
+      tick();
+    }
+    initPlateTypingPlaceholder();
+
+
+    function digitsOnly(v){ return (v || '').replace(/\D/g,'').slice(0,8); }
+    function formatPlate(d){
+      if(d.length <= 7){ return [d.slice(0,2), d.slice(2,5), d.slice(5,7)].filter(Boolean).join('-'); }
+      return [d.slice(0,3), d.slice(3,5), d.slice(5,8)].filter(Boolean).join('-');
+    }
+    function validPlate(d){ return d.length === 7 || d.length === 8; }
+    plateInput.addEventListener('input', e => {
+      const d = digitsOnly(e.target.value);
+      e.target.value = formatPlate(d);
+      state.plate = e.target.value;
+      state.vehicleApproved = false;
+      bookBtn.textContent = 'המשך';
+
+      if(validPlate(d)) {
+        bookBtn.classList.add('show');
+      } else {
+        bookBtn.classList.remove('show');
+      }
+    });
+    bookBtn.onclick = async () => {
+      if(state.vehicleApproved) return openStep(1);
+      const d = digitsOnly(plateInput.value);
+      if(!validPlate(d)) return;
+      state.plate = plateInput.value;
+      await loadVehicleData(d);
+    };
+
+    function getOrderPlateDigits(order){
+      return digitsOnly(
+        order?.plateDigits ||
+        order?.plateNumber ||
+        order?.plate ||
+        order?.vehicle?.plate ||
+        order?.vehiclePlate ||
+        ''
+      );
+    }
+
+    function pickNewestOrder(current, candidate){
+      if(!current) return candidate;
+      const currentMs = current.updatedAt?.toMillis?.() || current.createdAt?.toMillis?.() || current.createdAtMs || 0;
+      const candidateMs = candidate.updatedAt?.toMillis?.() || candidate.createdAt?.toMillis?.() || candidate.createdAtMs || 0;
+      return candidateMs > currentMs ? candidate : current;
+    }
+
+    async function findActiveOrderByPlate(plateDigits){
+      try{
+        const db = getFirestoreDb();
+        const ordersRef = db.collection('businesses')
+          .doc(BUSINESS_ID)
+          .collection('orders');
+        const formattedPlate = formatPlate(plateDigits);
+        const candidates = [];
+
+        const plateDigitsSnap = await ordersRef
+          .where('plateDigits','==',plateDigits)
+          .limit(50)
+          .get();
+        plateDigitsSnap.forEach(doc => candidates.push({ id: doc.id, ...(doc.data() || {}) }));
+
+        if(!candidates.length && formattedPlate){
+          const plateSnap = await ordersRef
+            .where('plate','==',formattedPlate)
+            .limit(50)
+            .get();
+          plateSnap.forEach(doc => candidates.push({ id: doc.id, ...(doc.data() || {}) }));
+        }
+
+        let activeOrder = null;
+        candidates.forEach(order => {
+          if(getOrderPlateDigits(order) !== plateDigits) return;
+          if(isActiveOrderStatus(order.status || 'new')){
+            activeOrder = pickNewestOrder(activeOrder, order);
+          }
+        });
+        return activeOrder;
+      }catch(err){
+        console.warn('active_order_check_failed', err);
+        return null;
+      }
+    }
+
+    async function loadVehicleData(plateDigits){
+      const originalText = 'המשך';
+      bookBtn.disabled = true;
+      bookBtn.textContent = 'מזהה את הרכב...';
+
+      try{
+        const activeOrder = await findActiveOrderByPlate(plateDigits);
+        if(activeOrder){
+          showOrderBlockAlert('קיימת הזמנה פעילה לרכב זה', '', { order: activeOrder });
+          return;
+        }
+
+        const response = await fetch(`${VEHICLE_API_URL}?plate=${encodeURIComponent(plateDigits)}`);
+        const data = await response.json();
+
+        if(!response.ok || !data.ok){
+          throw new Error(data.error || 'vehicle_not_found');
+        }
+
+        state.vehicle = {
+          make: data.make || '',
+          model: data.model || '',
+          year: data.year || '',
+          licenseExpiry: data.licenseExpiry || '',
+          licenseValid: Boolean(data.licenseValid)
+        };
+
+        showVehicleConfirm();
+      }catch(err){
+        openModal(`
+<style>
+  #modalShell .progress{display:none!important;}
+</style>
+<div style="text-align:center;padding:8px 4px 2px">
+  <h2 style="margin:0 0 10px;font-size:24px;font-weight:900;color:#102033;">לא הצלחנו לזהות את הרכב</h2>
+  <div style="color:rgba(16,32,51,.62);font-size:15px;line-height:1.6;margin-bottom:22px;">
+    אנא בדוק את מספר הרישוי שהוזן ונסה שוב.
+  </div>
+  <div class="actions">
+    <button class="btn primary" onclick="closeModal()">ערוך מספר רכב</button>
+  </div>
+</div>
+`, 0);
+      }finally{
+        bookBtn.disabled = false;
+        bookBtn.textContent = originalText;
+      }
+    }
+
+    function setProgress(n){ bar.style.width = Math.max(8, Math.min(100, n)) + '%'; }
+    function openModal(html, progress){ content.innerHTML = html; setProgress(progress); modal.classList.add('active'); }
+    function closeModal(){ modal.classList.remove('active'); }
+
+    function showVehicleConfirm(){
+      openModal(`
+        <h2>הרכב זוהה בהצלחה</h2>
+        <p class="hint">אשר את פרטי הרכב ונמשיך לבחירת כתובת איסוף</p>
+        <div class="vehicle-card premium-vehicle">
+          <div class="mini-plate">${state.plate}</div>
+
+          <div class="vehicle-minimal-details">
+            <div class="vehicle-model-line">${state.vehicle.model || ''}</div>
+            <div class="vehicle-make-year-line"><span>${state.vehicle.make || ''}</span><span class="dot">•</span><span>שנת ${state.vehicle.year || ''}</span></div>
+            <div class="vehicle-license-line">
+              <span>תוקף רישיון:</span>
+              <span class="vehicle-license-date ${state.vehicle.licenseValid ? 'valid' : 'invalid'}">${state.vehicle.licenseExpiry || 'לא נמצא'}</span>
+            </div>
+            ${(() => {
+              const info = getBookingAvailabilityInfo();
+              if(!info.earliest || info.canBookNow) return '';
+              return `<div class="vehicle-booking-info">הרכב שלך בתוקף עד ${state.vehicle.licenseExpiry}.<br>ניתן להזמין שינוע החל מ־${info.earliestText}.<br>נשמח לטפל בטסט שלך כשהמועד יתקרב.</div>`;
+            })()}
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="approveVehicle()">המשך</button>
+          <button class="btn danger" onclick="wrongPlate()">מספר שגוי</button>
+        </div>`, 10);
+    }
+    async function validateVehicleEligibility(){
+      try{
+        const db = getFirestoreDb();
+        const plateDigits = digitsOnly(state.plate);
+
+        const snap = await db.collection('businesses')
+          .doc(BUSINESS_ID)
+          .collection('orders')
+          .where('plateDigits','==',plateDigits)
+          .limit(50)
+          .get();
+
+        for(const doc of snap.docs){
+          const order = { id: doc.id, ...(doc.data() || {}) };
+          const status = order.status || '';
+
+          if(isActiveOrderStatus(status)){
+            showOrderBlockAlert(
+              'קיימת הזמנה פעילה לרכב זה',
+              '',
+              { order }
+            );
+            return false;
+          }
+
+        }
+
+        return true;
+      }catch(err){
+        console.error(err);
+        return true;
+      }
+    }
+
+    async function approveVehicle(){
+      const allowed = await validateVehicleEligibility();
+      if(!allowed) return;
+
+      closeModal();
+      state.vehicleApproved = true;
+      bookBtn.classList.remove('show');
+      if(showOldCarApprovalPopup()) return;
+      openStep(1);
+    }
+    function wrongPlate(){ closeModal(); state.vehicleApproved = false; state.oldCarApproval={ required:false, type:'', vehicleAge:null, mode:'', extraPrice:0, label:'' }; state.docs.oldApproval=null; updateDisplayedPrice(); bookBtn.textContent = 'המשך'; plateInput.focus(); plateInput.select(); bookBtn.classList.remove('show'); }
+
+    function openStep(n){ step = n; if(n===1) pickupStep(); if(n===2) dateStep(); if(n===3) timeStep(); if(n===4) detailsStep(); if(n===5) docsStep(); if(n===6) finalSummary(); }
+    function pickupStep(){
+      openModal(`
+        <div class="pickup-clean-step">
+          <h2>כתובת לאיסוף הרכב</h2>
+          <div class="pickup-clean-divider"></div>
+          <div class="grid pickup-clean-options" id="pickupOptions">
+            <button class="option pickup-action-row" onclick="detectLocation()"><span><strong>זהה את המיקום שלי</strong></span><i>📍</i></button>
+            <div class="option address-search-option pickup-action-row" onclick="focusAddressSearch()"><span><strong>חפש כתובת</strong><small>רחוב, עיר ומספר בית</small><input class="inline-address-search" id="addressSearch" placeholder="חפש כתובת" autocomplete="off" onclick="event.stopPropagation()"></span><i>⌕</i></div>
+          </div>
+          <div class="fields pickup-address-fields" id="addressFields"></div>
+          <div class="actions" id="pickupBackActions" style="margin-top:12px">${backButtonToVehicle()}</div>
+        </div>`, 20);
+      initGooglePlacesAutocomplete();
+    }
+    function selectedAddressText(){
+      const city = state.address.city || '';
+      const street = state.address.street || '';
+      const formatted = state.address.formatted || [street, city].filter(Boolean).join(', ');
+      return formatted || 'עדיין לא נבחרה כתובת';
+    }
+
+    function normalizeHebrewText(text){
+      return (text || '')
+        .toString()
+        .replace(/[֑-ׇ]/g,'')
+        .replace(/[״”]/g,'"')
+        .replace(/[׳’]/g,"'")
+        .replace(/[-־]/g,' ')
+        .replace(/\s+/g,' ')
+        .trim();
+    }
+
+    function isWithinServiceArea(address = state.address){
+      const lat = Number(address.lat);
+      const lng = Number(address.lng);
+      if(Number.isFinite(lat) && Number.isFinite(lng)){
+        return lat >= SERVICE_AREA.minLat && lat <= SERVICE_AREA.maxLat && lng >= SERVICE_AREA.minLng && lng <= SERVICE_AREA.maxLng;
+      }
+      const haystack = normalizeHebrewText([address.city, address.street, address.formatted].filter(Boolean).join(' '));
+      return SERVICE_CITY_KEYWORDS.some(city => haystack.includes(normalizeHebrewText(city)));
+    }
+
+    function clearSelectedAddress(){
+      state.address.city = '';
+      state.address.street = '';
+      state.address.house = '';
+      state.address.formatted = '';
+      state.address.lat = null;
+      state.address.lng = null;
+      const addressFields = $('#addressFields');
+      if(addressFields) addressFields.innerHTML = '';
+      const input = $('#addressSearch');
+      if(input) input.value = '';
+      document.querySelector('.address-search-option')?.classList.remove('searching');
+    }
+
+    function showServiceAlert(){
+      $('#serviceAlert')?.classList.add('active');
+    }
+
+    function closeServiceAlert(){
+      $('#serviceAlert')?.classList.remove('active');
+    }
+
+    function rejectOutOfAreaAddress(){
+      clearSelectedAddress();
+      showServiceAlert();
+    }
+
+    function acceptAddressOrReject(){
+      if(!isWithinServiceArea()){
+        rejectOutOfAreaAddress();
+        return false;
+      }
+      return true;
+    }
+
+    function renderAddressFields(withGoogleSearch = false){
+      const hasAddress = Boolean(state.address.city || state.address.street || state.address.formatted);
+      $('#addressFields').innerHTML = `
+        <div class="pickup-selected-address">
+          <div class="pickup-selected-label">הכתובת שנבחרה</div>
+          <strong>${selectedAddressText()}</strong>
+          <span>${hasAddress ? 'מספר בית' : 'בחר כתובת מהרשימה או זהה מיקום'}</span>
+        </div>
+        <input class="field pickup-house-input" id="house" inputmode="numeric" placeholder="מספר בית" value="${state.address.house}">
+        <button class="btn primary pickup-confirm-btn" onclick="saveAddress()">אישור כתובת</button>`;
+    }
+    function setAddressLoading(text){
+      const box = $('#addressFields');
+      if(!box) return;
+      box.innerHTML = `
+        <div class="vehicle-card" style="margin:0;text-align:center">
+          <strong>${text}</strong>
+          <div class="hint" style="margin:8px 0 0">לאחר הזיהוי יש להשלים מספר בית ידנית.</div>
+        </div>`;
+    }
+    function getPosition(){
+      return new Promise((resolve,reject)=>{
+        navigator.geolocation.getCurrentPosition(resolve,reject,{ enableHighAccuracy:true, timeout:14000, maximumAge:60000 });
+      });
+    }
+    function locationErrorText(err){
+      if(!err) return 'לא הצלחנו לזהות מיקום. אפשר למלא כתובת ידנית.';
+      if(err.code === 1) return 'לא ניתנה הרשאת מיקום. אפשר לאשר הרשאה בדפדפן או למלא ידנית.';
+      if(err.code === 2) return 'המיקום לא זמין כרגע. אפשר למלא כתובת ידנית.';
+      if(err.code === 3) return 'זיהוי המיקום לקח יותר מדי זמן. אפשר לנסות שוב או למלא ידנית.';
+      return 'לא הצלחנו לזהות מיקום. אפשר למלא כתובת ידנית.';
+    }
+    let googleMapsPromise = null;
+
+    function hasGoogleMapsKey(){
+      return Boolean(GOOGLE_MAPS_API_KEY && GOOGLE_MAPS_API_KEY.trim() && GOOGLE_MAPS_API_KEY !== 'YOUR_GOOGLE_API_KEY');
+    }
+
+    function loadGoogleMaps(){
+      if(window.google && google.maps && google.maps.Geocoder && google.maps.places) return Promise.resolve();
+      if(!hasGoogleMapsKey()) return Promise.reject(new Error('missing_google_maps_key'));
+      if(googleMapsPromise) return googleMapsPromise;
+
+      googleMapsPromise = new Promise((resolve,reject)=>{
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&libraries=places&language=he&region=IL&v=weekly`;
+        script.async = true;
+        script.defer = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('google_maps_load_failed'));
+        document.head.appendChild(script);
+      });
+
+      return googleMapsPromise;
+    }
+
+    function googleErrorText(err){
+      if(err && err.message === 'missing_google_maps_key') return 'חסר Google API Key בקובץ. יש להדביק מפתח אמיתי במקום YOUR_GOOGLE_API_KEY.';
+      return 'לא הצלחנו להתחבר לשירותי המיקום של Google. אפשר למלא כתובת ידנית.';
+    }
+
+    function getGoogleAddressParts(result){
+      const comps = result?.address_components || [];
+      const get = types => (comps.find(c => types.some(t => c.types.includes(t))) || {}).long_name || '';
+      const location = result?.geometry?.location;
+      const lat = typeof location?.lat === 'function' ? location.lat() : location?.lat;
+      const lng = typeof location?.lng === 'function' ? location.lng() : location?.lng;
+      return {
+        city: get(['locality','postal_town','administrative_area_level_3','administrative_area_level_2','administrative_area_level_1']),
+        street: get(['route']),
+        house: get(['street_number']),
+        formatted: result?.formatted_address || '',
+        lat: Number.isFinite(Number(lat)) ? Number(lat) : null,
+        lng: Number.isFinite(Number(lng)) ? Number(lng) : null
+      };
+    }
+
+    async function reverseGeocode(lat,lng){
+      await loadGoogleMaps();
+      const geocoder = new google.maps.Geocoder();
+      const result = await new Promise((resolve,reject)=>{
+        geocoder.geocode({ location:{ lat, lng }, language:'he', region:'IL' }, (results,status)=>{
+          if(status === 'OK' && results && results[0]) resolve(results[0]); else reject(new Error(status));
+        });
+      });
+      return getGoogleAddressParts(result);
+    }
+
+    async function initGooglePlacesAutocomplete(){
+      const searchInput = $('#addressSearch');
+      if(!searchInput) return;
+      try{
+        await loadGoogleMaps();
+        const autocomplete = new google.maps.places.Autocomplete(searchInput, {
+          componentRestrictions: { country: 'il' },
+          fields: ['address_components','formatted_address','geometry'],
+          types: ['address']
+        });
+
+        autocomplete.addListener('place_changed', () => {
+          const place = autocomplete.getPlace();
+          const parts = getGoogleAddressParts(place);
+          state.address.city = parts.city || state.address.city || '';
+          state.address.street = parts.street || state.address.street || '';
+          state.address.house = parts.house || '';
+          state.address.formatted = parts.formatted || [state.address.street, state.address.city].filter(Boolean).join(', ');
+          state.address.lat = parts.lat;
+          state.address.lng = parts.lng;
+          if(!acceptAddressOrReject()) return;
+          renderAddressFields(true);
+          initGooglePlacesAutocomplete();
+          setTimeout(()=>$('#house')?.focus(),80);
+        });
+      }catch(err){
+        alert(googleErrorText(err));
+      }
+    }
+
+    async function detectLocation(){
+      if(!navigator.geolocation){
+        alert('הדפדפן לא תומך בזיהוי מיקום. נא למלא כתובת ידנית.');
+        manualAddress();
+        return;
+      }
+      setAddressLoading('מזהה את המיקום שלך...');
+      try{
+        const pos = await getPosition();
+        setAddressLoading('מצאנו מיקום, ממירים לעיר ורחוב...');
+        const parts = await reverseGeocode(pos.coords.latitude, pos.coords.longitude);
+        state.address.city = parts.city || '';
+        state.address.street = parts.street || '';
+        state.address.house = '';
+        state.address.formatted = [state.address.street, state.address.city].filter(Boolean).join(', ');
+        state.address.lat = parts.lat ?? pos.coords.latitude;
+        state.address.lng = parts.lng ?? pos.coords.longitude;
+        if(!acceptAddressOrReject()) return;
+        renderAddressFields();
+        setTimeout(()=>$('#house')?.focus(),80);
+        if(!state.address.city || !state.address.street){
+          alert('זוהה מיקום, אבל לא הצלחנו להשלים עיר ורחוב בצורה מלאה. נא להשלים ידנית.');
+        }
+      }catch(err){
+        alert(err && (err.message === 'missing_google_maps_key' || err.message === 'google_maps_load_failed') ? googleErrorText(err) : locationErrorText(err));
+        manualAddress();
+      }
+    }
+
+    function focusAddressSearch(){
+      const option = document.querySelector('.address-search-option');
+      const input = $('#addressSearch');
+      if(option) option.classList.add('searching');
+      if(input){ initGooglePlacesAutocomplete(); setTimeout(()=>input.focus(),50); }
+    }
+    function manualAddress(){ state.address.city=''; state.address.street=''; state.address.house=''; state.address.formatted=''; state.address.lat=null; state.address.lng=null; focusAddressSearch(); }
+    function saveAddress(){ state.address.house=$('#house').value.trim(); if(!state.address.city || !state.address.street) return alert('נא לבחור כתובת דרך זיהוי מיקום או חיפוש בגוגל'); if(!isWithinServiceArea()) return rejectOutOfAreaAddress(); if(!state.address.house) return alert('נא למלא מספר בית'); openStep(2); }
+
+    function dateStep(){ renderCalendar(); }
+    function renderCalendar(){
+      const y = currentMonth.getFullYear(), m = currentMonth.getMonth();
+      const first = new Date(y,m,1), last = new Date(y,m+1,0), today = new Date(); today.setHours(0,0,0,0);
+      const bookingInfo = getBookingAvailabilityInfo();
+      const earliestAllowed = bookingInfo.earliest && bookingInfo.earliest > today ? bookingInfo.earliest : today;
+      const selectedDate = state.date ? new Date(state.date) : null;
+      if(selectedDate){
+        selectedDate.setHours(0,0,0,0);
+        if(selectedDate < earliestAllowed) state.date = '';
+      }
+      const names = ['א','ב','ג','ד','ה','ו'];
+      const firstDay = first.getDay();
+      const startOffset = firstDay === 6 ? 0 : firstDay;
+      let days = Array.from({length:startOffset},()=>'<div></div>').join('');
+      for(let d=1; d<=last.getDate(); d++){
+        const date = new Date(y,m,d), iso = date.toLocaleDateString('sv-SE');
+        if(date.getDay() === 6) continue;
+        const disabled = date < earliestAllowed;
+        days += `<button class="day ${disabled?'disabled':''} ${state.date===iso?'selected':''}" ${disabled?'disabled':''} onclick="selectDate('${iso}')">${d}</button>`;
+      }
+      openModal(`
+        <h2>בחירת תאריך</h2>
+        ${bookingInfo.earliest && !bookingInfo.canBookNow ? `<div class="calendar-limit-note">ניתן לבחור תאריך החל מ־${bookingInfo.earliestText}.</div>` : ''}
+        <div class="calendar-head"><button class="navbtn" onclick="moveMonth(1)">‹</button><div class="month-title">${currentMonth.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</div><button class="navbtn" onclick="moveMonth(-1)">›</button></div>
+        <div class="week">${names.map(n=>`<div>${n}</div>`).join('')}</div>
+        <div class="days">${days}</div>
+        ${state.date ? `<div style="margin-top:18px;text-align:center;font-weight:800;color:#102033">התאריך שנבחר: ${new Date(state.date).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}</div>
+        <div class="actions" style="margin-top:14px"><button class="btn primary" onclick="openStep(3)">המשך לבחירת שעה</button><button class='back-link-btn' onclick='openStep(1)'>חזרה</button></div>` : `<div class="actions" style="margin-top:14px"><button class='back-link-btn' onclick='openStep(1)'>חזרה</button></div>`}
+        `, 36);
+    }
+    function moveMonth(delta){ currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth()+delta, 1); renderCalendar(); }
+    function selectDate(iso){
+      const bookingInfo = getBookingAvailabilityInfo();
+      const today = new Date(); today.setHours(0,0,0,0);
+      const earliestAllowed = bookingInfo.earliest && bookingInfo.earliest > today ? bookingInfo.earliest : today;
+      const picked = new Date(iso); picked.setHours(0,0,0,0);
+      if(picked < earliestAllowed){
+        showOrderBlockAlert('תאריך לא זמין', `ניתן להזמין שינוע לרכב זה החל מ־${formatHebrewDate(earliestAllowed)} בלבד.`);
+        return;
+      }
+      state.date = iso;
+      renderCalendar();
+    }
+
+    function activeOrderStatuses(){
+      return ACTIVE_ORDER_STATUSES_FOR_DUPLICATE;
+    }
+
+    async function getOccupiedTimesForDate(dateIso){
+      if(!dateIso) return [];
+      try{
+        const db = getFirestoreDb();
+        const snap = await db.collection('businesses')
+          .doc(BUSINESS_ID)
+          .collection('orders')
+          .where('date','==',dateIso)
+          .limit(60)
+          .get();
+
+        const activeStatuses = activeOrderStatuses();
+        const occupied = new Set();
+        snap.forEach(doc => {
+          const order = doc.data() || {};
+          const status = order.status || 'new';
+          if(activeStatuses.includes(status) && order.time){
+            occupied.add(String(order.time).trim());
+          }
+        });
+        return [...occupied];
+      }catch(err){
+        console.error('Could not load occupied times', err);
+        return [];
+      }
+    }
+
+    async function timeStep(){
+      const times = ['08:00','09:30','11:00','12:30','14:00','15:30'];
+      const selectedDateText = state.date
+        ? new Date(state.date).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})
+        : '';
+
+      openModal(`
+        <h2>בחירת שעה</h2>
+        <div class="time-date-label">${selectedDateText}</div>
+        <div class="time-pick-note">בודק שעות תפוסות...</div>
+        <button class='back-link-btn' onclick='openStep(2)'>חזרה</button>`, 52);
+
+      const occupiedTimes = await getOccupiedTimesForDate(state.date);
+      state.occupiedTimes = occupiedTimes;
+      if(occupiedTimes.includes(state.time)) state.time = '';
+      const occupiedSet = new Set(occupiedTimes);
+
+      openModal(`
+        <h2>בחירת שעה</h2>
+        <div class="time-date-label">${selectedDateText}</div>
+        <div class="time-tags">
+          ${times.map(t=>{
+            const occupied = occupiedSet.has(t);
+            return `<button class="time-tag ${state.time===t?'active':''} ${occupied?'occupied':''}" ${occupied?'disabled':''} onclick="selectTime('${t}')">${t}</button>`;
+          }).join('')}
+        </div>
+            <div class="time-continue-wrap ${state.time?'show':''}" id="timeContinueWrap">
+          <button class="btn primary" onclick="openStep(4)">המשך</button>
+        </div>
+        <button class='back-link-btn' onclick='openStep(2)'>חזרה</button>`, 52);
+    }
+    function selectTime(t){
+      if((state.occupiedTimes || []).includes(t)) return;
+      state.time=t;
+      document.querySelectorAll('.time-tag').forEach(btn=>{
+        btn.classList.toggle('active', btn.textContent.trim() === t);
+      });
+      const wrap = document.getElementById('timeContinueWrap');
+      if(wrap) wrap.classList.add('show');
+    }
+
+    function detailsStep(){
+      openModal(`<h2>מה הפרטים שלך?</h2><div class="fields"><input class="field" id="fullName" placeholder="שם מלא" autocomplete="name"><input class="field" id="phone" inputmode="tel" placeholder="פלאפון"><textarea class="field" id="notes" placeholder="הערות (לא חובה)"></textarea><button class="btn primary" onclick="saveDetails()">המשך</button><button class='back-link-btn' onclick='openStep(3)'>חזרה</button></div>`, 68);
+    }
+    function saveDetails(){
+      state.name=$('#fullName').value.trim(); state.phone=$('#phone').value.replace(/\D/g,''); state.notes=$('#notes').value.trim();
+      if(state.name.length<2) return alert('נא למלא שם מלא');
+      if(!/^05\d{8}$/.test(state.phone)) return alert('נא להזין פלאפון ישראלי תקין');
+      openStep(5);
+    }
+
+    function docsStep(){
+      const needsOldApprovalUpload = state.oldCarApproval?.required && state.oldCarApproval.mode === 'upload';
+      const oldApprovalDoc = needsOldApprovalUpload
+        ? `<div class="approval-doc-note">נדרש גם ${state.oldCarApproval.label || 'אישור נוסף'} לרכב זה</div>${uploadBox('oldApproval', state.oldCarApproval.label || 'אישור נוסף')}`
+        : '';
+      openModal(`<h2>לסיום, נא לצרף מסמכים</h2>
+        ${uploadBox('license','רשיון רכב בתוקף')}
+        ${uploadBox('insurance','ביטוח חובה בתוקף')}
+        ${uploadBox('id','תעודה מזהה')}
+        ${oldApprovalDoc}
+      </div><div class="actions" style="margin-top:12px"><button class="btn primary" onclick="checkDocs()">המשך לסיכום</button><button class='back-link-btn' onclick='openStep(4)'>חזרה</button></div>`, 82);
+    }
+    function uploadBox(key,label){ return `<label class="upload ${state.docs[key]?'done':''}" id="up-${key}"><input type="file" accept="image/*,.pdf" capture="environment" onchange="markUpload('${key}',event)"><span class="uicon">${state.docs[key]?'✓':'+'}</span><span><strong>${label}</strong></span></label>`; }
+
+    function readFileAsDataUrl(file){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(dataUrl){
+      return new Promise((resolve,reject)=>{
+        const img=new Image();
+        img.onload=()=>resolve(img);
+        img.onerror=reject;
+        img.src=dataUrl;
+      });
+    }
+
+    function dataUrlToBlob(dataUrl){
+      const parts = dataUrl.split(',');
+      const mime = (parts[0].match(/:(.*?);/) || [,'application/octet-stream'])[1];
+      const binary = atob(parts[1] || '');
+      const arr = new Uint8Array(binary.length);
+      for(let i=0;i<binary.length;i++) arr[i]=binary.charCodeAt(i);
+      return new Blob([arr], {type:mime});
+    }
+
+    async function compressImageFile(file){
+      const originalDataUrl = await readFileAsDataUrl(file);
+      const img = await loadImage(originalDataUrl);
+      const maxSide = 1400;
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const width = Math.max(1, Math.round(img.width * scale));
+      const height = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0,width,height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      return {
+        name: (file.name || 'document.jpg').replace(/\.[^.]+$/, '') + '.jpg',
+        type: 'image/jpeg',
+        blob: dataUrlToBlob(dataUrl)
+      };
+    }
+
+    async function markUpload(key,event){
+      const file=event.target.files?.[0];
+      if(!file) return;
+      const el=$(`#up-${key}`);
+      try{
+        el.classList.add('done');
+        el.querySelector('.uicon').textContent='...';
+
+        let savedFile;
+        if((file.type || '').startsWith('image/')){
+          savedFile = await compressImageFile(file);
+        }else{
+          savedFile = {
+            name: file.name || `${key}.pdf`,
+            type: file.type || 'application/octet-stream',
+            blob: file
+          };
+        }
+
+        state.docs[key]=savedFile;
+        el.querySelector('.uicon').textContent='✓';
+      }catch(err){
+        console.error(err);
+        state.docs[key]=null;
+        el.classList.remove('done');
+        el.querySelector('.uicon').textContent='+';
+        alert('לא הצלחנו לקרוא את הקובץ. נא לנסות שוב.');
+      }
+    }
+
+    function checkDocs(){ if(!state.docs.license||!state.docs.insurance||!state.docs.id) return alert('נא לצרף את כל המסמכים'); if(state.oldCarApproval?.required && state.oldCarApproval.mode === 'upload' && !state.docs.oldApproval) return alert('נא לצרף את האישור הנוסף לרכב'); openStep(6); }
+
+    function addressText(){ return `${state.address.street} ${state.address.house}, ${state.address.city}`; }
+    function formatSummaryILS(amount){
+      return `₪${Number(amount || 0).toLocaleString('he-IL')}`;
+    }
+
+    function summaryRows(){
+      const total = updateDisplayedPrice();
+      const basePrice = Number(state.basePrice || 0);
+      const extraPrice = Number(state.oldCarApproval?.extraPrice || 0);
+      const approvalLabel = state.oldCarApproval?.label || 'אישור בלמים';
+
+      return `
+        <div class="summary-clean">
+          <div class="summary-header">
+            <div class="summary-title">פרטי השינוע</div>
+            <div class="summary-subtitle">
+              הבקשה תועבר לבדיקה ואישור.<br>
+              קישור לתשלום יישלח לאחר אישור הבקשה.
+            </div>
+          </div>
+
+          <div class="summary-section">
+            <div class="summary-row">
+              <span class="summary-label">רכב</span>
+              <span class="summary-value">${state.plate || ''}</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">איסוף</span>
+              <span class="summary-value">${state.date ? new Date(state.date).toLocaleDateString('he-IL') : ''} ${state.time || ''}</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">כתובת</span>
+              <span class="summary-value">${addressText()}</span>
+            </div>
+          </div>
+
+          <div class="summary-sep"></div>
+
+          <div class="summary-section">
+            <div class="summary-row">
+              <span>שינוע + טסט</span>
+              <span class="summary-price">${formatSummaryILS(basePrice)}</span>
+            </div>
+            ${extraPrice ? `
+            <div class="summary-row">
+              <span>${approvalLabel}</span>
+              <span class="summary-price">${formatSummaryILS(extraPrice)}</span>
+            </div>` : ''}
+          </div>
+
+          <div class="summary-sep"></div>
+
+          <div class="summary-total">
+            <span>סה״כ</span>
+            <b>${formatSummaryILS(total)}</b>
+          </div>
+        </div>
+      `;
+    }
+
+    function finalSummary(){
+      openModal(`
+        <div class="summary-card">${summaryRows()}</div>
+        <div class="actions summary-clean-actions">
+          <button class="btn primary" onclick="submitRequest()">אישור ושליחה לבדיקה</button>
+          <button class='back-link-btn' onclick='openStep(5)'>חזרה</button>
+        </div>`, 92);
+    }
+    function paymentStep(){ finalSummary(); }
+    function getFirestoreDb(){
+      if(!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.firestore){
+        throw new Error('firebase_not_ready');
+      }
+      return firebase.firestore();
+    }
+
+    function getFirebaseStorage(){
+      if(!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.storage){
+        throw new Error('firebase_storage_not_ready');
+      }
+      return firebase.storage();
+    }
+
+    function safeFileName(name){
+      return String(name || 'file').replace(/[\\/#?%*:|"<>]/g,'_').slice(0,90);
+    }
+
+    function generateOrderId(){
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth()+1).padStart(2,'0');
+      const d = String(now.getDate()).padStart(2,'0');
+      const rnd = Math.random().toString(36).slice(2,6).toUpperCase();
+      return `SH-${y}${m}${d}-${rnd}`;
+    }
+
+    async function uploadOrderDocuments(orderId){
+      const storage = getFirebaseStorage();
+      const result = {};
+      const items = [
+        ['license','licenseFileUrl'],
+        ['insurance','insuranceFileUrl'],
+        ['id','idFileUrl'],
+        ['oldApproval','oldApprovalFileUrl']
+      ];
+
+      for(const [key,urlField] of items){
+        const file = state.docs[key];
+        if(!file || !file.blob) continue;
+
+        const ext = (file.type === 'image/jpeg') ? 'jpg' : (safeFileName(file.name).split('.').pop() || 'file');
+        const path = `businesses/${BUSINESS_ID}/orders/${orderId}/${key}-${Date.now()}.${ext}`;
+        const ref = storage.ref().child(path);
+
+        await ref.put(file.blob, {
+          contentType: file.type || 'application/octet-stream',
+          customMetadata: {
+            businessId: BUSINESS_ID,
+            orderId,
+            documentType: key,
+            originalName: file.name || ''
+          }
+        });
+
+        result[urlField] = await ref.getDownloadURL();
+        result[`${key}FileName`] = file.name || '';
+        result[`${key}FileType`] = file.type || '';
+        result[`${key}StoragePath`] = path;
+      }
+
+      return result;
+    }
+
+
+    function buildOrderPayload(uploadedDocs = {}, orderId = ''){
+      const now = new Date();
+      return {
+        id: orderId,
+        orderId: orderId,
+        orderCode: orderId,
+        businessId: BUSINESS_ID,
+        status: 'pending_approval',
+        completedAt: null,
+        completedAtIso: '',
+        completedBy: '',
+        completedNote: '',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        createdAtMs: now.getTime(),
+        createdAtIso: now.toISOString(),
+        plate: state.plate,
+        plateDigits: digitsOnly(state.plate),
+        vehicle: {
+          make: state.vehicle.make || '',
+          model: state.vehicle.model || '',
+          year: state.vehicle.year || '',
+          licenseExpiry: state.vehicle.licenseExpiry || '',
+          licenseValid: Boolean(state.vehicle.licenseValid)
+        },
+        testEligibility: getLicenseTestWindowInfo(),
+        customer: {
+          name: state.name || '',
+          phone: state.phone || ''
+        },
+        customerName: state.name || '',
+        phone: state.phone || '',
+        pickupAddress: {
+          city: state.address.city || '',
+          street: state.address.street || '',
+          house: state.address.house || '',
+          formatted: addressText(),
+          lat: state.address.lat,
+          lng: state.address.lng,
+          serviceAreaApproved: isWithinServiceArea()
+        },
+        date: state.date || '',
+        time: state.time || '',
+        notes: state.notes || '',
+        docs: {
+          license: Boolean(state.docs.license),
+          insurance: Boolean(state.docs.insurance),
+          id: Boolean(state.docs.id),
+          oldApproval: Boolean(state.docs.oldApproval)
+        },
+        oldCarRequirement: {
+          required: Boolean(state.oldCarApproval?.required),
+          type: state.oldCarApproval?.type || '',
+          vehicleAge: state.oldCarApproval?.vehicleAge ?? null,
+          customerChoice: state.oldCarApproval?.mode || '',
+          customerChoiceText: oldCarModeText(),
+          label: state.oldCarApproval?.label || '',
+          extraPrice: Number(state.oldCarApproval?.extraPrice || 0),
+          uploadedFileUrl: uploadedDocs.oldApprovalFileUrl || ''
+        },
+        licenseFileUrl: uploadedDocs.licenseFileUrl || '',
+        insuranceFileUrl: uploadedDocs.insuranceFileUrl || '',
+        idFileUrl: uploadedDocs.idFileUrl || '',
+        oldApprovalFileUrl: uploadedDocs.oldApprovalFileUrl || '',
+        licenseFileName: uploadedDocs.licenseFileName || '',
+        insuranceFileName: uploadedDocs.insuranceFileName || '',
+        idFileName: uploadedDocs.idFileName || '',
+        oldApprovalFileName: uploadedDocs.oldApprovalFileName || '',
+        licenseFileType: uploadedDocs.licenseFileType || '',
+        insuranceFileType: uploadedDocs.insuranceFileType || '',
+        idFileType: uploadedDocs.idFileType || '',
+        oldApprovalFileType: uploadedDocs.oldApprovalFileType || '',
+        licenseStoragePath: uploadedDocs.licenseStoragePath || '',
+        insuranceStoragePath: uploadedDocs.insuranceStoragePath || '',
+        idStoragePath: uploadedDocs.idStoragePath || '',
+        oldApprovalStoragePath: uploadedDocs.oldApprovalStoragePath || '',
+        payment: '',
+        paymentMethod: '',
+        paymentStatus: 'not_required',
+        paymentLink: '',
+        paymentProvider: '',
+        amount: Number(state.basePrice || 0) + Number(state.oldCarApproval?.extraPrice || 0),
+        amountCurrency: 'ILS',
+        basePrice: Number(state.basePrice || 0),
+        extraPrice: Number(state.oldCarApproval?.extraPrice || 0),
+        price: state.price || ''
+      };
+    }
+
+    async function hasDuplicateOrder(db){
+      const plateDigits = digitsOnly(state.plate);
+      if(!plateDigits) return { blocked:false, reason:'' };
+
+      const snap = await db.collection('businesses')
+        .doc(BUSINESS_ID)
+        .collection('orders')
+        .where('plateDigits','==',plateDigits)
+        .limit(50)
+        .get();
+
+      let activeOrder = null;
+      let lastCompletedOrder = null;
+
+      snap.forEach(doc => {
+        const order = doc.data() || {};
+        const status = order.status || 'new';
+
+        if(!activeOrder && isActiveOrderStatus(status)){
+          activeOrder = { id: doc.id, ...order };
+        }
+
+        if(isCompletedOrderStatus(status)){
+          const completedMs = order.completedAtMs || order.completedAt?.toMillis?.() || order.createdAtMs || 0;
+          if(!lastCompletedOrder || completedMs > (lastCompletedOrder.completedMs || 0)){
+            lastCompletedOrder = { id: doc.id, completedMs, ...order };
+          }
+        }
+      });
+
+      if(activeOrder){
+        return {
+          blocked: true,
+          reason: 'active_order',
+          order: activeOrder,
+          title: 'קיימת הזמנה פעילה לרכב זה',
+          message: ''
+        };
+      }
+
+      return {
+        blocked: false,
+        reason: '',
+        lastCompletedOrder,
+        testEligibility: getLicenseTestWindowInfo()
+      };
+    }
+
+    function showSuccess(){
+      closeModal();
+      $('#home').classList.add('hidden');
+      const successTitle = document.querySelector('#successScreen h2');
+      const successText = document.querySelector('#successScreen p');
+      if(successTitle) successTitle.textContent = 'הבקשה התקבלה';
+      if(successText) successText.innerHTML = 'נעדכן אותך בהודעת WhatsApp<br>לאחר בדיקה ואישור.';
+      $('#successScreen').classList.add('active');
+      playSuccessAnimation();
+    }
+
+
+    async function sendRequestReceivedNotification(orderId){
+      try{
+        const payload={
+          orderId,
+          orderCode:orderId,
+          businessId:BUSINESS_ID,
+          type:'request_received',
+          templateName:'request_received',
+          templateParams:[],
+          to:state.phone || '',
+          customerName:state.name || '',
+          message:`בקשת השינוע התקבלה ונשלחה לבדיקה.\n\nנעדכן אותך בשעות הקרובות האם הבקשה אושרה או נדחתה.`,
+          status:'pending',
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        };
+        await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('messageRequests').add(payload);
+      }catch(err){
+        console.warn('request_received_notification_failed', err);
+      }
+    }
+
+    async function submitRequest(){
+      const submitButton = Array.from(document.querySelectorAll('button')).find(btn => (btn.getAttribute('onclick') || '').includes('submitRequest')) || document.querySelector('.btn.primary');
+      const originalSubmitText = submitButton ? submitButton.textContent : '';
+      if(submitButton){submitButton.disabled = true;}
+      if(window.showBrandLoader){ window.showBrandLoader('lottie'); }
+
+      try{
+        const db = getFirestoreDb();
+        const duplicate = await hasDuplicateOrder(db);
+        if(duplicate.blocked){
+          if(window.hideBrandLoader){ window.hideBrandLoader(); }
+          showOrderBlockAlert(duplicate.title, duplicate.message, duplicate.reason === 'active_order' ? { order: duplicate.order } : {});
+          if(submitButton){submitButton.disabled = false; submitButton.textContent = originalSubmitText || 'אישור ושליחה';}
+          return;
+        }
+
+        const orderId = generateOrderId();
+        const docRef = db.collection('businesses')
+          .doc(BUSINESS_ID)
+          .collection('orders')
+          .doc(orderId);
+
+        const uploadedDocs = await uploadOrderDocuments(orderId);
+        await docRef.set(buildOrderPayload(uploadedDocs, orderId));
+        await sendRequestReceivedNotification(orderId);
+
+        state.orderId = orderId;
+        if(window.hideBrandLoader){ window.hideBrandLoader(); }
+        showSuccess();
+      }catch(err){
+        if(window.hideBrandLoader){ window.hideBrandLoader(); }
+        console.error(err);
+        const msg = String(err && (err.message || err.code) || '');
+        if(msg.includes('maximum') || msg.includes('larger') || msg.includes('1048576') || msg.includes('too large')){
+          alert('לא הצלחנו לשמור את הבקשה כי הקבצים גדולים מדי. נא לצלם תמונות ברורות וקלות יותר ולנסות שוב.');
+        }else{
+          alert('לא הצלחנו לשמור את הבקשה כרגע. נא לוודא ש-Firebase Hosting, Firestore ו-Storage פעילים.');
+        }
+        if(submitButton){submitButton.disabled = false; submitButton.textContent = originalSubmitText || 'אישור ושליחה';}
+      }
+    }
+
+
+    function initDocumentUploadMode(){
+      document.body.classList.add('supplement-upload-mode');
+      const params = new URLSearchParams(location.search);
+      if(params.get('upload') !== '1') return;
+      const orderId = (params.get('orderId') || '').trim();
+      const app = document.querySelector('.app');
+      if(!app) return;
+      app.innerHTML = `
+        <section class="home supplement-upload-home">
+          <div class="home-inner supplement-upload-wrap">
+            <div class="supplement-soft-card" id="supplementUploadCard">
+              <div class="supplement-doc-icon">📄</div>
+              <h2>העלאת מסמך</h2>
+              <p class="supplement-sub" id="uploadRequestText">נדרש עדכון מסמכים לצורך המשך הטיפול בבקשה.</p>
+              <label class="supplement-file-pill" id="supplementUploadBox">
+                <input id="supplementFile" type="file" accept="image/*,.pdf" onchange="handleSupplementFileChange()">
+                <div>
+                  <b id="supplementFileName">בחר מסמך להעלאה</b>
+                  <small>תמונה או PDF</small>
+                </div>
+                <div class="supplement-paperclip">📎</div>
+              </label>
+              <div class="supplement-upload-actions">
+                <button class="supplement-upload-btn" id="supplementUploadBtn" onclick="uploadSupplementDocument('${orderId.replace(/'/g,'')}')">העלה מסמך</button>
+              </div>
+              <div class="supplement-note">הקובץ ייבדק על ידי מנהל לפני המשך הטיפול בבקשה.</div>
+            </div>
+          </div>
+        </section>`;
+      if(!orderId){
+        document.querySelector('#uploadRequestText').textContent='קישור ההעלאה לא תקין. נא לפנות לשינועון.';
+        document.querySelector('#supplementUploadBtn').disabled=true;
+        return;
+      }
+      loadSupplementOrderText(orderId);
+    }
+
+    async function loadSupplementOrderText(orderId){
+      try{
+        const snap = await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(orderId).get();
+        if(!snap.exists) return;
+        const data = snap.data() || {};
+        try{ if(window.setTrackingOrderData) window.setTrackingOrderData(Object.assign({id:(typeof orderId!=='undefined'?orderId:'')}, data)); }catch(e){}
+        try{ setShinuaTrackingOrder(Object.assign({id: orderId}, data)); }catch(e){}
+        const txt = data.documentsRequest || 'נדרש עדכון מסמכים לצורך המשך הטיפול בבקשה.';
+        const el = document.querySelector('#uploadRequestText');
+        if(el) el.textContent = txt;
+      }catch(err){console.warn('load_supplement_order_failed', err)}
+    }
+
+    function handleSupplementFileChange(){
+      const input = document.querySelector('#supplementFile');
+      const name = document.querySelector('#supplementFileName');
+      const box = document.querySelector('#supplementUploadBox');
+      if(input && input.files && input.files[0]){
+        if(name) name.textContent = input.files[0].name;
+        if(box) box.classList.add('done');
+      }
+    }
+
+    function normalizeWhatsappPhone(v){
+      const digits = String(v || '').replace(/\D/g,'');
+      if(!digits) return '';
+      if(digits.startsWith('972')) return digits;
+      if(digits.startsWith('0')) return '972' + digits.slice(1);
+      return digits;
+    }
+
+    function uniqueValues(list){
+      return Array.from(new Set((list || []).map(v => String(v || '').trim()).filter(Boolean)));
+    }
+
+    async function findWhatsappConversationDoc(orderId, orderData){
+      const conversations = getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('whatsappConversations');
+      const localPhone = normalizePhone(getOrderPhone(orderData));
+      const intlPhone = normalizeWhatsappPhone(localPhone || getOrderPhone(orderData));
+      const orderCode = orderData?.orderCode || orderData?.orderId || orderId;
+      const phoneValues = uniqueValues([getOrderPhone(orderData), localPhone, intlPhone]);
+      const orderValues = uniqueValues([orderId, orderCode]);
+      const queryAttempts = [];
+      orderValues.forEach(value => {
+        queryAttempts.push(['orderId', value], ['orderCode', value]);
+      });
+      phoneValues.forEach(value => {
+        queryAttempts.push(['phone', value], ['customerPhone', value], ['from', value]);
+      });
+
+      for(const [field, value] of queryAttempts){
+        try{
+          const snap = await conversations.where(field, '==', value).limit(1).get();
+          if(!snap.empty) return snap.docs[0].ref;
+        }catch(err){
+          console.warn('find_whatsapp_conversation_query_failed', field, err);
+        }
+      }
+
+      return conversations.doc(intlPhone || `order_${orderId}`);
+    }
+
+    async function addSupplementDocumentSystemChatMessage(orderId, orderData, extraDoc){
+      try{
+        const conversationRef = await findWhatsappConversationDoc(orderId, orderData || {});
+        const nowField = firebase.firestore.FieldValue.serverTimestamp();
+        const text = 'מסמך חדש';
+        const fileName = extraDoc?.name || 'מסמך נוסף';
+        const fileUrl = extraDoc?.url || '';
+        const phone = getOrderPhone(orderData || {});
+        const localPhone = normalizePhone(phone);
+        const intlPhone = normalizeWhatsappPhone(localPhone || phone);
+        const orderCode = orderData?.orderCode || orderData?.orderId || orderId;
+        const customerName = orderData?.customer?.name || orderData?.client?.name || orderData?.customerName || orderData?.name || '';
+        const plate = orderData?.plate || orderData?.vehicle?.plate || '';
+        const msgRef = conversationRef.collection('messages').doc();
+
+        await msgRef.set({
+          direction:'in',
+          fromCustomer:true,
+          kind:'document',
+          type:'document',
+          text,
+          caption:text,
+          source:'client_document_upload',
+          orderId,
+          orderCode,
+          fileName,
+          filename:fileName,
+          url:fileUrl,
+          mediaUrl:fileUrl,
+          documentName:fileName,
+          documentUrl:fileUrl,
+          mimeType:extraDoc?.type || '',
+          createdAt:nowField,
+          updatedAt:nowField
+        });
+
+        await conversationRef.set({
+          phone:intlPhone || phone || '',
+          customerPhone:intlPhone || phone || '',
+          name:customerName,
+          customerName,
+          plate,
+          orderId,
+          orderCode,
+          status:'pending_approval',
+          lastMessage:'📎 מסמך חדש',
+          lastAt:nowField,
+          updatedAt:nowField,
+          needsCare:true,
+          unread:firebase.firestore.FieldValue.increment(1),
+          unreadCount:firebase.firestore.FieldValue.increment(1)
+        }, {merge:true});
+      }catch(err){
+        console.warn('supplement_document_chat_message_failed', err);
+      }
+    }
+
+    async function uploadSupplementDocument(orderId){
+      const input = document.querySelector('#supplementFile');
+      const btn = document.querySelector('#supplementUploadBtn');
+      if(!orderId) return alert('קישור ההעלאה לא תקין');
+      if(!input || !input.files || !input.files[0]) return alert('נא לבחור מסמך להעלאה');
+      const file = input.files[0];
+      try{
+        if(btn){btn.disabled=true;btn.textContent='מעלה מסמך...'}
+        const orderRef = getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(orderId);
+        const orderSnap = await orderRef.get();
+        const orderData = orderSnap.exists ? (orderSnap.data() || {}) : {};
+        const ext = (safeFileName(file.name).split('.').pop() || 'file').toLowerCase();
+        const key = `client_extra_${Date.now()}`;
+        const path = `businesses/${BUSINESS_ID}/orders/${orderId}/${key}.${ext}`;
+        const ref = getFirebaseStorage().ref().child(path);
+        await ref.put(file, {contentType:file.type || 'application/octet-stream', customMetadata:{businessId:BUSINESS_ID,orderId,documentType:'extraDocument',originalName:file.name || ''}});
+        const url = await ref.getDownloadURL();
+        const extraDoc = {key,label:'מסמך נוסף',url,name:file.name || 'מסמך נוסף',type:file.type || '',status:'rejected',source:'הועלה ע״י לקוח',storagePath:path,uploadedAtIso:new Date().toISOString()};
+        await orderRef.update({
+          status:'pending_approval',
+          extraDocuments:firebase.firestore.FieldValue.arrayUnion(extraDoc),
+          lastDocumentUploadedAt:firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        await addSupplementDocumentSystemChatMessage(orderId, Object.assign({}, orderData, {status:'pending_approval'}), extraDoc);
+        const card = document.querySelector('#supplementUploadCard');
+        if(card){card.classList.add('success'); card.innerHTML=`<div class="supplement-success-check">✓</div><h2>המסמך הועלה בהצלחה</h2><p class="supplement-sub">הבקשה חזרה לבדיקה. נעדכן אותך בהמשך הטיפול.</p><button class="btn primary" type="button" style="width:120px;margin:24px auto 0;display:block" onclick="window.close();location.href=\'about:blank\';">סיום</button>`;}
+      }catch(err){
+        console.error(err);
+        alert('לא הצלחנו להעלות את המסמך כרגע. נא לנסות שוב.');
+        if(btn){btn.disabled=false;btn.textContent='העלה מסמך'}
+      }
+    }
+
+    initDocumentUploadMode();
+    function restartApp(){ location.reload(); }
+  </script>
+
+<div id="brandLoaderOverlay" class="brand-loader-overlay" aria-hidden="true">
+  <div class="brand-loader-mark" role="status" aria-label="טוען">
+    <img class="brand-loader-logo" src="logo.png" alt="">
+    <div id="brandLoaderLottie" class="brand-loader-lottie" aria-hidden="true"></div>
+    <div id="brandLoaderFallback" class="brand-loader-fallback" aria-hidden="true"></div>
+  </div>
+</div>
+<script type="application/json" id="brandLoaderAnimationData">{"v":"4.8.0","meta":{"g":"LottieFiles AE 1.0.0","a":"","k":"","d":"","tc":"#64AEF5"},"fr":30,"ip":30,"op":95,"w":800,"h":800,"nm":"Loading animation v1","ddd":0,"assets":[],"layers":[{"ddd":0,"ind":1,"ty":3,"nm":"NULL CONTROL ","sr":1,"ks":{"o":{"a":0,"k":0,"ix":11},"r":{"a":1,"k":[{"i":{"x":[0.619],"y":[0.422]},"o":{"x":[0.27],"y":[0]},"t":30,"s":[0]},{"i":{"x":[0.855],"y":[0.852]},"o":{"x":[0.22],"y":[0.723]},"t":37,"s":[125.987]},{"t":95,"s":[720]}],"ix":10},"p":{"a":0,"k":[400,400,0],"ix":2},"a":{"a":0,"k":[50,50,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6}},"ao":0,"ip":30,"op":177,"st":30,"bm":0},{"ddd":0,"ind":2,"ty":4,"nm":"Shape Layer 3","parent":1,"sr":1,"ks":{"o":{"a":0,"k":100,"ix":11},"r":{"a":1,"k":[{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.244],"y":[0]},"t":30,"s":[0]},{"i":{"x":[0.311],"y":[1]},"o":{"x":[0.244],"y":[0]},"t":60,"s":[0]},{"t":90,"s":[360]}],"ix":10},"p":{"a":0,"k":[50,50,0],"ix":2},"a":{"a":0,"k":[0,0,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6}},"ao":0,"shapes":[{"ty":"gr","it":[{"d":1,"ty":"el","s":{"a":0,"k":[50,50],"ix":2},"p":{"a":0,"k":[0,-100],"ix":3},"nm":"Ellipse Path 1","mn":"ADBE Vector Shape - Ellipse","hd":false},{"ty":"fl","c":{"a":0,"k":[0.39215686274509803,0.6823529411764706,0.9607843137254902,1],"ix":4},"o":{"a":0,"k":29,"ix":5},"r":1,"bm":0,"nm":"Fill 1","mn":"ADBE Vector Graphic - Fill","hd":false},{"ty":"rp","c":{"a":0,"k":75,"ix":1},"o":{"a":0,"k":-9,"ix":2},"m":1,"ix":3,"tr":{"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":1,"k":[{"i":{"x":[0.522],"y":[1]},"o":{"x":[0.292],"y":[0]},"t":30,"s":[0]},{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":49,"s":[-2]},{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":60,"s":[0]},{"i":{"x":[0.833],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":73,"s":[-2]},{"t":94,"s":[0]}],"ix":4},"so":{"a":1,"k":[{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":30,"s":[100]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":43,"s":[74]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":60,"s":[100]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":73,"s":[74]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":90,"s":[100]},{"t":94,"s":[100]}],"ix":5},"eo":{"a":0,"k":0,"ix":6},"nm":"Transform"},"nm":"Repeater 1","mn":"ADBE Vector Filter - Repeater","hd":false},{"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"Transform"}],"nm":"Ellipse 1","np":3,"cix":2,"bm":0,"ix":1,"mn":"ADBE Vector Group","hd":false}],"ip":30,"op":177,"st":30,"bm":0},{"ddd":0,"ind":3,"ty":4,"nm":"Shape Layer 2","parent":1,"sr":1,"ks":{"o":{"a":0,"k":100,"ix":11},"r":{"a":1,"k":[{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.244],"y":[0]},"t":30,"s":[0]},{"i":{"x":[0.311],"y":[1]},"o":{"x":[0.244],"y":[0]},"t":60,"s":[0]},{"t":90,"s":[360]}],"ix":10},"p":{"a":0,"k":[50,50,0],"ix":2},"a":{"a":0,"k":[0,0,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6}},"ao":0,"shapes":[{"ty":"gr","it":[{"d":1,"ty":"el","s":{"a":0,"k":[50,50],"ix":2},"p":{"a":0,"k":[0,-100],"ix":3},"nm":"Ellipse Path 1","mn":"ADBE Vector Shape - Ellipse","hd":false},{"ty":"fl","c":{"a":0,"k":[0.12941176470588237,0.7803921568627451,0.6941176470588235,1],"ix":4},"o":{"a":0,"k":29,"ix":5},"r":1,"bm":0,"nm":"Fill 1","mn":"ADBE Vector Graphic - Fill","hd":false},{"ty":"rp","c":{"a":0,"k":100,"ix":1},"o":{"a":0,"k":3,"ix":2},"m":1,"ix":3,"tr":{"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":1,"k":[{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":30,"s":[0]},{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":43,"s":[-2.5]},{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":60,"s":[0]},{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":73,"s":[-2.5]},{"t":90,"s":[0]}],"ix":4},"so":{"a":1,"k":[{"i":{"x":[0.705],"y":[1]},"o":{"x":[0.801],"y":[0]},"t":30,"s":[100]},{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.845],"y":[0]},"t":46,"s":[77]},{"i":{"x":[0.705],"y":[1]},"o":{"x":[0.801],"y":[0]},"t":60,"s":[100]},{"i":{"x":[0],"y":[1]},"o":{"x":[0.845],"y":[0]},"t":76,"s":[77]},{"t":90,"s":[100]}],"ix":5},"eo":{"a":0,"k":0,"ix":6},"nm":"Transform"},"nm":"Repeater 1","mn":"ADBE Vector Filter - Repeater","hd":false},{"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"Transform"}],"nm":"Ellipse 1","np":3,"cix":2,"bm":0,"ix":1,"mn":"ADBE Vector Group","hd":false}],"ip":30,"op":177,"st":30,"bm":0}],"markers":[]}</script>
+<script id="brand-loader-functions-fixed">
+  let brandLoaderAnimationInstance = null;
+
+  function initBrandLoaderAnimation(){
+    const container = document.getElementById('brandLoaderLottie');
+    const dataEl = document.getElementById('brandLoaderAnimationData');
+    if(!container || !dataEl) return false;
+    if(brandLoaderAnimationInstance) return true;
+
+    if(!window.lottie){
+      return false;
+    }
+
+    try{
+      const animationData = JSON.parse(dataEl.textContent || '{}');
+      brandLoaderAnimationInstance = lottie.loadAnimation({
+        container: container,
+        renderer: 'svg',
+        loop: true,
+        autoplay: false,
+        animationData: animationData,
+        rendererSettings: {
+          preserveAspectRatio: 'xMidYMid meet',
+          progressiveLoad: true
+        }
+      });
+      return true;
+    }catch(err){
+      console.warn('brand_loader_lottie_failed', err);
+      return false;
+    }
+  }
+
+  window.showBrandLoader = function(mode){
+    const el = document.getElementById('brandLoaderOverlay');
+    const loaderMode = mode === 'lottie' ? 'lottie' : 'logo';
+    if(!el) return;
+
+    el.classList.remove('logo-mode','lottie-mode','fallback-mode');
+    el.classList.add(loaderMode === 'lottie' ? 'lottie-mode' : 'logo-mode');
+
+    if(loaderMode === 'lottie'){
+      const hasLottie = initBrandLoaderAnimation();
+      if(hasLottie && brandLoaderAnimationInstance){
+        brandLoaderAnimationInstance.goToAndPlay(0, true);
+      }else{
+        el.classList.add('fallback-mode');
+      }
+    }else if(brandLoaderAnimationInstance){
+      brandLoaderAnimationInstance.stop();
+    }
+
+    el.classList.add('show');
+    el.setAttribute('aria-hidden','false');
+  };
+  window.hideBrandLoader = function(){
+    const el = document.getElementById('brandLoaderOverlay');
+    if(el){
+      el.classList.remove('show','fallback-mode');
+      el.setAttribute('aria-hidden','true');
+    }
+    if(brandLoaderAnimationInstance){ brandLoaderAnimationInstance.stop(); }
+  };
+
+  window.addEventListener('load', function(){
+    if(window.showBrandLoader){ window.showBrandLoader('logo'); }
+    window.setTimeout(function(){
+      if(window.hideBrandLoader){ window.hideBrandLoader(); }
+    }, 1650);
+  });
+</script>
+
+
+
+<script id="hero-floating-whisper-script">
+(function(){
+  // ==========================
+  // מילים מתחלפות מתחת ללוגו
+  // ערוך רק את המילים כאן
+  // ==========================
+  const floatingWhisperWords = [
+     "שירות שינוע מקצועי עד הבית",
+    "חוסכים לכם את ההמתנה בטסט",
+    "איסוף והחזרת הרכב בזמן שנוח לכם",
+    "עדכונים בזמן אמת לאורך כל הדרך"
+  ];
+
+
+  let floatingWhisperIndex = 0;
+  const floatingWhisperEl = null;
+
+  if(floatingWhisperEl && floatingWhisperWords.length){
+    floatingWhisperEl.textContent = floatingWhisperWords[0];
+
+    setInterval(function(){
+      floatingWhisperIndex = (floatingWhisperIndex + 1) % floatingWhisperWords.length;
+      floatingWhisperEl.textContent = floatingWhisperWords[floatingWhisperIndex];
+      floatingWhisperEl.style.animation = "none";
+      floatingWhisperEl.offsetHeight;
+      floatingWhisperEl.style.animation = "";
+    }, 3400);
+  }
+})();
+</script>
+
+</body>
+</html>

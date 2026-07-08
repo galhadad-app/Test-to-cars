@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f4fbfd" />
+  <title>שינועון | ניהול שינועים</title>
+  <style>
+    :root{
+      --bg:#f4fbfd;
+      --panel:#ffffff;
+      --panel-soft:#f8fcfd;
+      --text:#102033;
+      --muted:#718092;
+      --line:rgba(16,32,51,.10);
+      --line-strong:rgba(16,32,51,.16);
+      --accent:#24c7b6;
+      --accent2:#69aef7;
+      --green:#1faa73;
+      --green-soft:#e9f8f1;
+      --blue:#2f8de4;
+      --blue-soft:#eaf4ff;
+      --gray:#7d8794;
+      --gray-soft:#f0f3f6;
+      --red:#d94e4e;
+      --shadow:0 18px 55px rgba(30,65,90,.10);
+      --radius:24px;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
+    body{background:radial-gradient(circle at 15% 0%,rgba(36,199,182,.16),transparent 32%),radial-gradient(circle at 88% 8%,rgba(105,174,247,.15),transparent 30%),linear-gradient(180deg,#f8fdff 0%,#edf8fb 100%);}
+    button,input{font:inherit}button{border:0;background:none;cursor:pointer;color:inherit}.hidden{display:none!important}
+    .app{width:min(100%,1180px);margin:0 auto;padding:18px 16px 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:17px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-weight:950;box-shadow:0 14px 32px rgba(36,199,182,.22)}.brand h1{margin:0;font-size:22px;letter-spacing:-.04em}.brand p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:13px}.top-actions{display:flex;gap:8px}.icon-btn{width:44px;height:44px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid var(--line);box-shadow:0 8px 22px rgba(30,65,90,.07);font-size:18px}.today-strip{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:28px;padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(16px);margin-bottom:16px}.today-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.today-title strong{font-size:18px}.today-title span{color:var(--muted);font-size:13px;font-weight:800}.stats{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;border-radius:20px;background:var(--panel)}.stat{padding:14px 12px;text-align:center;border-left:1px solid var(--line)}.stat:last-child{border-left:0}.stat b{display:block;font-size:24px;letter-spacing:-.03em}.stat small{color:var(--muted);font-weight:800}.calendar-card,.day-card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:16px;backdrop-filter:blur(16px)}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.month-name{font-size:20px;font-weight:950;letter-spacing:-.04em}.month-nav{display:flex;gap:8px}.nav{width:42px;height:42px;border-radius:15px;background:var(--panel-soft);border:1px solid var(--line);font-size:22px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.week div{text-align:center;color:var(--muted);font-size:12px;font-weight:900;padding:5px 0}.day{min-height:64px;border-radius:18px;background:#fff;border:1px solid rgba(16,32,51,.055);padding:7px;text-align:center;position:relative;transition:.18s ease;display:grid;place-items:center}.day:active{transform:scale(.98)}.day.empty{background:transparent;border:0;box-shadow:none;cursor:default}.day.today{border-color:rgba(31,170,115,.42);box-shadow:inset 0 0 0 1px rgba(31,170,115,.12)}.day.has{background:#effbf7}.day.full{background:#effbf7}.day-num{font-weight:950;font-size:17px}.day-count{position:static;font-size:11px;font-weight:950;color:#16865b;margin-top:1px}.dot{display:none}.dot.big{display:none}.day-screen{display:none}.day-screen.active{display:block}.calendar-screen.hidden{display:none}.day-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}.back{height:42px;padding:0 14px;border-radius:15px;background:#fff;border:1px solid var(--line);font-weight:900;color:var(--muted)}.day-header h2{margin:0;font-size:24px;letter-spacing:-.04em}.day-header p{margin:4px 0 0;color:var(--muted);font-weight:800}.toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}.search{height:50px;border-radius:18px;border:1px solid var(--line);background:#fff;padding:0 16px;outline:0;color:var(--text);font-weight:800}.search::placeholder{color:#9aa5b1}.sort{height:50px;border-radius:18px;border:1px solid var(--line);background:#fff;padding:0 14px;font-weight:900;color:var(--text)}.order-list{display:grid;gap:8px}.order-row{display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:10px;min-height:62px;border-radius:20px;background:#fff;border:1px solid var(--line);padding:10px 12px}.time{direction:ltr;text-align:center;font-weight:950;font-size:18px}.city{font-weight:950}.client{margin-top:2px;color:var(--muted);font-size:12px;font-weight:800}.status{height:32px;padding:0 11px;border-radius:999px;font-weight:950;font-size:12px;display:grid;place-items:center;white-space:nowrap}.waiting{background:var(--gray-soft);color:#68717c}.process{background:var(--blue-soft);color:#2474c8}.done{background:var(--green-soft);color:#16865b}.empty-state{text-align:center;color:var(--muted);font-weight:900;padding:34px 10px;background:#fff;border:1px solid var(--line);border-radius:22px}.daily-snapshot-compact{display:grid;gap:10px}.daily-snapshot-main{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.daily-snapshot-icon{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:950;font-size:20px;box-shadow:0 12px 28px rgba(36,199,182,.18)}.daily-snapshot-title{font-size:18px;font-weight:950;letter-spacing:-.03em}.daily-snapshot-line{margin-top:3px;color:var(--muted);font-size:13px;font-weight:850}.daily-progress-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}.daily-progress{height:10px;border-radius:99px;background:#eef3f6;overflow:hidden}.daily-progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:.25s ease}.daily-percent{color:var(--muted);font-size:13px;font-weight:950;white-space:nowrap}
+.login-screen,.driver-screen{width:min(100%,1180px);margin:0 auto;padding:18px 16px 42px}.login-wrap{min-height:calc(100vh - 36px);display:grid;grid-template-rows:auto 1fr;gap:0}.login-logo-area{display:grid;justify-items:center;padding-top:22px}.business-logo{width:104px;height:104px;object-fit:contain;display:block}.login-card{width:min(100%,320px);align-self:center;justify-self:center;background:transparent;border:0;box-shadow:none;padding:0}.login-title,.login-sub{display:none}.login-form{display:grid;gap:10px}.login-input{height:56px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.88);padding:0 16px;outline:0;color:var(--text);font-weight:950;text-align:center;direction:ltr;font-size:22px;letter-spacing:.18em;box-shadow:0 10px 28px rgba(30,65,90,.06)}.login-input::placeholder{color:transparent}.login-btn{height:52px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:950;box-shadow:0 14px 32px rgba(36,199,182,.18)}.login-error{min-height:20px;text-align:center;color:var(--red);font-size:13px;font-weight:900}.logout-btn{height:44px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid var(--line);box-shadow:0 8px 22px rgba(30,65,90,.07);font-weight:950;color:var(--muted)}.driver-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;backdrop-filter:none}.driver-list{display:grid;gap:8px}.driver-row{border-radius:22px;background:#fff;border:1px solid var(--line);padding:14px;display:grid;gap:10px;box-shadow:0 10px 28px rgba(30,65,90,.06)}.driver-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.driver-row h3{margin:0;font-size:18px;letter-spacing:-.03em}.driver-address{color:var(--muted);font-weight:850}.driver-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.driver-actions button{height:44px;border-radius:16px;background:var(--panel-soft);border:1px solid var(--line);font-weight:950}.driver-status-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.driver-status-actions button{height:44px;border-radius:16px;font-weight:950}.picked{background:var(--blue-soft);color:#2474c8}.returned{background:var(--green-soft);color:#16865b}
+    .admin-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;background:rgba(255,255,255,.58);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 28px rgba(30,65,90,.06);backdrop-filter:blur(14px)}
+    .admin-tab{height:46px;border-radius:17px;font-weight:950;color:var(--muted);background:transparent;transition:.18s ease}
+    .admin-tab.active{background:#fff;color:var(--text);box-shadow:0 10px 24px rgba(30,65,90,.08)}
+    .today-screen.hidden,.month-screen.hidden,.orders-screen.hidden,.chats-screen.hidden,.approval-screen.hidden,.payment-screen.hidden,.rejected-screen.hidden,.cancelled-screen.hidden,.orders-panel.hidden{display:none!important}
+
+    .admin-tab.orders-main{position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
+    .tab-badges{position:absolute;top:-6px;left:-6px;display:flex;gap:3px;direction:ltr;align-items:center}
+    .tab-badge{display:none;min-width:22px;height:22px;padding:0 6px;border-radius:999px;color:#fff;font-size:12px;font-weight:950;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(30,65,90,.12)}
+    .tab-badge.green{background:#1faa73}.tab-badge.blue{background:#2f8de4}.tab-badge.red{background:#d94e4e}.tab-badge.gray{background:#7d8794}
+    .order-subtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;background:rgba(255,255,255,.58);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 28px rgba(30,65,90,.06);backdrop-filter:blur(14px)}
+    .order-subtab{height:46px;border-radius:17px;font-weight:950;color:var(--muted);background:transparent;transition:.18s ease;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+    .order-subtab.active{background:#fff;color:var(--text);box-shadow:0 10px 24px rgba(30,65,90,.08)}
+    .order-dot{min-width:22px;height:22px;padding:0 6px;border-radius:999px;color:#fff;font-size:12px;font-weight:950;display:none;align-items:center;justify-content:center}
+    .order-dot.green{background:#1faa73}.order-dot.blue{background:#2f8de4}.order-dot.red{background:#d94e4e}.order-dot.gray{background:#7d8794}
+    @media (max-width:420px){.order-subtabs{gap:6px}.order-subtab{font-size:12px}.tab-badges{gap:2px}.tab-badge{min-width:19px;height:19px;font-size:10px;padding:0 5px}}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px;padding:0 2px}
+    .section-title h2{margin:0;font-size:22px;letter-spacing:-.04em}
+    .section-title span{color:var(--muted);font-size:13px;font-weight:900}
+    .today-orders-card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:16px;backdrop-filter:blur(16px)}
+    .settings-panel{display:grid;gap:8px;margin-top:4px}.settings-panel button{height:48px;border-radius:17px;background:var(--panel-soft);border:1px solid var(--line);font-weight:950;text-align:right;padding:0 14px}
+
+    .driver-value{display:inline-grid;place-items:center;min-height:30px;padding:0 10px;border-radius:999px;background:var(--panel-soft);border:1px solid var(--line);font-weight:950;color:var(--text)}
+    .driver-value.unassigned{color:var(--blue);background:var(--blue-soft);border-color:rgba(47,141,228,.18)}
+    .driver-picker{display:grid;gap:8px;margin-top:12px}
+    .driver-picker button{height:48px;border-radius:17px;background:var(--panel-soft);border:1px solid var(--line);font-weight:950;text-align:right;padding:0 14px}
+    .driver-picker button.active{background:var(--blue-soft);color:#2474c8;border-color:rgba(47,141,228,.18)}
+    .driver-picker button.clear{background:#fff;color:var(--muted)}
+    .unassigned-alert{cursor:pointer}
+
+    .approval-card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:16px;backdrop-filter:blur(16px)}
+    .approval-row{display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:10px;min-height:66px;border-radius:20px;background:#fff;border:1px solid var(--line);padding:10px 12px}
+    .approval-badge{height:32px;padding:0 11px;border-radius:999px;font-weight:950;font-size:12px;display:grid;place-items:center;white-space:nowrap;background:#fff7e8;color:#a86c00;border:1px solid rgba(168,108,0,.14)}
+    .approved{background:var(--green-soft);color:#16865b}.rejected{background:#fff5f5;color:var(--red)}
+    .document-list{display:grid;gap:8px;margin-top:12px}
+    .document-link{height:46px;border-radius:16px;background:var(--panel-soft);border:1px solid var(--line);font-weight:950;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;text-decoration:none;color:var(--text)}
+    .reason-box{display:grid;gap:8px;margin-top:12px}
+    .reason-box label{font-size:13px;font-weight:950;color:var(--muted)}
+    .reason-box textarea{min-height:92px;resize:vertical;border-radius:18px;border:1px solid var(--line);background:#fff;padding:12px 14px;outline:0;color:var(--text);font:inherit;font-weight:800}
+    .approval-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .approval-actions button{height:48px;border-radius:17px;font-weight:950}
+    .approval-actions .approve-btn{background:var(--green-soft);color:#16865b;border:1px solid rgba(31,170,115,.18)}
+    .approval-actions .reject-btn{background:#fff5f5;color:var(--red);border:1px solid rgba(217,78,78,.20)}
+
+    .danger-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+    .danger-actions button{height:44px;border-radius:16px;font-weight:950;background:#fff5f5;border:1px solid rgba(217,78,78,.20);color:var(--red)}
+
+
+
+/* WHATSAPP CONVERSATIONS TAB */
+.chats-card{height:calc(100vh - 178px);min-height:560px;background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:360px 1fr;direction:rtl}
+.chats-list-pane{min-width:0;border-left:1px solid #d9e1e7;display:flex;flex-direction:column;background:#fff}
+.chats-head{height:58px;background:#f0f2f5;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:950}.chats-head small{color:#667781;font-weight:850}.chats-search{padding:9px 12px;border-bottom:1px solid #e9edef}.chats-search input{width:100%;height:38px;border:0;outline:0;background:#f0f2f5;border-radius:12px;padding:0 13px;font-weight:850;color:#111b21}.chats-list{overflow:auto;min-height:0}.chat-client-row{width:100%;height:76px;display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;padding:0 14px;text-align:right;background:#fff;border-bottom:1px solid #eef0f1}.chat-client-row.active,.chat-client-row:hover{background:#f0f2f5}.chat-avatar{width:50px;height:50px;border-radius:50%;background:#d9fdd3;color:#008069;display:grid;place-items:center;font-weight:950;font-size:18px}.chat-row-top,.chat-row-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.chat-row-name{font-weight:950;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-row-time{font-size:12px;color:#667781;white-space:nowrap}.chat-row-last{font-size:13px;color:#667781;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-unread{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#25d366;color:#fff;font-size:12px;font-weight:950;display:grid;place-items:center}.chat-pane{min-width:0;min-height:0;display:flex;flex-direction:column;background:#efeae2;position:relative}.chat-pane:before{content:"";position:absolute;inset:0;opacity:.22;background-image:radial-gradient(circle at 16px 18px,rgba(0,0,0,.07) 1.2px,transparent 1.2px),radial-gradient(circle at 46px 48px,rgba(0,0,0,.05) 1.1px,transparent 1.1px);background-size:78px 78px;pointer-events:none}.chat-top{height:58px;background:#f0f2f5;border-bottom:1px solid #d1d7db;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:1}.chat-person{display:flex;align-items:center;gap:10px;min-width:0}.chat-person-text{min-width:0}.chat-person-text b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-person-text span{display:block;margin-top:2px;color:#667781;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-order-strip{z-index:1;background:#fff;border-bottom:1px solid #e9edef;display:flex;gap:8px;overflow:auto;padding:8px 12px}.chat-pill{background:#f0f2f5;color:#3b4a54;border-radius:999px;padding:7px 11px;font-size:12px;white-space:nowrap;font-weight:850}.chat-pill.status{background:#e7fce3;color:#008069}.chat-messages{z-index:1;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:2px;padding:18px 7.5%}.chat-day{align-self:center;background:#ffffffd9;color:#667781;box-shadow:0 1px .5px rgba(11,20,26,.13);border-radius:8px;padding:6px 12px;font-size:12px;margin:4px 0 12px}.chat-msg{max-width:68%;padding:7px 9px 5px;border-radius:8px;line-height:1.42;font-size:14.5px;box-shadow:0 1px .5px rgba(11,20,26,.13);margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere}.chat-msg.in{align-self:flex-start;background:#fff;border-top-right-radius:0}.chat-msg.out{align-self:flex-end;background:#d9fdd3;border-top-left-radius:0}.chat-msg.system{align-self:center;background:#fff3cd;color:#7a5a00;border-radius:999px;font-size:12px}.chat-msg small{display:block;margin-top:3px;text-align:left;color:#667781;font-size:11px}.chat-quick{z-index:1;background:#f0f2f5;border-top:1px solid #d1d7db;display:flex;gap:7px;overflow:auto;padding:7px 10px}.chat-quick button{background:#fff;border-radius:999px;color:#3b4a54;padding:7px 11px;font-size:12px;white-space:nowrap;box-shadow:0 1px 1px rgba(0,0,0,.04);font-weight:850}.chat-composer{z-index:1;background:#f0f2f5;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 12px}.chat-composer input{height:42px;border:0;outline:0;background:#fff;border-radius:21px;padding:0 15px;color:#111b21;font-size:15px}.chat-send{width:42px;height:42px;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:950}.chat-empty{margin:auto;z-index:1;color:#667781;font-weight:950;text-align:center;padding:20px}.chat-call{height:38px;padding:0 12px;border-radius:14px;background:#e8f8f0;color:#16865b;font-weight:950;text-decoration:none;display:grid;place-items:center}
+.chat-media-link{color:inherit;text-decoration:none;font-weight:900}.chat-media-link span{font-weight:800;color:#3b4a54}
+.chat-order-details-panel{position:absolute;top:58px;bottom:0;left:0;width:330px;max-width:88%;z-index:6;background:#fff;border-right:1px solid #d9e1e7;box-shadow:0 12px 34px rgba(11,20,26,.18);display:none;flex-direction:column;overflow:hidden}.chat-order-details-panel.active{display:flex}.chat-order-details-head{height:56px;background:#f0f2f5;border-bottom:1px solid #d9e1e7;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:950;color:#111b21}.chat-order-details-close{width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid #e1e7eb;color:#3b4a54;font-size:22px;font-weight:950;display:grid;place-items:center}.chat-order-details-body{padding:14px;overflow:auto;display:grid;gap:10px}.chat-order-details-plate{direction:ltr;text-align:center;font-size:30px;font-weight:950;letter-spacing:.035em;color:#102033;margin:3px 0 4px}.chat-order-details-sub{text-align:center;color:#667781;font-size:13px;font-weight:850;line-height:1.45;margin-bottom:6px}.chat-order-detail-row{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid #eef0f1}.chat-order-detail-row:last-child{border-bottom:0}.chat-order-detail-label{color:#667781;font-size:12px;font-weight:950}.chat-order-detail-value{color:#111b21;font-size:13px;font-weight:850;line-height:1.45;text-align:left;direction:rtl;overflow-wrap:anywhere}.chat-order-detail-value.ltr{direction:ltr}.chat-order-detail-docs{display:flex;gap:6px;flex-wrap:wrap;direction:ltr}.chat-order-detail-doc{width:34px;height:34px;border-radius:12px;background:#f7fafc;border:1px solid #e2e9ee;display:grid;place-items:center;text-decoration:none;color:#526171;font-size:17px;position:relative}.chat-order-detail-doc.approved{background:#e8f8f0;border-color:rgba(31,170,115,.25);color:#1faa73}.chat-order-detail-doc.rejected{background:#fff0f0;border-color:rgba(217,78,78,.25);color:#d94e4e}.chat-order-detail-empty{color:#667781;font-size:13px;font-weight:850;text-align:center;padding:18px}
+@media (max-width:860px){.chat-order-details-panel{top:58px;width:100%;max-width:100%;border-right:0}.chats-card.chat-order-details-open .chat-messages,.chats-card.chat-order-details-open .chat-quick,.chats-card.chat-order-details-open .chat-composer,.chats-card.chat-order-details-open .chat-order-strip{visibility:hidden}}
+@media (max-width:860px){.chats-card{height:calc(100vh - 150px);min-height:0;grid-template-columns:1fr}.chat-pane{display:none}.chats-card.chat-open .chats-list-pane{display:none}.chats-card.chat-open .chat-pane{display:flex}.chat-messages{padding:12px 11px}.chat-msg{max-width:82%}.admin-tabs{grid-template-columns:repeat(4,1fr);gap:6px}.admin-tab{font-size:11px}}
+
+@media (max-width:720px){.login-screen,.driver-screen{padding:14px 12px 34px}.business-logo{width:96px;height:96px}.driver-actions{grid-template-columns:1fr}.driver-status-actions{grid-template-columns:1fr}}
+@media (max-width:720px){.admin-tab{font-size:12px}.app{padding:14px 12px 34px}.topbar{align-items:flex-start}.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:12px 6px}.stat b{font-size:22px}.stat small{font-size:11px}.week,.days{gap:6px}.day{min-height:56px;border-radius:15px;padding:7px}.day-count{font-size:11px}.toolbar{grid-template-columns:1fr}.order-row{grid-template-columns:70px 1fr auto;padding:9px}.approval-actions{grid-template-columns:1fr}.logo{width:42px;height:42px}.brand h1{font-size:20px}}
+  
+/* FINAL DRIVER SCREEN COMPACT OVERRIDE */
+.driver-card{
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid var(--line)!important;
+  border-radius:30px!important;
+  box-shadow:var(--shadow)!important;
+  padding:16px!important;
+  backdrop-filter:blur(16px)!important;
+}
+.driver-list{display:grid!important;gap:8px!important}
+.driver-row{
+  display:grid!important;
+  grid-template-columns:82px 1fr!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-height:62px!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  border:1px solid var(--line)!important;
+  padding:10px 12px!important;
+  box-shadow:none!important;
+}
+.driver-row-top,
+.driver-row h3,
+.driver-status-actions,
+.driver-actions{display:none!important}
+.driver-time{
+  direction:ltr!important;
+  text-align:center!important;
+  font-weight:950!important;
+  font-size:18px!important;
+  color:var(--text)!important;
+}
+.driver-city{
+  font-weight:950!important;
+  font-size:15px!important;
+  color:var(--text)!important;
+  line-height:1.25!important;
+}
+.driver-address{
+  margin-top:2px!important;
+  color:var(--muted)!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1.35!important;
+}
+.driver-nav-btn{display:none!important;
+  height:32px!important;
+  padding:0 11px!important;
+  border-radius:999px!important;
+  background:var(--blue-soft)!important;
+  color:#2474c8!important;
+  border:1px solid rgba(47,141,228,.16)!important;
+  font-size:12px!important;
+  font-weight:950!important;
+  place-items:center!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+}
+@media (max-width:420px){
+  .driver-row{grid-template-columns:70px 1fr!important;padding:9px!important}
+  .driver-time{font-size:17px!important}
+}
+
+/* DRIVER DETAILS POPUP */
+.driver-row{cursor:pointer!important}
+.driver-details-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+.driver-details-actions button,
+.driver-details-actions a{
+  height:48px;
+  border-radius:17px;
+  background:var(--panel-soft);
+  border:1px solid var(--line);
+  font-weight:950;
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+}
+.driver-details-actions .nav-action{
+  background:var(--blue-soft);
+  color:#2474c8;
+  border-color:rgba(47,141,228,.18);
+}
+.driver-details-actions .call-action{
+  background:var(--green-soft);
+  color:#16865b;
+  border-color:rgba(31,170,115,.18);
+}
+.driver-work-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.driver-work-actions button{
+  height:46px;
+  border-radius:16px;
+  font-weight:950;
+}
+
+.driver-active-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#1faa73;
+  box-shadow:0 0 0 0 rgba(31,170,115,.35);
+  animation:driverPulse 1.5s infinite;
+  justify-self:center;
+}
+@keyframes driverPulse{
+  0%{box-shadow:0 0 0 0 rgba(31,170,115,.35)}
+  70%{box-shadow:0 0 0 8px rgba(31,170,115,0)}
+  100%{box-shadow:0 0 0 0 rgba(31,170,115,0)}
+}
+
+/* FINAL ACTIVE DOT POSITION FIX */
+.driver-row{
+  grid-template-columns:82px 1fr 18px!important;
+}
+.driver-active-dot{
+  grid-column:auto!important;
+  align-self:center!important;
+  justify-self:center!important;
+}
+@media (max-width:420px){
+  .driver-row{
+    grid-template-columns:70px 1fr 18px!important;
+  }
+}
+
+/* FINAL CLEAN STATUS + MANAGER/DRIVER VIEW */
+.status.waiting{
+  background:var(--gray-soft)!important;
+  color:#68717c!important;
+}
+.status.picked{
+  background:var(--blue-soft)!important;
+  color:#2474c8!important;
+}
+.status.returned{
+  background:var(--green-soft)!important;
+  color:#16865b!important;
+}
+.manager-active-dot,
+.driver-active-dot{
+  width:10px!important;
+  height:10px!important;
+  border-radius:50%!important;
+  background:#1faa73!important;
+  box-shadow:0 0 0 0 rgba(31,170,115,.35)!important;
+  animation:finalActivePulse 1.5s infinite!important;
+  justify-self:center!important;
+  align-self:center!important;
+}
+@keyframes finalActivePulse{
+  0%{box-shadow:0 0 0 0 rgba(31,170,115,.35)}
+  70%{box-shadow:0 0 0 8px rgba(31,170,115,0)}
+  100%{box-shadow:0 0 0 0 rgba(31,170,115,0)}
+}
+.order-row.manager-clean-row,
+.driver-row{
+  grid-template-columns:82px 1fr 18px!important;
+}
+.manager-driver-line{
+  margin-top:2px!important;
+  color:var(--muted)!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1.35!important;
+}
+@media (max-width:420px){
+  .order-row.manager-clean-row,
+  .driver-row{
+    grid-template-columns:70px 1fr 18px!important;
+    padding:9px!important;
+  }
+}
+
+/* CLEAN ADMIN POPUP - replaces old manager drawer completely */
+.admin-popup-overlay{position:fixed;inset:0;background:rgba(16,32,51,.22);backdrop-filter:blur(10px);display:grid;place-items:center;padding:18px;z-index:40}.admin-popup{width:min(100%,430px);background:#fff;border:1px solid rgba(20,36,58,.08);border-radius:32px;box-shadow:0 24px 70px rgba(22,44,70,.16);padding:18px;overflow:hidden}.admin-popup-head{position:relative;text-align:center;padding:18px 42px 14px}.admin-popup-close{position:absolute;top:0;right:0;width:42px;height:42px;border-radius:15px;background:#f1f5f8;color:#536171;font-size:25px;font-weight:900}.admin-popup-plate{direction:ltr;font-size:42px;font-weight:950;letter-spacing:.035em;line-height:1;white-space:nowrap}.admin-popup-sub{margin-top:12px;color:var(--muted);font-weight:950;font-size:19px;line-height:1.5}.admin-popup-table{border:1px solid #e2e9ee;border-radius:24px;overflow:hidden;margin-top:12px}.admin-popup-row{min-height:64px;display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e2e9ee;background:#fff}.admin-popup-row:last-child{border-bottom:0}.admin-popup-label{color:var(--muted);font-weight:900}.admin-popup-value{font-weight:950;text-align:left;direction:ltr}.admin-phone-line{display:flex;align-items:center;gap:10px;justify-content:flex-start;direction:ltr}.admin-phone-line a{text-decoration:none}.admin-wa-divider{color:#c8d1d9;font-weight:900}.admin-wa-mini{width:34px;height:34px;border-radius:12px;background:#e8f8f0;border:1px solid rgba(31,170,115,.22);color:#1faa73;display:grid;place-items:center;text-decoration:none;font-weight:950;font-size:17px}.admin-wa-mini svg{width:19px;height:19px;display:block}.admin-payment-line{display:inline-flex;align-items:center;gap:8px;justify-content:flex-start}.admin-invoice-btn{width:38px;height:38px;border-radius:13px;border:1px solid #e2e9ee;background:#f7fafc;color:#2f8de4;display:inline-grid;place-items:center;text-decoration:none;font-size:19px;line-height:1;vertical-align:middle}.admin-upload-input{display:none!important}.admin-popup-pill{height:34px;padding:0 12px;border-radius:999px;font-weight:950;display:inline-grid;place-items:center}.admin-popup-pill.paid{background:#e8f8f0;color:#1faa73}.admin-popup-pill.unpaid{background:#fff0f0;color:#d94e4e}.admin-popup-pill.checking{background:#eaf4ff;color:#2f8de4}.admin-docs-line{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:nowrap;width:100%;padding:0 6px;direction:ltr;overflow:visible}.admin-doc-icon{width:38px;height:38px;border-radius:13px;border:1px solid #e2e9ee;background:#f7fafc;display:grid;place-items:center;font-size:19px;line-height:1;position:relative;overflow:visible}.admin-doc-icon.approved{background:#e8f8f0;border-color:rgba(31,170,115,.25);color:#1faa73}.admin-doc-icon.rejected{background:#fff0f0;border-color:rgba(217,78,78,.25);color:#d94e4e}.admin-doc-icon.missing{opacity:.35}.admin-extra-indicator{width:38px;height:38px;border-radius:13px;border:1px solid #e2e9ee;background:#f7fafc;color:#9aa5af;display:grid;place-items:center;font-size:19px;line-height:1;position:relative;overflow:visible;opacity:.55}.admin-extra-indicator.active{opacity:1;color:#526171;cursor:pointer}.admin-extra-indicator.approved{opacity:1;background:#e8f8f0;border-color:rgba(31,170,115,.25);color:#1faa73}.admin-extra-indicator.rejected{opacity:1;background:#fff0f0;border-color:rgba(217,78,78,.25);color:#d94e4e}.admin-extra-indicator .badge{position:absolute;top:-4px;left:-4px;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#2f8de4;color:#fff;font-size:10px;font-weight:950;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(47,141,228,.22)}.admin-extra-indicator.approved .badge{background:#1faa73}.admin-extra-indicator.rejected .badge{background:#d94e4e}.admin-doc-open{height:50px;border-radius:17px;font-weight:950;background:#f7fafc;color:#14243a;border:1px solid #e2e9ee;display:grid;place-items:center;text-decoration:none}.admin-manual-add{width:38px;height:38px;border-radius:13px;font-weight:950;display:grid;place-items:center;border:1px dashed #cbd5dd;background:#f7fafc;color:#526171;position:relative;font-size:23px;line-height:1}.admin-popup-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.admin-popup-actions button{height:52px;border-radius:18px;font-weight:950}.admin-approve{background:#e8f8f0;color:#1faa73;border:1px solid rgba(31,170,115,.22)}.admin-reject,.admin-delete{background:#fff0f0;color:#d94e4e;border:1px solid rgba(217,78,78,.22)}.admin-secondary{background:#f7fafc;color:#14243a;border:1px solid #e2e9ee}.admin-full{grid-column:1/-1}.admin-doc-modal{position:fixed;inset:0;background:rgba(16,32,51,.36);backdrop-filter:blur(12px);display:grid;place-items:center;padding:18px;z-index:50}.admin-doc-box{width:min(100%,390px);max-width:calc(100vw - 36px);background:#fff;border-radius:28px;padding:18px;box-shadow:0 24px 70px rgba(22,44,70,.16);overflow:hidden}.admin-doc-title{position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:12px;min-height:42px}.admin-doc-title h3{margin:0;font-size:20px;text-align:center;padding:0 46px}.admin-doc-preview{height:250px;border-radius:22px;background:linear-gradient(135deg,#f6fafc,#eaf2f6);border:1px solid #e2e9ee;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:950;overflow:hidden}.admin-doc-preview iframe,.admin-doc-preview img{width:100%;height:100%;border:0;object-fit:contain}.admin-doc-preview span{font-size:54px;display:block;margin-bottom:8px}.admin-doc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.admin-doc-actions .admin-doc-open{grid-column:1/-1}.admin-doc-actions button{height:50px;border-radius:17px;font-weight:950}.admin-doc-ok{background:#e8f8f0;color:#1faa73;border:1px solid rgba(31,170,115,.22)}.admin-doc-no{background:#fff0f0;color:#d94e4e;border:1px solid rgba(217,78,78,.22)}.driver-drawer{position:fixed;inset:0;z-index:20;display:none;background:rgba(16,32,51,.20);backdrop-filter:blur(10px);padding:18px;align-items:center;justify-content:center}.driver-drawer.active{display:flex}.driver-drawer-box{width:min(100%,430px);max-height:88vh;overflow:auto;background:#fff;border-radius:30px;box-shadow:0 28px 90px rgba(16,32,51,.20);padding:18px}.driver-drawer-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.driver-drawer-head h3{margin:0;font-size:22px;letter-spacing:-.04em}.driver-detail-list{display:grid;border:1px solid var(--line);border-radius:22px;overflow:hidden}.driver-detail{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border-bottom:1px solid var(--line)}.driver-detail:last-child{border-bottom:0}.driver-detail span{color:var(--muted);font-weight:800}.driver-detail b{text-align:left;direction:rtl}@media (max-width:390px){.admin-popup{padding:14px;border-radius:26px}.admin-popup-row{grid-template-columns:76px minmax(0,1fr);padding:12px 10px}.admin-popup-plate{font-size:35px}.admin-popup-sub{font-size:16px}.admin-doc-icon,.admin-extra-indicator,.admin-manual-add{width:34px;height:34px;border-radius:12px;font-size:17px}.admin-manual-add{font-size:21px}.admin-docs-line{gap:6px;padding:0 4px}}
+
+/* DRIVER POPUP - DIRECT SINGLE LAYER */
+.driver-drawer{
+  position:fixed!important;
+  inset:0!important;
+  z-index:70!important;
+  display:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:rgba(16,32,51,.20)!important;
+  backdrop-filter:blur(10px)!important;
+  padding:20px!important;
+}
+.driver-drawer.active{display:flex!important}
+.driver-drawer-box{
+  width:auto!important;
+  max-width:none!important;
+  max-height:none!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+#driverDrawerContent{
+  width:min(100%,390px)!important;
+}
+#driverDrawerContent .driver-popup-live,
+#driverDrawerContent .driver-popup-live *{box-sizing:border-box}
+#driverDrawerContent .driver-popup-live{
+  width:100%;
+  font-family:Arial,"Noto Sans Hebrew",sans-serif!important;
+  color:#17212f!important;
+}
+#driverDrawerContent .phone{
+  background:transparent!important;
+  border-radius:0!important;
+  padding:0!important;
+  max-width:390px!important;
+  width:100%!important;
+  box-shadow:none!important;
+}
+#driverDrawerContent .popup{
+  background:#fff!important;
+  border:1px solid #e8edf2!important;
+  border-radius:30px!important;
+  padding:18px!important;
+  min-height:500px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:14px!important;
+  box-shadow:0 18px 45px rgba(17,30,48,.12)!important;
+}
+#driverDrawerContent .hero{
+  text-align:center!important;
+  padding:12px 8px 8px!important;
+}
+#driverDrawerContent .time{
+  font-size:62px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  letter-spacing:-2px!important;
+  direction:ltr!important;
+  text-align:center!important;
+}
+#driverDrawerContent .city{
+  margin-top:10px!important;
+  font-size:34px!important;
+  line-height:1.05!important;
+  font-weight:900!important;
+}
+#driverDrawerContent .street{
+  margin-top:7px!important;
+  font-size:21px!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:#465260!important;
+}
+#driverDrawerContent .plate{
+  align-self:center!important;
+  background:#ffd84d!important;
+  border:2px solid #111827!important;
+  border-radius:12px!important;
+  min-width:178px!important;
+  text-align:center!important;
+  padding:9px 14px 8px!important;
+  font-size:27px!important;
+  font-weight:900!important;
+  letter-spacing:1.8px!important;
+  direction:ltr!important;
+}
+#driverDrawerContent .notes{
+  background:#f7f9fb!important;
+  border:1px solid #e8edf2!important;
+  border-radius:18px!important;
+  padding:13px!important;
+  text-align:right!important;
+  color:#516070!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.55!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+}
+#driverDrawerContent .notes span,
+#driverDrawerContent .notes-title{
+  display:block!important;
+  color:#17212f!important;
+  margin-bottom:5px!important;
+  font-size:13px!important;
+  font-weight:900!important;
+}
+#driverDrawerContent .success{
+  background:#f0fdf4!important;
+  border:1px solid #dcfce7!important;
+  border-radius:22px!important;
+  padding:24px 16px!important;
+  text-align:center!important;
+}
+#driverDrawerContent .success-icon{
+  width:82px!important;
+  height:82px!important;
+  margin:0 auto 12px!important;
+  border-radius:50%!important;
+  background:#16a34a!important;
+  color:#fff!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:46px!important;
+  font-weight:900!important;
+}
+#driverDrawerContent .success-title{
+  color:#15803d!important;
+  font-size:24px!important;
+  font-weight:900!important;
+}
+#driverDrawerContent .actions{
+  margin-top:auto!important;
+  display:grid!important;
+  gap:10px!important;
+}
+#driverDrawerContent .row-actions{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:10px!important;
+}
+#driverDrawerContent .btn{
+  width:auto!important;
+  border:0!important;
+  border-radius:18px!important;
+  padding:15px 12px!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  font-family:inherit!important;
+  line-height:normal!important;
+  text-decoration:none!important;
+  display:grid!important;
+  place-items:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  min-height:50px!important;
+}
+#driverDrawerContent .light{background:#f5f7fa!important;color:#17212f!important;border:1px solid #e8edf2!important}
+#driverDrawerContent .blue{background:#1f7aec!important;color:#fff!important}
+#driverDrawerContent .dark{background:#101828!important;color:#fff!important}
+@media (max-width:430px){
+  .driver-drawer{padding:12px!important}
+  #driverDrawerContent{width:100%!important}
+}
+
+/* DRIVER POPUP WIDTH FIX - SINGLE CLEAN CARD */
+#driverDrawerContent{
+  width:390px!important;
+  max-width:calc(100vw - 40px)!important;
+}
+#driverDrawerContent .driver-popup-live{
+  width:100%!important;
+}
+#driverDrawerContent .phone{
+  width:100%!important;
+  max-width:390px!important;
+  background:transparent!important;
+  padding:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#driverDrawerContent .popup{
+  width:100%!important;
+  max-width:390px!important;
+  min-height:500px!important;
+  background:#fff!important;
+  border:1px solid #e8edf2!important;
+  border-radius:30px!important;
+  padding:18px!important;
+  box-shadow:0 18px 45px rgba(17,30,48,.12)!important;
+}
+@media (max-width:430px){
+  #driverDrawerContent{
+    width:calc(100vw - 24px)!important;
+    max-width:calc(100vw - 24px)!important;
+  }
+}
+
+.driver-row.completed-shipment{
+  background:#e9f8f1!important;
+  border-color:rgba(31,170,115,.22)!important;
+}
+
+/* FINAL FIX: compact manager today rows like driver rows, no status badge */
+.today-orders-card{padding:14px!important;border-radius:28px!important}
+.order-row.manager-clean-row{
+  display:grid!important;
+  grid-template-columns:82px 1fr 18px!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-height:62px!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  border:1px solid var(--line)!important;
+  padding:10px 12px!important;
+  box-shadow:none!important;
+  text-align:inherit!important;
+  width:100%!important;
+}
+.order-row.manager-clean-row.completed-shipment{
+  background:#e9f8f1!important;
+  border-color:rgba(31,170,115,.22)!important;
+}
+.order-row.manager-clean-row .status{display:none!important}
+@media (max-width:420px){
+  .today-orders-card{padding:12px!important}
+  .order-row.manager-clean-row{grid-template-columns:70px 1fr 18px!important;padding:9px!important}
+}
+
+/* FINAL FIX: driver popup close button */
+#driverDrawerContent .driver-close-x{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  width:38px!important;
+  height:38px!important;
+  border-radius:14px!important;
+  background:#f5f7fa!important;
+  border:1px solid #e8edf2!important;
+  color:#17212f!important;
+  font-size:24px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  place-items:center!important;
+  z-index:3!important;
+}
+#driverDrawerContent .popup{position:relative!important}
+
+/* MONTH CALENDAR CLEANUP - 6 DAYS WITHOUT SATURDAY */
+.calendar-head-centered{
+  display:grid!important;
+  grid-template-columns:42px 1fr 42px!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin-bottom:16px!important;
+}
+.calendar-head-centered .month-name{
+  text-align:center!important;
+  justify-self:center!important;
+}
+.calendar-head-centered .month-arrow{
+  justify-self:center!important;
+}
+.week,.days{
+  grid-template-columns:repeat(6,1fr)!important;
+}
+@media (max-width:720px){
+  .calendar-head-centered{grid-template-columns:42px 1fr 42px!important}
+}
+
+/* ADMIN NOTES ROW */
+.admin-notes-textarea{
+  width:100%;
+  min-height:74px;
+  resize:vertical;
+  border:1px solid #e2e9ee;
+  border-radius:16px;
+  background:#f7fafc;
+  padding:11px 12px;
+  outline:0;
+  color:#14243a;
+  font:inherit;
+  font-weight:800;
+  line-height:1.45;
+  direction:rtl;
+  text-align:right;
+}
+.admin-notes-textarea.rejection-note{
+  min-height:64px;
+  font-size:13px;
+  line-height:1.55;
+  font-weight:650;
+  color:#647386;
+}
+.admin-notes-textarea:focus{
+  background:#fff;
+  border-color:rgba(47,141,228,.28);
+  box-shadow:0 0 0 3px rgba(47,141,228,.08);
+}
+.admin-notes-textarea::placeholder{color:#9aa5b1}
+.admin-popup-row.admin-notes-row{align-items:start}
+.admin-popup-row.admin-notes-row .admin-popup-label{padding-top:10px}
+
+/* SYSTEM MENU - DRIVERS MANAGEMENT */
+.system-drivers-wrap{display:grid;gap:14px;margin-top:0;text-align:right;max-width:430px;margin-inline:auto}
+.system-drivers-hero{padding:4px 8px 2px;text-align:center}.system-drivers-hero h3{margin:0;font-size:24px;letter-spacing:-.5px}.system-drivers-hero p{margin:8px auto 0;color:var(--muted);font-size:14px;line-height:1.6;max-width:330px;font-weight:700}
+.system-add-driver{height:52px;border-radius:20px;background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;font-size:16px;font-weight:950;box-shadow:0 12px 24px rgba(47,141,228,.22);margin-top:2px}
+.system-drivers-head{display:flex;align-items:center;justify-content:space-between;margin:6px 4px -2px;color:var(--muted);font-size:13px;font-weight:900}.system-drivers-head h4{margin:0;color:var(--text);font-size:17px}.system-drivers-head .tag{font-size:12px;color:#0f5e9c;background:#e7f5ff;padding:6px 10px;border-radius:999px}
+.system-drivers-card{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(20,33,61,.08);border-radius:28px;padding:14px;display:grid;gap:0}
+.system-driver-row{width:100%;border:0;background:#fff;border-radius:18px;padding:15px 16px;margin:5px 0;display:flex;align-items:center;justify-content:space-between;text-align:right;box-shadow:0 7px 18px rgba(25,118,210,.07);cursor:pointer;color:var(--text);transition:.18s ease}.system-driver-row:active{transform:scale(.99)}
+.system-driver-row .name{font-size:16px;font-weight:950}.system-driver-row .arrow{color:#98a6b3;font-size:22px;font-weight:900}
+.system-driver-head{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line);text-align:right}.system-driver-head h3{margin:0;font-size:22px;letter-spacing:-.2px}.system-driver-stats{margin-top:8px;font-size:12px;color:#7b8794;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:850}
+.system-driver-detail{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line)}.system-driver-detail span:first-child{color:var(--muted);font-size:13px;font-weight:900}.system-driver-detail span:last-child{font-weight:900;font-size:14px;text-align:left;direction:ltr}.system-driver-detail .doc-btn{border:0;background:#eef8ff;color:#116ea5;border-radius:12px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;direction:rtl;font-weight:900}
+.system-driver-form{display:grid;gap:8px;margin-top:12px}.system-driver-form input{width:100%;border:1px solid #dfeaf2;border-radius:16px;padding:14px 15px;font-size:15px;background:#f9fcff;outline:none;font-weight:800}.system-driver-form input:focus{border-color:rgba(47,141,228,.35);background:#fff;box-shadow:0 0 0 4px rgba(47,141,228,.08)}
+.system-driver-license{border:1.5px dashed #9ad8ec;background:#f3fbff;border-radius:20px;padding:18px;text-align:center;color:#267fa5;font-weight:900;font-size:14px;margin-top:4px;cursor:pointer}.system-driver-license.selected{background:#eef8ff;border-style:solid;color:#116ea5}.system-driver-file{display:none!important}
+.system-driver-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.system-driver-actions button{height:46px;border-radius:16px;font-weight:950}.system-driver-actions .save{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff}.system-driver-actions .close{background:#edf2f7;color:#213047}.system-driver-actions .delete{grid-column:1/-1;background:#fff0f0;color:#d94e4e;border:1px solid rgba(217,78,78,.20)}
+
+
+/* CHAT ORDER DETAILS - ULTRA MINIMAL SIDE DRAWER */
+.chat-order-details-panel{
+  width:260px!important;
+  max-width:82%!important;
+  background:#fff!important;
+  border-right:1px solid #d8e0e5!important;
+  box-shadow:10px 0 30px rgba(11,20,26,.12)!important;
+}
+.chat-order-details-head{
+  height:44px!important;
+  background:#fff!important;
+  border-bottom:1px solid #e2e9ee!important;
+  padding:0 12px!important;
+  font-size:14px!important;
+}
+.chat-order-details-close{
+  width:34px!important;
+  height:34px!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  border:1px solid #e1e8ed!important;
+  color:#3b4a54!important;
+  font-size:20px!important;
+}
+.chat-order-details-body{
+  padding:14px 16px!important;
+  overflow:auto!important;
+  display:block!important;
+}
+.chat-order-details-plate,
+.chat-order-details-sub{display:none!important}
+.chat-order-detail-row{
+  display:block!important;
+  grid-template-columns:none!important;
+  gap:0!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0 0 13px!important;
+  border-bottom:0!important;
+}
+.chat-order-detail-label{
+  display:block!important;
+  color:#8a96a3!important;
+  font-size:10px!important;
+  font-weight:950!important;
+  margin-bottom:3px!important;
+}
+.chat-order-detail-value{
+  color:#102033!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.4!important;
+  text-align:right!important;
+  direction:rtl!important;
+  overflow-wrap:anywhere!important;
+}
+.chat-order-detail-value.ltr{direction:ltr!important;text-align:right!important}
+.chat-order-detail-docs{display:flex!important;align-items:center!important;gap:7px!important;direction:ltr!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
+.chat-order-detail-doc,
+.chat-order-detail-extra-doc{
+  width:30px!important;
+  height:30px!important;
+  border-radius:11px!important;
+  border:1px solid #e4ebef!important;
+  background:#f8fafc!important;
+  color:#536171!important;
+  display:grid!important;
+  place-items:center!important;
+  text-decoration:none!important;
+  position:relative!important;
+  font-size:0!important;
+  line-height:1!important;
+}
+.chat-order-detail-doc svg,
+.chat-order-detail-extra-doc svg{width:15px!important;height:15px!important;stroke:currentColor!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.chat-order-detail-extra-doc{background:#f3f5f7!important;color:#9aa5af!important;opacity:.75!important;border:1px solid #e4ebef!important;cursor:pointer!important}
+.chat-order-detail-extra-doc.active{opacity:1!important;color:#536171!important}
+.chat-order-detail-extra-link{height:42px!important;border-radius:14px!important;background:#f8fafc!important;border:1px solid #e4ebef!important;color:#102033!important;text-decoration:none!important;display:flex!important;align-items:center!important;gap:9px!important;padding:0 12px!important;margin-bottom:8px!important;font-size:13px!important;font-weight:900!important}
+.chat-order-detail-extra-link svg{width:15px!important;height:15px!important;stroke:currentColor!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex:0 0 auto!important}
+.chat-order-detail-extra-doc .badge{position:absolute!important;top:-5px!important;left:-5px!important;min-width:17px!important;height:17px!important;padding:0 5px!important;border-radius:999px!important;background:#2f8de4!important;color:#fff!important;font-size:10px!important;font-weight:950!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 6px 14px rgba(47,141,228,.22)!important}
+.chat-order-detail-money{
+  height:42px!important;
+  border-radius:15px!important;
+  background:#f6f9fb!important;
+  border:1px solid #edf1f4!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:0 12px!important;
+  margin-top:15px!important;
+}
+.chat-order-detail-money span{color:#7b8794!important;font-size:11px!important;font-weight:900!important}
+.chat-order-detail-money b{font-size:18px!important;color:#102033!important}
+@media (max-width:860px){.chat-order-details-panel{width:260px!important;max-width:82%!important;border-right:1px solid #d8e0e5!important}.chats-card.chat-order-details-open .chat-messages,.chats-card.chat-order-details-open .chat-quick,.chats-card.chat-order-details-open .chat-composer,.chats-card.chat-order-details-open .chat-order-strip{visibility:visible!important}}
+
+</style>
+
+
+  <!-- Firebase Hosting SDKs: works automatically when uploaded to Firebase Hosting -->
+  <script src="/__/firebase/10.12.5/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/10.12.5/firebase-storage-compat.js"></script>
+  <script src="/__/firebase/10.12.5/firebase-functions-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-wrap">
+      <div class="login-logo-area">
+        <img class="business-logo" src="logo.png" alt="שינועון">
+      </div>
+
+      <div class="login-card">
+        <div class="login-form">
+          <input class="login-input" id="loginCode" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="" maxlength="9" aria-label="קוד אישי" oninput="limitPasswordDigits()" onkeydown="if(event.key==='Enter') login()">
+          <button class="login-btn" onclick="login()">אישור</button>
+          <div class="login-error" id="loginError"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="app hidden" id="adminApp">
+    <header class="topbar">
+      <div class="brand"><div class="logo">ש</div><div><h1>ניהול שינועון</h1><p id="todayText"></p></div></div>
+      <div class="top-actions"><button class="icon-btn" onclick="openNotifications()" title="דואר" style="position:relative">✉️<span id="mailBadge" style="display:none;position:absolute;top:-6px;left:-6px;background:#d94e4e;color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:12px;font-weight:900;align-items:center;justify-content:center;padding:0 6px"></span></button><button class="icon-btn" onclick="openSettings()" title="תפריט" aria-label="תפריט">☰</button></div>
+    </header>
+
+    <nav class="admin-tabs" aria-label="ניווט ניהול">
+      <button class="admin-tab active" id="todayTab" onclick="showAdminTab('today')">היום</button>
+      <button class="admin-tab" id="monthTab" onclick="showAdminTab('month')">החודש</button>
+      <button class="admin-tab orders-main" id="ordersTab" onclick="showAdminTab('orders')">הזמנות
+        <span class="tab-badges" aria-hidden="true">
+          <span class="tab-badge green" id="approvalBadge"></span>
+          <span class="tab-badge blue" id="paymentBadge"></span>
+          <span class="tab-badge red" id="rejectedBadge"></span>
+          <span class="tab-badge gray" id="cancelledBadge"></span>
+        </span>
+      </button>
+      <button class="admin-tab" id="chatsTab" onclick="showAdminTab('chats')">שיחות <span class="tab-badge green" id="chatsBadge" style="position:absolute;top:-6px;left:-6px"></span></button>
+
+    </nav>
+
+    <section class="today-screen" id="todayScreen">
+      <section class="today-strip">
+        <div class="daily-snapshot-compact">
+          <div class="daily-snapshot-main">
+            <div class="daily-snapshot-icon" id="statTotalBox">0</div>
+            <div>
+              <div class="daily-snapshot-title">תמונת מצב יומית</div>
+              <div class="daily-snapshot-line"><span id="statWaitingInline">0</span> ממתינים • <span id="statProcessInline">0</span> בתהליך • <span id="statDoneInline">0</span> בוצעו</div>
+            </div>
+          </div>
+          <div class="daily-progress-row">
+            <div class="daily-progress"><span id="dailyProgressBar"></span></div>
+            <div class="daily-percent" id="dailyProgressText">0%</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="today-orders-card">
+        <div class="section-title"><h2>השינועים להיום</h2><span id="todayOrdersCount">0 שינועים</span></div>
+        <div class="order-list" id="todayOrderList"></div>
+      </section>
+    </section>
+
+    <section class="orders-screen hidden" id="ordersScreen">
+      <div class="order-subtabs" aria-label="סינון הזמנות">
+        <button class="order-subtab active" id="approvalSubTab" onclick="showOrderSubTab('approval')">לאישור <span class="order-dot green" id="approvalSubBadge"></span></button>
+        <button class="order-subtab" id="paymentSubTab" onclick="showOrderSubTab('payment')">לתשלום <span class="order-dot blue" id="paymentSubBadge"></span></button>
+        <button class="order-subtab" id="rejectedSubTab" onclick="showOrderSubTab('rejected')">נדחו <span class="order-dot red" id="rejectedSubBadge"></span></button>
+        <button class="order-subtab" id="cancelledSubTab" onclick="showOrderSubTab('cancelled')">בוטלו <span class="order-dot gray" id="cancelledSubBadge"></span></button>
+      </div>
+
+      <section class="approval-screen orders-panel" id="approvalScreen">
+        <section class="approval-card">
+          <div class="section-title"><h2>הזמנות ממתינות לאישור</h2><span id="approvalOrdersCount">0 הזמנות</span></div>
+          <div class="order-list" id="approvalOrderList"></div>
+        </section>
+      </section>
+
+      <section class="payment-screen orders-panel hidden" id="paymentScreen">
+        <section class="approval-card">
+          <div class="section-title"><h2>הזמנות שממתינות לתשלום</h2><span id="paymentOrdersCount">0 הזמנות</span></div>
+          <div class="order-list" id="paymentOrderList"></div>
+        </section>
+      </section>
+
+      <section class="rejected-screen orders-panel hidden" id="rejectedScreen">
+        <section class="approval-card">
+          <div class="section-title"><h2>הזמנות שנדחו</h2><span id="rejectedOrdersCount">0 הזמנות</span></div>
+          <div class="order-list" id="rejectedOrderList"></div>
+        </section>
+      </section>
+
+      <section class="cancelled-screen orders-panel hidden" id="cancelledScreen">
+        <section class="approval-card">
+          <div class="section-title"><h2>הזמנות שבוטלו</h2><span id="cancelledOrdersCount">0 הזמנות</span></div>
+          <div class="order-list" id="cancelledOrderList"></div>
+        </section>
+      </section>
+    </section>
+
+
+
+    <section class="chats-screen hidden" id="chatsScreen">
+      <section class="chats-card" id="chatsCard">
+        <aside class="chats-list-pane">
+          <div class="chats-head"><span>שיחות וואטסאפ</span><small id="chatsCountText">0 שיחות</small></div>
+          <div class="chats-search"><input id="chatsSearchInput" placeholder="חיפוש לפי שם, טלפון, רכב או הזמנה" oninput="renderWhatsappChats()"></div>
+          <div class="chats-list" id="chatsList"><div class="empty-state">אין שיחות עדיין</div></div>
+        </aside>
+        <section class="chat-pane">
+          <header class="chat-top">
+            <div class="chat-person"><button class="back" onclick="closeMobileChat()">‹</button><div class="chat-avatar" id="activeChatAvatar">ש</div><div class="chat-person-text"><b id="activeChatName">בחר שיחה</b><span id="activeChatMeta">הודעות נכנסות מהוואטסאפ יופיעו כאן</span></div></div>
+            <button class="chat-call hidden" id="activeChatCall" type="button" title="פרטי הזמנה" aria-label="פרטי הזמנה">📄</button>
+          </header>
+          <aside class="chat-order-details-panel" id="chatOrderDetailsPanel" aria-label="פרטי הזמנה בצ׳אט"></aside>
+          <div class="chat-messages" id="activeChatMessages"><div class="chat-empty">בחר שיחה מהרשימה</div></div>
+          <div class="chat-quick"><button onclick="setQuickReply('היי, קיבלנו את ההודעה ונעדכן בהקדם.')">קיבלנו ונעדכן</button><button onclick="setQuickReply('הנהג בדרך אליך.')">הנהג בדרך</button><button onclick="setQuickReply('נשלח אליך קישור לתשלום.')">קישור לתשלום</button><button onclick="setQuickReply('חסר מסמך להשלמת הטיפול.')">חסר מסמך</button><button onclick="setQuickReply('הרכב הוחזר לכתובת האיסוף. תודה שבחרת שינועון.')">הרכב הוחזר</button></div>
+          <div class="chat-composer"><input id="chatReplyInput" placeholder="הקלד/י הודעה ללקוח" onkeydown="if(event.key==='Enter')sendWhatsappReply()"><button class="chat-send" onclick="sendWhatsappReply()">➤</button></div>
+        </section>
+      </section>
+    </section>
+
+    <section class="month-screen hidden" id="monthScreen">
+      <section class="calendar-screen" id="calendarScreen">
+      <div class="calendar-card">
+        <div class="calendar-head calendar-head-centered"><button class="nav month-arrow month-prev" onclick="moveMonth(-1)">‹</button><div class="month-name" id="monthName"></div><button class="nav month-arrow month-next" onclick="moveMonth(1)">›</button></div>
+        <div class="week"><div>א</div><div>ב</div><div>ג</div><div>ד</div><div>ה</div><div>ו</div></div>
+        <div class="days" id="calendarDays"></div>
+      </div>
+      </section>
+    </section>
+
+    <section class="day-screen" id="dayScreen">
+      <div class="day-card">
+        <div class="day-header"><div><h2 id="selectedDayTitle"></h2><p id="selectedDaySub"></p></div><button class="back" onclick="backToCalendar()">חזרה</button></div>
+        <div class="order-list" id="orderList"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="driver-screen hidden" id="driverScreen">
+    <header class="topbar">
+      <div class="brand"><div class="logo">ש</div><div><h1>השינועים שלי</h1><p id="driverTodayText"></p></div></div>
+      <div class="top-actions"><button class="logout-btn" onclick="logout()">יציאה</button><button class="icon-btn" onclick="renderDriver()" title="רענון">↻</button></div>
+    </header>
+    <section class="driver-card">
+      <div class="day-header">
+        <div><h2>השינועים שלי</h2><p id="driverDaySub"></p></div>
+      </div>
+      <div class="driver-list" id="driverList"></div>
+    </section>
+  </section>
+
+  <section class="admin-popup-overlay hidden" id="adminPopupOverlay">
+    <div class="admin-popup" id="adminPopupBox"><div id="adminPopupContent"></div></div>
+  </section>
+  <input class="admin-upload-input" id="adminExtraUploadInput" type="file" accept="image/*,.pdf" capture="environment" onchange="handleManualExtraDocumentUpload(this)">
+  <section class="admin-doc-modal hidden" id="adminDocModal">
+    <div class="admin-doc-box">
+      <div class="admin-doc-title"><h3 id="adminDocTitle">מסמך</h3><button class="admin-popup-close" onclick="closeAdminDocModal()">×</button></div>
+      <div class="admin-doc-preview" id="adminDocPreview"><div><span>📄</span><div>תצוגת מסמך לבדיקה</div></div></div>
+      <div class="admin-doc-actions"><button class="admin-doc-no" onclick="setAdminDocStatus('rejected')">✕ דחה מסמך</button><button class="admin-doc-ok" onclick="setAdminDocStatus('approved')">✓ אשר מסמך</button><a class="admin-doc-open" id="adminDocOpenLink" href="#" target="_blank" rel="noopener">פתח מסמך</a></div>
+    </div>
+  </section>
+  <section class="driver-drawer" id="driverDrawer"><div class="driver-drawer-box"><div id="driverDrawerContent"></div></div></section>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    let currentDriver = null;
+    const ADMIN_CODE = '123456789';
+    const DEFAULT_DRIVERS = [
+      {id:'driver-1',name:'נהג 1',code:'1111'},
+      {id:'driver-2',name:'נהג 2',code:'2222'},
+      {id:'driver-3',name:'נהג 3',code:'3333'}
+    ];
+    let drivers = DEFAULT_DRIVERS.map(d => ({...d}));
+    let unsubscribeDrivers = null;
+    let defaultDriversSeeded = false;
+    const approvalDriverSelections = {};
+    function resetLogin(){const input=$('#loginCode');if(input)input.value='';$('#loginError').textContent=''}
+    function limitPasswordDigits(){$('#loginCode').value=$('#loginCode').value.replace(/\D/g,'').slice(0,9)}
+    function login(){limitPasswordDigits();listenToDrivers();const code=$('#loginCode').value.trim();if(!code){$('#loginError').textContent='יש להזין קוד אישי';return}if(code===ADMIN_CODE){currentDriver=null;resetLogin();$('#loginScreen').classList.add('hidden');$('#adminApp').classList.remove('hidden');$('#driverScreen').classList.add('hidden');listenToOrders();listenToWhatsappChats();renderAll();return}if(code.length!==4){$('#loginError').textContent='קוד נהג חייב להיות 4 ספרות';return}const driver=drivers.find(d=>d.code===code);if(!driver){$('#loginError').textContent='קוד לא משויך';return}currentDriver=driver;resetLogin();$('#loginScreen').classList.add('hidden');$('#adminApp').classList.add('hidden');$('#driverScreen').classList.remove('hidden');listenToOrders();renderDriver()}
+    function logout(){currentDriver=null;$('#adminApp').classList.add('hidden');$('#driverScreen').classList.add('hidden');$('#loginScreen').classList.remove('hidden');resetLogin();setTimeout(()=>$('#loginCode')?.focus(),50)}
+    const now = new Date();
+    let viewMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    let selectedDate = toISO(now);
+    let activeAdminTab = 'today';
+    let activeOrderSubTab = 'approval';
+    const BUSINESS_ID = 'shinua';
+    let orders = [];
+    let unsubscribeOrders = null;
+    let whatsappChats = [];
+    let whatsappMessages = {};
+    let activeChatId = '';
+    let unsubscribeWhatsappChats = null;
+    let unsubscribeWhatsappMessages = null;
+
+    function getFirestoreDb(){
+      if(!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.firestore){
+        throw new Error('firebase_not_ready');
+      }
+      return firebase.firestore();
+    }
+
+    function getFirebaseStorage(){
+      if(!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.storage){
+        throw new Error('firebase_storage_not_ready');
+      }
+      return firebase.storage();
+    }
+
+    function getFirebaseFunctions(){
+      if(!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.functions){
+        throw new Error('firebase_functions_not_ready');
+      }
+      return firebase.app().functions('us-central1');
+    }
+
+    function driversCollection(){
+      return getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('drivers');
+    }
+
+    function normalizeDriverDoc(doc){
+      const data = doc.data() || {};
+      return {
+        id: data.id || doc.id,
+        firestoreId: doc.id,
+        name: data.name || '',
+        code: data.code || '',
+        idNumber: data.idNumber || '',
+        phone: data.phone || '',
+        notes: data.notes || '',
+        licenseName: data.licenseName || '',
+        licenseDataUrl: '',
+        licenseUrl: data.licenseUrl || data.licenseFileUrl || data.licenseDownloadUrl || '',
+        licenseStoragePath: data.licenseStoragePath || '',
+        addedDate: data.addedDate || '',
+        createdAt: data.createdAt || null
+      };
+    }
+
+    async function seedDefaultDriversIfNeeded(){
+      if(defaultDriversSeeded) return;
+      defaultDriversSeeded = true;
+      try{
+        const batch = getFirestoreDb().batch();
+        DEFAULT_DRIVERS.forEach((driver, index) => {
+          const ref = driversCollection().doc(driver.id);
+          batch.set(ref, {
+            ...driver,
+            addedDate: formatShortDate(),
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            sortOrder: index
+          }, {merge:true});
+        });
+        await batch.commit();
+      }catch(err){
+        console.error('seed_default_drivers_failed', err);
+      }
+    }
+
+    function listenToDrivers(){
+      if(unsubscribeDrivers) return;
+      try{
+        unsubscribeDrivers = driversCollection().orderBy('sortOrder').onSnapshot(snapshot => {
+          if(snapshot.empty){
+            seedDefaultDriversIfNeeded();
+            return;
+          }
+          drivers = snapshot.docs.map(normalizeDriverDoc).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'he'));
+          renderAll();
+          if(currentDriver){
+            const updated = drivers.find(d => d.id === currentDriver.id);
+            if(updated) currentDriver = updated;
+            renderDriver();
+          }
+        }, err => {
+          console.error('drivers_snapshot_failed', err);
+        });
+      }catch(err){
+        console.error('drivers_listener_failed', err);
+      }
+    }
+
+    function rawStatusFromLabel(status){
+      if(status === 'ממתין לאישור') return 'pending_approval';
+      if(status === 'ממתין לתשלום') return 'waiting_payment';
+      if(status === 'ממתין למסמכים') return 'waiting_documents';
+      if(status === 'ממתין' || status === 'מאושר') return 'waiting_pickup';
+      if(status === 'נאסף' || status === 'בתהליך') return 'picked';
+      if(status === 'בדרך חזרה' || status === 'מחזיר רכב ללקוח') return 'returning';
+      if(status === 'הוחזר' || status === 'בוצע') return 'returned';
+      if(status === 'נדחה') return 'rejected';
+      return 'new';
+    }
+
+    function labelFromRawStatus(status){
+      if(status === 'pending_approval' || status === 'ממתין לאישור') return 'ממתין לאישור';
+      if(status === 'waiting_payment' || status === 'ממתין לתשלום') return 'ממתין לתשלום';
+      if(status === 'waiting_documents' || status === 'ממתין למסמכים') return 'ממתין למסמכים';
+      if(status === 'waiting_pickup' || status === 'approved' || status === 'assigned' || status === 'מאושר' || status === 'ממתין') return 'ממתין';
+      if(status === 'picked' || status === 'picked_up' || status === 'in_process' || status === 'at_test' || status === 'בתהליך' || status === 'נאסף') return 'נאסף';
+      if(status === 'returning' || status === 'returning_to_customer' || status === 'בדרך חזרה' || status === 'מחזיר רכב ללקוח') return 'בדרך חזרה';
+      if(status === 'returned' || status === 'done' || status === 'completed' || status === 'בוצע' || status === 'הוחזר') return 'הוחזר';
+      if(status === 'rejected' || status === 'נדחה') return 'נדחה';
+      if(status === 'cancelled' || status === 'canceled' || status === 'cancelled_by_customer' || status === 'בוטל') return 'בוטל';
+      return 'ממתין לאישור';
+    }
+
+    function isPendingApproval(o){
+      const s = o.rawStatus || '';
+      return s === 'pending_approval' || s === 'waiting_documents' || s === 'new' || s === '' || o.status === 'ממתין לאישור' || o.status === 'ממתין למסמכים';
+    }
+    function isRejected(o){return o.rawStatus === 'rejected' || o.status === 'נדחה'}
+    function isCancelled(o){return ['cancelled','canceled','cancelled_by_customer'].includes(o.rawStatus) || o.status === 'בוטל'}
+    function isWaitingPayment(o){return o.rawStatus === 'waiting_payment' || o.status === 'ממתין לתשלום'}
+    function isWorkOrder(o){
+      const s = o.rawStatus || '';
+      if(isCancelled(o) || isRejected(o)) return false;
+      return ['waiting_pickup','approved','assigned','picked','picked_up','in_process','at_test','returning','returning_to_customer','returned','done','completed'].includes(s) || ['ממתין','נאסף','בדרך חזרה','הוחזר'].includes(o.status);
+    }
+    function isPickedUp(o){
+      const s = o.rawStatus || '';
+      return s === 'picked' || s === 'picked_up' || s === 'in_process' || s === 'at_test' || s === 'returning' || s === 'returning_to_customer' || o.status === 'נאסף' || o.status === 'בדרך חזרה';
+    }
+
+    function isReturningOrder(o){
+      const s = o.rawStatus || '';
+      return s === 'returning' || s === 'returning_to_customer' || o.status === 'בדרך חזרה';
+    }
+    function workOrders(){return orders.filter(isWorkOrder)}
+    function approvalOrders(){return orders.filter(isPendingApproval).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
+    function statusClass(s){
+      if(s === 'הוחזר') return 'returned';
+      if(s === 'נאסף' || s === 'בדרך חזרה') return 'picked';
+      return 'waiting';
+    }
+
+    function normalizeOrder(doc){
+      const data = doc.data() || {};
+      const vehicle = data.vehicle || {};
+      const customer = data.customer || {};
+      const pickupAddress = data.pickupAddress || {};
+      const city = data.city || pickupAddress.city || '';
+      const address = data.address || pickupAddress.formatted || [pickupAddress.street, pickupAddress.house, city].filter(Boolean).join(' ');
+      const vehicleText = data.vehicleText || [vehicle.make, vehicle.model, vehicle.year].filter(Boolean).join(' ');
+      return {
+        id: data.id || data.orderId || data.orderCode || doc.id,
+        firestoreId: doc.id,
+        orderId: data.orderId || data.id || data.orderCode || doc.id,
+        orderCode: data.orderCode || data.orderId || data.id || doc.id,
+        driverId: data.driverId || '',
+        date: data.date || '',
+        time: data.time || '',
+        city: city || '—',
+        name: data.name || customer.name || '—',
+        phone: data.phone || customer.phone || '',
+        plate: data.plate || data.vehicleNumber || '',
+        vehicle: vehicleText || '—',
+        address: address || '—',
+        lat: pickupAddress.lat || data.lat || null,
+        lng: pickupAddress.lng || data.lng || null,
+        price: data.price || (data.amount ? `₪${data.amount}` : ''),
+        amount: data.amount || null,
+        amountCurrency: data.amountCurrency || 'ILS',
+        paymentLink: data.paymentLink || '',
+        paymentProvider: data.paymentProvider || '',
+        payment: data.payment || '',
+        paymentMethod: data.paymentMethod || '',
+        paymentStatus: data.paymentStatus || '',
+        invoiceUrl: data.invoiceUrl || data.receiptUrl || data.paymentInvoiceUrl || data.invoiceFileUrl || '',
+        paymentReference: data.paymentReference || data.transactionId || data.confirmationNumber || '',
+        status: labelFromRawStatus(data.status),
+        rawStatus: data.status || 'pending_approval',
+        notes: data.notes || '',
+        rejectionReason: data.rejectionReason || '',
+        cancellationReason: data.cancellationReason || data.cancelReason || '',
+        cancellationNote: data.cancellationNote || data.cancelNote || '',
+        cancelledAt: data.cancelledAt || data.canceledAt || null,
+        documentsRequest: data.documentsRequest || '',
+        documentsUploadLink: data.documentsUploadLink || '',
+        documents: normalizeDocuments(data)
+      };
+    }
+
+
+    function normalizeDocuments(data){
+      const docs = [];
+      const statuses = data.documentStatuses || {};
+
+      const readDocumentValue = (...values) => {
+        for(const value of values){
+          if(!value) continue;
+          if(typeof value === 'string'){
+            const trimmed = value.trim();
+            if(trimmed) return {url:trimmed,name:'',type:''};
+          }
+          if(typeof value === 'object'){
+            const url = value.url || value.fileUrl || value.fileURL || value.downloadUrl || value.downloadURL || value.downloadUri || value.downloadURI || value.publicUrl || value.publicURL || value.storageUrl || value.storageURL || value.fullPathUrl || value.src || value.href || value.link || value.pathUrl || '';
+            if(url){
+              return {
+                url,
+                name:value.name || value.fileName || value.filename || value.originalName || value.label || value.title || '',
+                type:value.type || value.mimeType || value.contentType || value.fileType || ''
+              };
+            }
+          }
+        }
+        return {url:'',name:'',type:''};
+      };
+
+      const add = (key, label, value, name='', type='', defaultStatus='rejected', source='מסמך לקוח') => {
+        const file = readDocumentValue(value);
+        docs.push({
+          key,
+          label,
+          url:file.url,
+          name:file.name || name || '',
+          type:file.type || type || '',
+          status:statuses[key] || (file.url ? defaultStatus : 'missing'),
+          source
+        });
+      };
+
+      add('license','רישיון רכב', data.licenseFileUrl || data.licenseUrl || data.vehicleLicenseUrl || data.documents?.license || data.docs?.license || data.files?.license, data.licenseFileName, data.licenseFileType);
+      add('insurance','ביטוח חובה', data.insuranceFileUrl || data.insuranceUrl || data.requiredInsuranceUrl || data.documents?.insurance || data.docs?.insurance || data.files?.insurance, data.insuranceFileName, data.insuranceFileType);
+      add('id','תעודה מזהה', data.idFileUrl || data.idUrl || data.identityFileUrl || data.identityUrl || data.documents?.id || data.docs?.id || data.files?.id, data.idFileName, data.idFileType);
+
+      const addExtra = (doc, index=0, forcedKey='') => {
+        if(!doc) return;
+        const key = forcedKey || doc.key || doc.id || `extra_${index}`;
+        const file = readDocumentValue(doc, doc.url, doc.fileUrl, doc.downloadUrl, doc.downloadURL);
+        if(!file.url && typeof doc === 'string' && !/^https?:\/\//i.test(doc)) return;
+        docs.push({
+          key,
+          label:doc.label || doc.name || doc.title || 'מסמך נוסף',
+          url:file.url,
+          name:file.name || doc.name || doc.fileName || doc.filename || '',
+          type:file.type || doc.type || doc.mimeType || doc.contentType || '',
+          status:statuses[key] || doc.status || (file.url ? 'rejected' : 'missing'),
+          source:doc.source || 'מסמך נוסף',
+          storagePath:doc.storagePath || doc.fullPath || ''
+        });
+      };
+
+      if(Array.isArray(data.extraDocuments)){
+        data.extraDocuments.forEach((doc, index) => addExtra(doc, index));
+      }
+
+      const addBrakeCertificate = (file, statusKey='brakeCertificate') => {
+        if(!file || !file.url) return;
+        if(docs.some(d => d.key === 'brakeCertificate' || d.key === 'brakeApproval' || d.url === file.url)) return;
+        docs.push({
+          key:'brakeCertificate',
+          label:'אישור בלמים',
+          url:file.url,
+          name:file.name || data.brakeCertificateFileName || data.brakeApprovalFileName || data.brakeFileName || 'אישור בלמים',
+          type:file.type || data.brakeCertificateFileType || data.brakeApprovalFileType || data.brakeFileType || '',
+          status:statuses.brakeCertificate || statuses.brakeApproval || statuses.brake || statuses[statusKey] || data.brakeCertificateStatus || data.brakeApprovalStatus || data.brakeStatus || 'rejected',
+          source:'מסמך נוסף'
+        });
+      };
+
+      addBrakeCertificate(readDocumentValue(
+        data.brakeCertificateUrl,
+        data.brakeCertificateFileUrl,
+        data.brakeCertificateDownloadUrl,
+        data.brakeApprovalUrl,
+        data.brakeApprovalFileUrl,
+        data.brakeFileUrl,
+        data.brakeUrl,
+        data.brakesFileUrl,
+        data.brakesUrl,
+        data.brakeDocumentUrl,
+        data.brakeDocumentFileUrl,
+        data.brakeCertificate,
+        data.brakeApproval,
+        data.brakeDocument,
+        data.brakesCertificate,
+        data.brakesApproval,
+        data.brakesDocument,
+        data.brakeTestCertificate,
+        data.brakesTestCertificate,
+        data.documents && (data.documents.brakeCertificate || data.documents.brakeApproval || data.documents.brake || data.documents.brakes || data.documents.brakeDocument || data.documents.brakeTestCertificate || data.documents['אישור בלמים']),
+        data.docs && (data.docs.brakeCertificate || data.docs.brakeApproval || data.docs.brake || data.docs.brakes || data.docs.brakeDocument || data.docs.brakeTestCertificate || data.docs['אישור בלמים']),
+        data.files && (data.files.brakeCertificate || data.files.brakeApproval || data.files.brake || data.files.brakes || data.files.brakeDocument || data.files.brakeTestCertificate || data.files['אישור בלמים'])
+      ));
+
+      const scanForBrakeCertificate = (value, path='', context='') => {
+        if(!value || docs.some(d => d.key === 'brakeCertificate')) return;
+        const lowerPath = String(path).toLowerCase();
+        const lowerContext = String(context).toLowerCase();
+        const hebContext = String(context || path);
+        const isBrakeContext = lowerPath.includes('brake') || lowerPath.includes('brakes') || lowerContext.includes('brake') || lowerContext.includes('brakes') || hebContext.includes('בלמים');
+        if(Array.isArray(value)){
+          value.forEach((item,index)=>scanForBrakeCertificate(item, `${path}.${index}`, context));
+          return;
+        }
+        if(typeof value === 'object'){
+          const localContext = [context, value.key, value.id, value.label, value.name, value.title, value.type, value.source].filter(Boolean).join(' ');
+          const file = readDocumentValue(value);
+          const localIsBrake = isBrakeContext || String(localContext).toLowerCase().includes('brake') || String(localContext).toLowerCase().includes('brakes') || String(localContext).includes('בלמים');
+          if(localIsBrake && file.url){
+            addBrakeCertificate(file, value.key || 'brakeCertificate');
+            return;
+          }
+          Object.keys(value).forEach(key => scanForBrakeCertificate(value[key], path ? `${path}.${key}` : key, localContext));
+          return;
+        }
+        if(typeof value === 'string' && isBrakeContext){
+          const looksLikeFile = /^https?:\/\//i.test(value) || value.includes('firebasestorage') || value.includes('/orders/') || value.includes('alt=media');
+          if(looksLikeFile) addBrakeCertificate({url:value,name:'אישור בלמים',type:''});
+        }
+      };
+      scanForBrakeCertificate(data);
+
+      return docs;
+    }
+
+    function escapeHtml(value){
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function approvalMessageText(o){
+      const linkText = o.paymentLink || '';
+      return `בקשת השינוע אושרה.
+
+להשלמת ההזמנה, יש לבצע את התשלום באמצעות הקישור הבא:
+
+${linkText}
+
+רק לאחר השלמת התשלום יישמר מועד השינוע עבורך.`;
+    }
+
+    function rejectionMessageText(o, reason){
+      return `בקשת השינוע נדחתה.
+
+סיבת הדחייה:
+
+${reason}
+
+לפרטים נוספים ניתן ליצור קשר.`;
+    }
+
+    function documentsRequestMessageText(o, message, uploadLink){
+      return `נדרש עדכון מסמכים לצורך המשך הטיפול בבקשה.
+
+${message}
+
+להעלאת המסמכים:
+
+${uploadLink}
+
+לאחר העלאת המסמכים נעדכן אותך בהמשך הטיפול בבקשה.`;
+    }
+
+    function formatWhatsAppDate(dateStr){
+      const value = String(dateStr || '').trim();
+      const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if(!match) return value || '';
+      return `${match[3]}/${match[2]}/${match[1]}`;
+    }
+
+    function templateParamsForNotification(o, type, text='', uploadLink=''){
+      if(type === 'approved') return [o.paymentLink || ''];
+      if(type === 'documents_update_required') return [text || '', uploadLink || ''];
+      if(type === 'payment_received') return [formatWhatsAppDate(o.date), o.time || ''];
+      if(type === 'rejected') return [text || ''];
+      return [];
+    }
+
+    async function sendCustomerNotification(o, type, text='', uploadLink=''){
+      const message = type === 'approved' ? approvalMessageText(o) : (type === 'documents_update_required' ? documentsRequestMessageText(o, text, uploadLink) : (type === 'payment_received' ? `התשלום התקבל בהצלחה.\n\nהשינוע נקבע לתאריך ${formatWhatsAppDate(o.date)} בשעה ${o.time || ''}.\n\nהנהג ייצור קשר לפני ההגעה.` : rejectionMessageText(o, text)));
+      const payload = {
+        orderId:o.orderId || o.id,
+        orderCode:o.orderCode || o.id,
+        businessId:BUSINESS_ID,
+        type,
+        templateName:type === 'approved' ? 'request_approved' : (type === 'documents_update_required' ? 'documents_update_required' : (type === 'payment_received' ? 'payment_received' : 'request_rejected')),
+        templateParams:templateParamsForNotification(o, type, text, uploadLink),
+        to:o.phone || '',
+        customerName:o.name || '',
+        amount:o.amount || null,
+        amountCurrency:o.amountCurrency || 'ILS',
+        paymentLink:o.paymentLink || '',
+        uploadLink:uploadLink || '',
+        message,
+        reason:text || '',
+        status:'pending',
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if(window.SHINUA_MESSAGE_API_URL){
+        await fetch(window.SHINUA_MESSAGE_API_URL, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload)
+        });
+      }else{
+        await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('messageRequests').add(payload);
+      }
+    }
+
+    function listenToOrders(){
+      if(unsubscribeOrders) return;
+      try{
+        const db = getFirestoreDb();
+        unsubscribeOrders = db.collection('businesses')
+          .doc(BUSINESS_ID)
+          .collection('orders')
+          .onSnapshot(snapshot => {
+            orders = snapshot.docs.map(normalizeOrder);
+            renderAll();
+            if(currentDriver) renderDriver();
+          }, err => {
+            console.error(err);
+            alert('לא הצלחנו לטעון שינועים מ-Firebase. נא לוודא שהקובץ רץ דרך Firebase Hosting ושה-Firestore פעיל.');
+          });
+      }catch(err){
+        console.error(err);
+        alert('Firebase לא נטען. יש להעלות את הקובץ ל-Firebase Hosting כדי שהניהול יתחבר להזמנות.');
+      }
+    }
+
+    function toISO(d){return d.toLocaleDateString('sv-SE')}
+    function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return toISO(d)}
+    function heDate(iso,opts={}){return new Date(iso+'T12:00:00').toLocaleDateString('he-IL',opts)}
+    function driverName(driverId){return drivers.find(d=>d.id===driverId)?.name||'לא משויך'}
+    function renderAll(){renderHeader();renderStats();renderCalendar();renderTodayOrders();renderApprovalOrders();renderPaymentOrders();renderRejectedOrders();renderCancelledOrders();renderWhatsappChats();updateBadges();updateMailBadge();if($('#dayScreen').classList.contains('active'))renderDayOrders()}
+    function renderHeader(){const opts={weekday:'long',day:'numeric',month:'long',year:'numeric'};$('#todayText').textContent=now.toLocaleDateString('he-IL',opts)}
+    function showAdminTab(tab){
+      if(['approval','payment','rejected','cancelled'].includes(tab)){
+        activeOrderSubTab=tab;
+        tab='orders';
+      }
+      activeAdminTab=tab;
+      $('#todayTab').classList.toggle('active',tab==='today');
+      $('#monthTab').classList.toggle('active',tab==='month');
+      $('#ordersTab').classList.toggle('active',tab==='orders');
+      $('#chatsTab')?.classList.toggle('active',tab==='chats');
+      $('#todayScreen').classList.toggle('hidden',tab!=='today');
+      $('#monthScreen').classList.toggle('hidden',tab!=='month');
+      $('#ordersScreen').classList.toggle('hidden',tab!=='orders');
+      $('#chatsScreen')?.classList.toggle('hidden',tab!=='chats');
+      $('#dayScreen').classList.remove('active');
+      if(tab==='month'){
+        $('#calendarScreen').classList.remove('hidden');
+        renderCalendar();
+      }else if(tab==='orders'){
+        showOrderSubTab(activeOrderSubTab);
+      }else if(tab==='chats'){
+        listenToWhatsappChats();
+        renderWhatsappChats();
+      }else{
+        renderStats();
+        renderTodayOrders();
+      }
+    }
+
+    function showOrderSubTab(tab){
+      activeOrderSubTab=tab;
+      ['approval','payment','rejected','cancelled'].forEach(name=>{
+        const sub=document.querySelector(`#${name}SubTab`);
+        const screen=document.querySelector(`#${name}Screen`);
+        if(sub)sub.classList.toggle('active',name===tab);
+        if(screen)screen.classList.toggle('hidden',name!==tab);
+      });
+      if(tab==='approval')renderApprovalOrders();
+      if(tab==='payment')renderPaymentOrders();
+      if(tab==='rejected')renderRejectedOrders();
+      if(tab==='cancelled')renderCancelledOrders();
+    }
+
+
+    function driverNameById(driverId){
+      const d = drivers.find(x=>x.id===driverId);
+      return d ? d.name : 'לא שובץ';
+    }
+
+    function managerOrderRow(o){
+      const activeDot=isPickedUp(o)?'<div class="manager-active-dot"></div>':'<div></div>';
+      const completedClass=o.status==='הוחזר'?' completed-shipment':'';
+      return `<button class="order-row manager-clean-row${completedClass}" onclick="openOrder('${o.id}')">
+        <div class="time">${escapeHtml(o.time || '—')}</div>
+        <div>
+          <div class="city">${escapeHtml(o.city || '—')}</div>
+          <div class="manager-driver-line">${escapeHtml(streetOnly(o.address, o.city))}</div>
+        </div>
+        ${activeDot}
+      </button>`;
+    }
+
+    function renderStats(){
+      const today=toISO(now);
+      const list=workOrders().filter(o=>o.date===today);
+      const total=list.length;
+      const waiting=list.filter(o=>o.status==='ממתין').length;
+      const picked=list.filter(o=>o.status==='נאסף'||o.status==='בדרך חזרה').length;
+      const returned=list.filter(o=>o.status==='הוחזר').length;
+      const percent=total?Math.round((returned/total)*100):0;
+      $('#statTotalBox').textContent=total;
+      $('#statWaitingInline').textContent=waiting;
+      $('#statProcessInline').textContent=picked;
+      $('#statDoneInline').textContent=returned;
+      $('#dailyProgressBar').style.width=percent+'%';
+      $('#dailyProgressText').textContent=percent+'%';
+    }
+    function renderCalendar(){const y=viewMonth.getFullYear(),m=viewMonth.getMonth();$('#monthName').textContent=viewMonth.toLocaleDateString('he-IL',{month:'long',year:'numeric'});const first=new Date(y,m,1),last=new Date(y,m+1,0);let html='';const firstDay=first.getDay()===6?0:first.getDay();for(let i=0;i<firstDay;i++)html+='<button class="day empty" disabled></button>';for(let d=1;d<=last.getDate();d++){const date=new Date(y,m,d);if(date.getDay()===6)continue;const iso=toISO(date),count=workOrders().filter(o=>o.date===iso).length;const cls=['day',count?'has':'',count>=5?'full':'',iso===toISO(now)?'today':''].join(' ');html+=`<button class="${cls}" onclick="openDay('${iso}')"><div class="day-num">${d}</div>${count?`<span class="dot ${count>5?'big':''}"></span><div class="day-count">${count}</div>`:''}</button>`}$('#calendarDays').innerHTML=html}
+    function moveMonth(delta){viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+delta,1);renderCalendar()}
+    function openDay(iso){selectedDate=iso;$('#calendarScreen').classList.add('hidden');$('#dayScreen').classList.add('active');$('#selectedDayTitle').textContent=heDate(iso,{weekday:'long',day:'numeric',month:'long',year:'numeric'});renderDayOrders()}
+    function backToCalendar(){$('#dayScreen').classList.remove('active');showAdminTab('month');$('#calendarScreen').classList.remove('hidden')}
+    function filteredOrders(){return workOrders().filter(o=>o.date===selectedDate).sort((a,b)=>a.time.localeCompare(b.time))}
+    function renderTodayOrders(){
+      const today=toISO(now);
+      const list=workOrders().filter(o=>o.date===today).sort((a,b)=>a.time.localeCompare(b.time));
+      $('#todayOrdersCount').textContent=`${list.length} שינועים`;
+      if(!list.length){
+        $('#todayOrderList').innerHTML='<div class="empty-state">אין שינועים להיום</div>';
+        return;
+      }
+      $('#todayOrderList').innerHTML=list.map(managerOrderRow).join('');
+    }
+
+    function renderApprovalOrders(){
+      const list=approvalOrders();
+      const countEl=$('#approvalOrdersCount');
+      const listEl=$('#approvalOrderList');
+      if(!countEl||!listEl)return;
+      countEl.textContent=`${list.length} הזמנות`;
+      if(!list.length){listEl.innerHTML='<div class="empty-state">אין הזמנות שממתינות לאישור</div>';return}
+      listEl.innerHTML=list.map(o=>{const waitingDocs=(o.rawStatus==='waiting_documents');const badge=waitingDocs?'<div class="approval-badge" style="background:#eaf4ff;color:#2474c8;border-color:rgba(47,141,228,.18)">ממתין למסמכים</div>':'<div class="approval-badge">בדיקה</div>';return `<button class="approval-row" onclick="openApprovalOrder('${o.id}')"><div class="time">${o.time || '—'}</div><div><div class="city">${o.city}</div><div class="client">${o.name} · ${o.plate} · ${heDate(o.date,{day:'numeric',month:'numeric',year:'numeric'})}</div></div>${badge}</button>`}).join('');
+    }
+
+    function renderDayOrders(){
+      const list=workOrders().filter(o=>o.date===selectedDate).sort((a,b)=>a.time.localeCompare(b.time));
+      if(!list.length){
+        $('#orderList').innerHTML='<div class="empty-state">אין שינועים ביום הזה</div>';
+      }else{
+        $('#orderList').innerHTML=list.map(managerOrderRow).join('');
+      }
+    }
+    function formatPlate(value){const digits=String(value||'').replace(/\D/g,'');if(digits.length===7)return digits.replace(/(\d{2})(\d{3})(\d{2})/,'$1-$2-$3');if(digits.length===8)return digits.replace(/(\d{3})(\d{2})(\d{3})/,'$1-$2-$3');return value||'—'}
+    function streetOnly(address,city){
+      let text=String(address||'').trim();
+      const c=String(city||'').trim();
+      const esc=v=>String(v||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      if(c){
+        text=text.replace(new RegExp('^'+esc(c)+'\\s*,?\\s*','i'),'');
+        text=text.replace(new RegExp('\\s*,?\\s*'+esc(c)+'$','i'),'');
+      }
+      return text||address||'—';
+    }
+    function paymentPill(o){if(o.paymentStatus==='paid'||o.rawStatus==='waiting_pickup'||['ממתין','נאסף','הוחזר'].includes(o.status))return '<span class="admin-popup-pill paid">שולם ✓</span>';if(isWaitingPayment(o))return '<span class="admin-popup-pill unpaid">לתשלום</span>';return '<span class="admin-popup-pill checking">בבדיקה</span>'}
+    function invoiceButton(o){return `<button class="admin-invoice-btn" onclick="openAdminInvoice('${o.id}')" title="חשבונית">📄</button>`}
+    function paymentLine(o){return `<span class="admin-payment-line">${paymentPill(o)}${invoiceButton(o)}</span>`}
+    function adminWaPhone(phone){const safe=String(phone||'').replace(/\D/g,'');if(!safe)return '';return safe.startsWith('0')?'972'+safe.slice(1):safe}
+    function adminMainDocs(o){const docs=o.documents||[];return ['license','insurance','id'].map(key=>docs.find(d=>d.key===key)||{key,status:'missing',label:'מסמך',url:''})}
+    function adminExtraDocs(o){return (o.documents||[]).filter(d=>!['license','insurance','id'].includes(d.key))}
+    function renderAdminDocsLine(o){const main=adminMainDocs(o).map(d=>{const cls=d.status==='approved'?'approved':d.status==='missing'?'missing':'rejected';const disabled=d.url?'':'disabled';return `<button class="admin-doc-icon ${cls}" title="${escapeHtml(d.label)}" ${disabled} onclick="openAdminDocModal('${o.id}','${escapeHtml(d.key)}')">📄</button>`}).join('');const extra=adminExtraDocs(o);const approvedExtra=extra.length && extra.every(d=>d.status==='approved');const rejectedExtra=extra.length && !approvedExtra;const extraState=approvedExtra?'approved':(rejectedExtra?'rejected':'');const extraBtn=`<button class="admin-extra-indicator ${extra.length?'active':''} ${extraState}" ${extra.length?`onclick="openAdminExtraDocs('${o.id}')"`:'disabled'} title="${extra.length?'מסמכים נוספים':'אין מסמכים נוספים'}">📄${extra.length?`<span class="badge">${extra.length}</span>`:''}</button>`;const addBtn=`<button class="admin-manual-add" onclick="addManualExtraDocument('${o.id}')" title="הוספת מסמך ידנית">+</button>`;return `<div class="admin-docs-line">${main}${extraBtn}${addBtn}</div>`}
+    async function listStorageFilesRecursive(ref, found=[], depth=0){
+      if(!ref || depth>3) return found;
+      try{
+        const result = await ref.listAll();
+        (result.items || []).forEach(item => found.push(item));
+        for(const prefix of (result.prefixes || [])){
+          await listStorageFilesRecursive(prefix, found, depth+1);
+        }
+      }catch(err){
+        console.warn('storage_list_failed', err);
+      }
+      return found;
+    }
+
+    async function loadStorageBrakeCertificate(orderId){
+      const o = orders.find(x=>x.id===orderId);
+      if(!o || adminExtraDocs(o).some(d=>d.key==='brakeCertificate' || /בלמים|brake/i.test(`${d.key} ${d.label} ${d.name}`))) return;
+      try{
+        const storage = getFirebaseStorage();
+        const roots = [
+          `businesses/${BUSINESS_ID}/orders/${o.firestoreId||o.id}`,
+          `businesses/${BUSINESS_ID}/orders/${o.orderId||o.id}`,
+          `businesses/${BUSINESS_ID}/orders/${o.orderCode||o.id}`
+        ];
+        const seen = new Set();
+        for(const root of roots){
+          if(!root || seen.has(root)) continue;
+          seen.add(root);
+          const files = await listStorageFilesRecursive(storage.ref().child(root));
+          const brakeFile = files.find(item => /brake|brakes|בלמים/i.test(item.fullPath || item.name || ''));
+          if(brakeFile){
+            const url = await brakeFile.getDownloadURL();
+            const doc = {
+              key:'brakeCertificate',
+              label:'אישור בלמים',
+              url,
+              name:brakeFile.name || 'אישור בלמים',
+              type:'',
+              status:(o.documents||[]).some(d=>d.key==='brakeCertificate') ? ((o.documents||[]).find(d=>d.key==='brakeCertificate')?.status || 'rejected') : 'rejected',
+              source:'מסמך נוסף',
+              storagePath:brakeFile.fullPath || ''
+            };
+            o.documents = (o.documents || []).filter(d=>d.key!=='brakeCertificate');
+            o.documents.push(doc);
+            const box = document.querySelector('#adminPopupOverlay:not(.hidden) #adminPopupContent .admin-docs-line');
+            if(box && orders.find(x=>x.id===orderId)) box.outerHTML = renderAdminDocsLine(o);
+            return;
+          }
+        }
+      }catch(err){
+        console.warn('brake_certificate_storage_fallback_failed', err);
+      }
+    }
+
+    function adminPopupActions(o){if(isCancelled(o))return `<div class="admin-popup-actions"><button class="admin-secondary" onclick="restoreCancelledOrder('${o.id}')">החזר לאישור</button><button class="admin-delete" onclick="deleteOrder('${o.id}')">מחק</button></div>`;if(isPendingApproval(o))return `<div class="admin-popup-actions"><button class="admin-approve admin-full" onclick="approveOrder('${o.id}')">✅ אישור בקשה</button><button class="admin-secondary admin-full" onclick="requestDocument('${o.id}')">📄 בקשת מסמך</button><button class="admin-reject admin-full" onclick="rejectOrder('${o.id}')">❌ דחיית בקשה</button><button class="admin-delete admin-full" onclick="deleteOrder('${o.id}')">מחק</button></div>`;if(isWaitingPayment(o))return `<div class="admin-popup-actions"><button class="admin-approve" onclick="markPaymentReceived('${o.id}')">שולם</button><button class="admin-reject" onclick="rejectOrder('${o.id}')">דחה</button><button class="admin-delete admin-full" onclick="deleteOrder('${o.id}')">מחק</button></div>`;if(isRejected(o))return `<div class="admin-popup-actions"><button class="admin-secondary" onclick="restoreRejectedOrder('${o.id}')">החזר לאישור</button><button class="admin-delete" onclick="deleteOrder('${o.id}')">מחק</button></div>`;return `<div class="admin-popup-actions"><button class="admin-delete admin-full" onclick="deleteOrder('${o.id}')">מחק</button></div>`}
+    function formatShortDate(d=new Date()){
+      return d.toLocaleDateString('he-IL', {day:'numeric', month:'numeric', year:'numeric'});
+    }
+    function compactRejectionNotes(o){
+      if(!isRejected(o)) return o.notes || '';
+      const original = String(o.notes || '').trim();
+      const reasonFromOldNote = (original.match(/סיבת הדחייה:\s*([\s\S]*)$/) || [])[1];
+      const reason = String(o.rejectionReason || '').trim() || (reasonFromOldNote || '').trim() || original;
+      const rejectedDate = o.rejectedAt && typeof o.rejectedAt.toDate === 'function' ? o.rejectedAt.toDate() : null;
+      const oldDate = (original.match(/נדחה בתאריך\s*([^\n,]+)/) || [])[1];
+      const dateText = rejectedDate ? formatShortDate(rejectedDate) : ((oldDate || '').trim() || formatShortDate());
+      return `נדחה ב־${dateText}\n\n${reason}`;
+    }
+    function openOrder(id){openAdminPopup(id)}
+    function openApprovalOrder(id){openAdminPopup(id)}
+    function openAdminPopup(id){const o=orders.find(x=>x.id===id);if(!o)return;const waPhone=adminWaPhone(o.phone);const phoneHtml=`<div class="admin-phone-line"><a href="tel:${escapeHtml(o.phone||'')}">${escapeHtml(o.phone||'—')}</a>${waPhone?`<span class="admin-wa-divider">|</span><a class="admin-wa-mini" href="https://wa.me/${waPhone}" target="_blank" rel="noopener" title="וואטסאפ" aria-label="וואטסאפ"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.73 12.73 0 0 0 5.1 22.48L3.7 28.8l6.45-1.47A12.75 12.75 0 1 0 16.02 3.2Zm0 22.95c-2 0-3.86-.58-5.43-1.58l-.39-.25-3.82.87.82-3.73-.25-.38a10.25 10.25 0 1 1 9.07 5.07Zm5.77-7.68c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg></a>`:''}</div>`;const sub=[o.city,o.time,streetOnly(o.address,o.city)].filter(Boolean).join(' • ');document.querySelector('#adminPopupContent').innerHTML=`<div class="admin-popup-head"><button class="admin-popup-close" onclick="closeAdminPopup()">×</button><div class="admin-popup-plate">${escapeHtml(formatPlate(o.plate))}</div><div class="admin-popup-sub">${escapeHtml(sub)}</div></div><div class="admin-popup-table"><div class="admin-popup-row"><div class="admin-popup-label">טלפון</div><div class="admin-popup-value">${phoneHtml}</div></div><div class="admin-popup-row"><div class="admin-popup-label">מסמכים</div><div>${renderAdminDocsLine(o)}</div></div><div class="admin-popup-row"><div class="admin-popup-label">תשלום</div><div class="admin-popup-value">${paymentLine(o)}</div></div><div class="admin-popup-row"><div class="admin-popup-label">נהג</div><div class="admin-popup-value"><button class="driver-value ${o.driverId?'':'unassigned'}" onclick="openAdminDriverPicker('${o.id}')">${escapeHtml(driverNameById(o.driverId))}</button></div></div><div class="admin-popup-row admin-notes-row"><div class="admin-popup-label">הערות</div><div><textarea class="admin-notes-textarea ${isRejected(o)||isCancelled(o)?'rejection-note':''}" placeholder="כתוב הערה לנהג..." onblur="saveAdminNotes('${o.id}', this.value)">${escapeHtml(compactRejectionNotes(o))}</textarea></div></div>${isCancelled(o)?`<div class="admin-popup-row"><div class="admin-popup-label">ביטול</div><div class="admin-popup-value" style="text-align:right;direction:rtl;white-space:pre-line">${escapeHtml([o.cancellationReason||'לא צוינה סיבה',o.cancellationNote||''].filter(Boolean).join('\n'))}</div></div>`:''}</div>${adminPopupActions(o)}`;document.querySelector('#adminPopupOverlay').classList.remove('hidden');loadStorageBrakeCertificate(id)}
+    function closeAdminPopup(){document.querySelector('#adminPopupOverlay').classList.add('hidden')}
+    async function saveAdminNotes(id,notes){const o=orders.find(x=>x.id===id);if(!o)return;const cleanNotes=String(notes||'').trim();if((o.notes||'')===cleanNotes)return;try{await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||id).update({notes:cleanNotes,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});o.notes=cleanNotes;renderAll();if(currentDriver)renderDriver();}catch(err){console.error(err);alert('לא הצלחנו לשמור הערות')}}
+
+    function openAdminDriverPicker(id){const o=orders.find(x=>x.id===id);if(!o)return;const buttons=drivers.map(d=>`<button class="${o.driverId===d.id?'active':''}" onclick="assignDriver('${id}','${d.id}')">${d.name}</button>`).join('');document.querySelector('#adminPopupContent').innerHTML=`<div class="admin-popup-head"><button class="admin-popup-close" onclick="openAdminPopup('${id}')">×</button><div class="admin-popup-plate" style="font-size:30px">שיוך נהג</div><div class="admin-popup-sub">${escapeHtml(o.time||'—')} • ${escapeHtml(o.city)} • ${escapeHtml(o.name)}</div></div><div class="driver-picker"><button class="clear ${!o.driverId?'active':''}" onclick="assignDriver('${id}','')">לא משויך</button>${buttons}</div>`}
+    async function assignDriver(id,driverId){const o=orders.find(x=>x.id===id);if(!o)return;o.driverId=driverId;try{await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||id).update({driverId:driverId||'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(err){console.error(err);alert('לא הצלחנו לשייך נהג')}renderAll();if(currentDriver)renderDriver();openAdminPopup(id)}
+    let activeAdminDoc=null;
+    function openAdminDocModal(orderId,docKey){const o=orders.find(x=>x.id===orderId);if(!o)return;const d=(o.documents||[]).find(x=>x.key===docKey);if(!d||!d.url)return;activeAdminDoc={orderId,docKey};document.querySelector('#adminDocTitle').textContent=d.label;const safeUrl=escapeHtml(d.url);const isImage=/\.(png|jpg|jpeg|webp|gif)(\?|#|$)/i.test(d.url)||String(d.type||'').startsWith('image/');const isPdf=/\.pdf(\?|#|$)/i.test(d.url)||String(d.type||'')==='application/pdf';const openLink=document.querySelector('#adminDocOpenLink');if(openLink)openLink.href=d.url;document.querySelector('#adminDocPreview').innerHTML=isImage?`<img src="${safeUrl}" alt="${escapeHtml(d.label)}">`:(isPdf?`<iframe src="${safeUrl}"></iframe>`:`<div><span>📄</span><div>לא ניתן להציג תצוגה מקדימה בקובץ הזה</div><small>לחץ על "פתח מסמך" לצפייה</small></div>`);document.querySelector('#adminDocModal').classList.remove('hidden')}
+    function closeAdminDocModal(){document.querySelector('#adminDocModal').classList.add('hidden');const openLink=document.querySelector('#adminDocOpenLink');if(openLink)openLink.removeAttribute('href')}
+    async function setAdminDocStatus(status){
+      if(!activeAdminDoc)return;
+      const o=orders.find(x=>x.id===activeAdminDoc.orderId);
+      if(!o)return;
+      const docKey=activeAdminDoc.docKey;
+      const field=`documentStatuses.${docKey}`;
+      try{
+        const deleteField=firebase.firestore.FieldValue.delete();
+        const updateData={
+          [field]:status,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        const d=(o.documents||[]).find(x=>x.key===docKey);
+        if(d)d.status=status;
+        o.documentStatuses={...(o.documentStatuses||{}),[docKey]:status};
+
+        if(status==='approved'){
+          updateData.documentsUpdateRequired=false;
+          updateData.documentsRequest=deleteField;
+          updateData.documentsUpdateNote=deleteField;
+          updateData.missingDocument=deleteField;
+          updateData.documentsResolvedAt=firebase.firestore.FieldValue.serverTimestamp();
+
+          if(o.rawStatus==='waiting_documents' || o.status==='ממתין למסמכים'){
+            updateData.status='pending_approval';
+          }
+        }
+
+        await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||o.id).update(updateData);
+
+        if(status==='approved'){
+          Object.assign(o,{
+            documentsUpdateRequired:false,
+            documentsRequest:'',
+            documentsUpdateNote:'',
+            missingDocument:''
+          });
+          if(o.rawStatus==='waiting_documents' || o.status==='ממתין למסמכים'){
+            o.rawStatus='pending_approval';
+            o.status='ממתין לאישור';
+          }
+        }
+
+        closeAdminDocModal();
+        openAdminPopup(o.id);
+      }catch(err){
+        console.error(err);
+        alert('לא הצלחנו לעדכן סטטוס מסמך');
+      }
+    }
+function openAdminExtraDocs(id){const o=orders.find(x=>x.id===id);if(!o)return;const extra=adminExtraDocs(o);document.querySelector('#adminPopupContent').innerHTML=`<div class="admin-popup-head"><button class="admin-popup-close" onclick="openAdminPopup('${id}')">×</button><div class="admin-popup-plate" style="font-size:30px">מסמכים נוספים</div><div class="admin-popup-sub">${extra.length} מסמכים</div></div><div class="driver-picker">${extra.length?extra.map(d=>`<button class="${d.status==='approved'?'active':''}" onclick="openAdminDocModal('${id}','${escapeHtml(d.key)}')">${d.status==='approved'?'✓':'✕'} ${escapeHtml(d.label||d.name||'מסמך נוסף')}</button>`).join(''):'<div class="empty-state">אין מסמכים נוספים</div>'}</div>`}
+    let pendingManualUploadOrderId = null;
+    function addManualExtraDocument(id){
+      const o=orders.find(x=>x.id===id);
+      if(!o)return;
+      pendingManualUploadOrderId=id;
+      const input=document.querySelector('#adminExtraUploadInput');
+      if(!input){alert('רכיב העלאת הקבצים לא נמצא בקובץ');return;}
+      input.value='';
+      input.click();
+    }
+
+    async function handleManualExtraDocumentUpload(input){
+      const id=pendingManualUploadOrderId;
+      pendingManualUploadOrderId=null;
+      const file=input && input.files && input.files[0];
+      if(!id || !file)return;
+      const o=orders.find(x=>x.id===id);
+      if(!o)return;
+      const allowedTypes=['application/pdf','image/jpeg','image/png','image/webp','image/gif'];
+      const extOk=/\.(pdf|jpg|jpeg|png|webp|gif)$/i.test(file.name || '');
+      if(file.type && !allowedTypes.includes(file.type) && !extOk){
+        alert('ניתן להעלות PDF או תמונה בלבד');
+        return;
+      }
+      const key='extra_'+Date.now();
+      const safeName=(file.name || 'document').replace(/[^a-zA-Z0-9._א-ת-]/g,'_');
+      const storagePath=`businesses/${BUSINESS_ID}/orders/${o.firestoreId||o.id}/extraDocuments/${key}_${safeName}`;
+      try{
+        const storage=getFirebaseStorage();
+        const ref=storage.ref().child(storagePath);
+        await ref.put(file,{contentType:file.type || 'application/octet-stream'});
+        const url=await ref.getDownloadURL();
+        const existing=adminExtraDocs(o).map(d=>({
+          key:d.key,
+          label:d.label || d.name || 'מסמך נוסף',
+          url:d.url || '',
+          name:d.name || d.label || '',
+          type:d.type || '',
+          status:d.status || 'rejected',
+          source:d.source || 'מסמך נוסף',
+          storagePath:d.storagePath || ''
+        }));
+        const label=file.name || 'מסמך נוסף';
+        const newDoc={key,label,url,name:file.name || label,type:file.type || '',status:'rejected',source:'הוסף ידנית ע״י מנהל',storagePath};
+        existing.push(newDoc);
+        await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||id).update({
+          extraDocuments:existing,
+          [`documentStatuses.${key}`]:'rejected',
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        o.documents.push(newDoc);
+        openAdminPopup(id);
+      }catch(err){
+        console.error(err);
+        alert('לא הצלחנו להעלות את המסמך. ודא ש-Firebase Storage פעיל ושכללי ההרשאה מאפשרים העלאה.');
+      }finally{
+        if(input)input.value='';
+      }
+    }
+
+    function openAdminInvoice(id){
+      const o=orders.find(x=>x.id===id);
+      if(!o)return;
+      const url=o.invoiceUrl || o.receiptUrl || o.paymentInvoiceUrl || '';
+      if(url){
+        window.open(url,'_blank','noopener');
+        return;
+      }
+      const ref=o.paymentReference ? `\nאסמכתא: ${o.paymentReference}` : '';
+      alert(`אין עדיין חשבונית שמורה להזמנה הזאת.${ref}`);
+    }
+
+
+    function documentUploadLink(o){
+      const orderId = encodeURIComponent(o.orderId || o.id || '');
+      const basePath = location.pathname.replace(/admin[^/]*\.html$/i, 'index.html');
+      return `${location.origin}${basePath}?upload=1&orderId=${orderId}`;
+    }
+
+    async function requestDocument(id){
+      const o=orders.find(x=>x.id===id);
+      if(!o)return;
+      const message=(prompt('מה נדרש מהלקוח?',o.documentsRequest||'')||'').trim();
+      if(!message){alert('יש להזין טקסט לבקשת המסמך');return}
+      const uploadLink=documentUploadLink(o);
+      try{
+        await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||id).update({
+          status:'waiting_documents',
+          documentsRequest:message,
+          documentsUploadLink:uploadLink,
+          documentsUpdateRequired:true,
+          documentsUpdateNote:message,
+          missingDocument:message,
+          documentsRequestedAt:firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        Object.assign(o,{rawStatus:'waiting_documents',status:'ממתין למסמכים',documentsRequest:message,documentsUploadLink:uploadLink});
+        await sendCustomerNotification(o,'documents_update_required',message,uploadLink);
+        closeAdminPopup();
+        renderAll();
+      }catch(err){console.error(err);alert('לא הצלחנו לשלוח בקשת מסמך ללקוח')}
+    }
+
+    async function approveOrder(id){
+      const o=orders.find(x=>x.id===id);
+      if(!o)return;
+      const unapprovedDocs=(o.documents||[]).filter(d=>d.url&&d.status!=='approved');
+      if(unapprovedDocs.length&&!confirm(`יש ${unapprovedDocs.length} מסמכים שעדיין לא אושרו.\nלהעביר את ההזמנה לתשלום בכל זאת?`))return;
+      let driverId=o.driverId||'';
+      if(!driverId){
+        const choice=(prompt('בחר נהג לפני אישור: 1 / 2 / 3','1')||'').trim();
+        const d=drivers[Number(choice)-1];
+        if(!d){alert('יש לבחור נהג תקין');return}
+        driverId=d.id;
+      }
+      const currentAmount=o.amount||String(o.price||'').replace(/\D/g,'')||'349';
+      const amountInput=(prompt('סכום לתשלום ללקוח:',currentAmount)||'').replace(/\D/g,'');
+      if(!amountInput){alert('יש להזין סכום לתשלום לפני אישור הבקשה');return}
+      const amount=Number(amountInput);
+      const cleanOldRejectionNote=String(o.notes||'').trim().startsWith('נדחה ב־');
+      try{
+        const createPaymentLink=getFirebaseFunctions().httpsCallable('createCardcomPaymentLink');
+        const result=await createPaymentLink({
+          orderId:o.firestoreId||id,
+          amount,
+          driverId
+        });
+        const paymentLink=result?.data?.paymentLink||'';
+        if(!paymentLink)throw new Error('missing_payment_link');
+        Object.assign(o,{rawStatus:'waiting_payment',status:'ממתין לתשלום',driverId,paymentStatus:'pending',paymentMethod:'payment_link',paymentProvider:'cardcom_test',paymentLink,amount,amountCurrency:'ILS',price:`₪${amount}`,rejectionReason:''});
+        if(cleanOldRejectionNote)o.notes='';
+        closeAdminPopup();
+        renderAll();
+        showAdminTab('payment');
+      }catch(err){console.error(err);alert('לא הצלחנו ליצור קישור תשלום בקארדקום או להעביר את הבקשה לתשלום')}
+    }
+    async function rejectOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;const reason=(prompt('סיבת דחייה ללקוח:',o.rejectionReason||'')||'').trim();if(!reason){alert('יש להזין סיבת דחייה לפני שליחה ללקוח');return}const noteText=`נדחה ב־${formatShortDate()}\n\n${reason}`;try{await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||id).update({status:'rejected',rejectionReason:reason,notes:noteText,rejectedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});Object.assign(o,{rawStatus:'rejected',status:'נדחה',rejectionReason:reason,notes:noteText});await sendCustomerNotification(o,'rejected',reason);closeAdminPopup();renderAll()}catch(err){console.error(err);alert('לא הצלחנו לדחות את השינוע או לשלוח בקשת הודעה ללקוח')}}
+    async function deleteOrder(id){
+      const clean = v => String(v ?? '').trim();
+      const normalizeDigits = v => String(v ?? '').replace(/\D/g,'');
+      const unique = arr => [...new Set(arr.map(clean).filter(Boolean))];
+      const o=orders.find(x=>clean(x.id)===clean(id) || clean(x.firestoreId)===clean(id) || clean(x.orderId)===clean(id) || clean(x.orderCode)===clean(id));
+      const label=o?[`${o.time||''}`,`${o.city||''}`,`${o.name||''}`].filter(Boolean).join(' · '):id;
+      if(!confirm(`למחוק את השינוע וכל הנתונים הקשורים אליו?
+${label}
+
+יימחקו גם הודעות וואטסאפ, בקשות הודעה ותתי-אוספים.
+לא ניתן לשחזר פעולה זו.`))return;
+
+      async function deleteSnapshotDocs(snapshot){
+        if(!snapshot || snapshot.empty)return 0;
+        let deleted=0;
+        const docs=snapshot.docs || [];
+        for(let i=0;i<docs.length;i+=450){
+          const batch=getFirestoreDb().batch();
+          docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));
+          await batch.commit();
+          deleted += docs.slice(i,i+450).length;
+        }
+        return deleted;
+      }
+
+      async function deleteCollectionDocs(colRef){
+        let total=0;
+        while(true){
+          const snap=await colRef.limit(450).get();
+          if(snap.empty)break;
+          total += await deleteSnapshotDocs(snap);
+        }
+        return total;
+      }
+
+      async function deleteByExactField(colRef, field, values){
+        let total=0;
+        for(const value of unique(values)){
+          const snap=await colRef.where(field,'==',value).limit(450).get();
+          total += await deleteSnapshotDocs(snap);
+        }
+        return total;
+      }
+
+      try{
+        const db=getFirestoreDb();
+        const businessRef=db.collection('businesses').doc(BUSINESS_ID);
+        const ordersCol=businessRef.collection('orders');
+        const messageRequestsCol=businessRef.collection('messageRequests');
+        const conversationsCol=businessRef.collection('whatsappConversations');
+
+        const candidateIds=unique([id,o?.id,o?.firestoreId,o?.orderId,o?.orderCode]);
+        if(!candidateIds.length)throw new Error('missing_order_doc_id');
+
+        const refsByPath=new Map();
+        for(const docId of candidateIds){
+          const ref=ordersCol.doc(docId);
+          refsByPath.set(ref.path,ref);
+        }
+
+        for(const field of ['id','orderId','orderCode']){
+          for(const value of candidateIds){
+            const snap=await ordersCol.where(field,'==',value).limit(20).get();
+            snap.forEach(doc=>refsByPath.set(doc.ref.path,doc.ref));
+          }
+        }
+
+        if(o){
+          const exactOrderQueries=[
+            {plate:o.plate,date:o.date,time:o.time},
+            {'customer.phone':o.phone,date:o.date,time:o.time},
+            {phone:o.phone,date:o.date,time:o.time}
+          ];
+          for(const filters of exactOrderQueries){
+            const entries=Object.entries(filters).filter(([,value])=>clean(value));
+            if(entries.length<3)continue;
+            let q=ordersCol;
+            for(const [field,value] of entries)q=q.where(field,'==',value);
+            const snap=await q.limit(20).get();
+            snap.forEach(doc=>refsByPath.set(doc.ref.path,doc.ref));
+          }
+        }
+
+        const refs=[...refsByPath.values()];
+        if(!refs.length)throw new Error('no_matching_order_documents');
+
+        console.log('FULL DELETE START', {clickedId:id, order:o, candidateIds, refs:refs.map(ref=>ref.path)});
+
+        for(const ref of refs){
+          await deleteCollectionDocs(ref.collection('whatsappMessages'));
+        }
+
+        const allOrderIds=unique([...candidateIds,...refs.map(ref=>ref.id)]);
+        for(const field of ['orderId','orderCode','id','localOrderId']){
+          await deleteByExactField(messageRequestsCol, field, allOrderIds);
+        }
+
+        const phoneValues=unique([o?.phone,o?.customer?.phone,o?.raw?.phone,o?.raw?.customer?.phone]);
+        const normalizedPhones=unique(phoneValues.map(normalizeDigits).flatMap(p=>[p,normalizePhone(p),p.replace(/^0/,'972')]).filter(Boolean));
+        const conversationIds=unique([...normalizedPhones, ...phoneValues.map(conversationDocId)]);
+
+        for(const convId of conversationIds){
+          const convRef=conversationsCol.doc(convId);
+          await deleteCollectionDocs(convRef.collection('messages'));
+          await deleteCollectionDocs(convRef.collection('statusEvents'));
+          await convRef.delete().catch(err=>console.warn('conversation_delete_failed',convId,err));
+        }
+
+        for(const field of ['conversationId','phone','to','customerPhone']){
+          await deleteByExactField(messageRequestsCol, field, conversationIds);
+          await deleteByExactField(messageRequestsCol, field, phoneValues);
+          await deleteByExactField(messageRequestsCol, field, normalizedPhones);
+        }
+
+        for(const ref of refs){
+          await ref.delete();
+        }
+
+        const stillExisting=[];
+        for(const ref of refs){
+          const verifySnap=await ref.get({source:'server'}).catch(()=>ref.get());
+          if(verifySnap.exists)stillExisting.push(ref.path);
+        }
+        if(stillExisting.length)throw new Error('delete_not_verified: '+stillExisting.join(', '));
+
+        orders=orders.filter(x=>{
+          const xIds=unique([x.id,x.firestoreId,x.orderId,x.orderCode]);
+          return !xIds.some(value=>allOrderIds.includes(value));
+        });
+        if(Array.isArray(whatsappChats) && conversationIds.length){
+          whatsappChats=whatsappChats.filter(c=>!conversationIds.includes(c.id) && !normalizedPhones.includes(normalizePhone(c.phone)) && !phoneValues.includes(c.phone));
+          conversationIds.forEach(cid=>{delete whatsappMessages[cid];});
+          if(conversationIds.includes(activeChatId))activeChatId='';
+        }
+
+        closeAdminPopup();
+        renderAll();
+        if(currentDriver)renderDriver();
+        if(typeof renderWhatsappChats==='function')renderWhatsappChats();
+        alert('השינוע וכל הנתונים הקשורים נמחקו מ-Firebase');
+      }catch(err){
+        console.error('delete_order_full_failed',err,{id,order:o});
+        alert('לא הצלחנו למחוק את השינוע וכל הנתונים הקשורים: '+(err?.message||err));
+      }
+    }
+    async function setStatus(id,status){const o=orders.find(x=>x.id===id);if(!o)return;const raw=rawStatusFromLabel(status);try{await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId||id).update({status:raw,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});o.rawStatus=raw;o.status=labelFromRawStatus(raw);renderAll();openAdminPopup(id)}catch(err){console.error(err);alert('לא הצלחנו לעדכן סטטוס')}}
+    function openNotifications(){alert('אין התראות חדשות לטיפול כרגע')}
+    function openSettings(){document.querySelector('#adminPopupContent').innerHTML=`<div class="admin-popup-head"><button class="admin-popup-close" onclick="closeAdminPopup()">×</button><div class="admin-popup-plate" style="font-size:30px">ניהול מערכת</div></div><div class="settings-panel"><button onclick="openDriversManagement()">נהגים</button><button onclick="alert('שעות פעילות יטופלו בהמשך')">שעות פעילות</button></div>`;document.querySelector('#adminPopupOverlay').classList.remove('hidden')}
+
+    function safeAttr(value){return String(value ?? '').replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]))}
+    function driverStats(driverId){
+      const assigned = orders.filter(o => o.driverId === driverId && isWorkOrder(o));
+      const today = new Date();
+      const monthPrefix = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+      const start = new Date(today); start.setDate(today.getDate()-today.getDay()); start.setHours(0,0,0,0);
+      const end = new Date(start); end.setDate(start.getDate()+6); end.setHours(23,59,59,999);
+      const inWeek = o => { if(!o.date) return false; const d = new Date(o.date+'T12:00:00'); return d>=start && d<=end; };
+      return {total:assigned.length, month:assigned.filter(o => String(o.date||'').startsWith(monthPrefix)).length, week:assigned.filter(inWeek).length};
+    }
+    function openDriversManagement(){
+      const rows = drivers.map(d => `<button class="system-driver-row" onclick="openSystemDriver('${safeAttr(d.id)}')"><span class="name">${escapeHtml(d.name)}</span><span class="arrow">›</span></button>`).join('') || '<div class="empty-state">אין נהגים במערכת</div>';
+      document.querySelector('#adminPopupContent').innerHTML = `<div class="admin-popup-head"><button class="admin-popup-close" onclick="openSettings()">×</button></div><div class="system-drivers-wrap"><header class="system-drivers-hero"><h3>ניהול נהגים</h3><p>שמירת פרטי נהגים, צפייה בכרטיס אישי וניהול צילום רישיון הנהיגה.</p></header><button class="system-add-driver" onclick="openAddSystemDriver()">הוספת נהג חדש</button><div class="system-drivers-head"><h4>נהגים</h4><span class="tag">שם בלבד בשורה</span></div><section class="system-drivers-card">${rows}</section></div>`;
+      document.querySelector('#adminPopupOverlay').classList.remove('hidden');
+    }
+    function openSystemDriver(driverId){
+      const d = drivers.find(x => x.id === driverId); if(!d) return;
+      const st = driverStats(driverId);
+      const licenseText = d.licenseName ? '📄 הצג מסמך' : 'לא הועלה';
+      const licenseAction = d.licenseName ? `<button class="doc-btn" onclick="openSystemDriverLicense('${safeAttr(d.id)}')">${escapeHtml(licenseText)}</button>` : `<span>לא הועלה</span>`;
+      document.querySelector('#adminPopupContent').innerHTML = `<div class="admin-popup-head"><button class="admin-popup-close" onclick="openDriversManagement()">×</button></div><div class="system-driver-head"><h3>${escapeHtml(d.name)}</h3><div class="system-driver-stats"><span>${st.total} שינועים</span><span>•</span><span>${st.month} החודש</span><span>•</span><span>${st.week} השבוע</span></div></div><div class="system-driver-detail"><span>תעודת זהות</span><span>${escapeHtml(d.idNumber || '—')}</span></div><div class="system-driver-detail"><span>פלאפון</span><span>${escapeHtml(d.phone || '—')}</span></div><div class="system-driver-detail"><span>רישיון נהיגה</span>${licenseAction}</div><div class="system-driver-detail"><span>תאריך הוספה</span><span>${escapeHtml(d.addedDate || '—')}</span></div><div class="system-driver-detail"><span>קוד נהג</span><span>${escapeHtml(d.code || '—')}</span></div><div class="system-driver-detail"><span>הערות</span><span>${escapeHtml(d.notes || 'ללא הערות')}</span></div><div class="system-driver-actions"><button class="close" onclick="openDriversManagement()">סגירה</button><button class="save" onclick="openEditSystemDriver('${safeAttr(d.id)}')">עריכה</button><button class="delete" onclick="deleteSystemDriver('${safeAttr(d.id)}')">מחיקת נהג</button></div>`;
+    }
+    function openAddSystemDriver(){openEditSystemDriver('')}
+    function openEditSystemDriver(driverId){
+      const d = drivers.find(x => x.id === driverId) || {id:'',name:'',code:'',idNumber:'',phone:'',notes:'',licenseName:'',licenseDataUrl:'',licenseUrl:'',licenseStoragePath:''};
+      document.querySelector('#adminPopupContent').innerHTML = `<div class="admin-popup-head"><button class="admin-popup-close" onclick="openDriversManagement()">×</button><div class="admin-popup-plate" style="font-size:30px">${driverId?'עריכת נהג':'הוספת נהג חדש'}</div></div><div class="system-driver-form"><input id="systemDriverName" placeholder="שם מלא" value="${safeAttr(d.name)}"><input id="systemDriverIdNumber" placeholder="תעודת זהות" inputmode="numeric" value="${safeAttr(d.idNumber || '')}"><input id="systemDriverPhone" placeholder="פלאפון" inputmode="tel" value="${safeAttr(d.phone || '')}"><input id="systemDriverCode" placeholder="קוד נהג" inputmode="numeric" value="${safeAttr(d.code || '')}"><input id="systemDriverNotes" placeholder="הערות" value="${safeAttr(d.notes || '')}"><input class="system-driver-file" id="systemDriverLicenseFile" type="file" accept="image/*,.pdf" onchange="handleSystemDriverLicenseSelected(this)"><button type="button" class="system-driver-license ${d.licenseName?'selected':''}" id="systemDriverLicenseBtn" onclick="document.getElementById('systemDriverLicenseFile').click()">${d.licenseName ? '📄 '+escapeHtml(d.licenseName) : '+ העלאת צילום רישיון'}</button></div><div class="system-driver-actions"><button class="close" onclick="openDriversManagement()">סגירה</button><button class="save" onclick="saveSystemDriver('${safeAttr(driverId)}')">שמירת נהג</button></div>`;
+    }
+    async function saveSystemDriver(driverId){
+      const name = ($('#systemDriverName')?.value || '').trim();
+      const code = ($('#systemDriverCode')?.value || '').replace(/\D/g,'').slice(0,4);
+      if(!name){alert('יש להזין שם נהג');return}
+      if(code.length !== 4){alert('קוד נהג חייב להיות 4 ספרות');return}
+      const duplicate = drivers.find(d => d.code === code && d.id !== driverId);
+      if(duplicate){alert('קוד הנהג כבר קיים במערכת');return}
+      const existingDriver = drivers.find(x => x.id === driverId) || {};
+      const targetId = driverId || ('driver-' + Date.now());
+      const payload = {
+        id: targetId,
+        name,
+        code,
+        idNumber:($('#systemDriverIdNumber')?.value || '').trim(),
+        phone:($('#systemDriverPhone')?.value || '').trim(),
+        notes:($('#systemDriverNotes')?.value || '').trim(),
+        licenseName:($('#systemDriverLicenseBtn')?.dataset.fileName || existingDriver.licenseName || '').trim(),
+        licenseUrl:(existingDriver.licenseUrl || ''),
+        licenseStoragePath:(existingDriver.licenseStoragePath || ''),
+        addedDate: existingDriver.addedDate || formatShortDate(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if(!driverId){
+        payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+        payload.sortOrder = Date.now();
+      }
+      try{
+        const licenseInput = $('#systemDriverLicenseFile');
+        const licenseFile = licenseInput && licenseInput.files && licenseInput.files[0] ? licenseInput.files[0] : null;
+        if(licenseFile){
+          const uploadInfo = await uploadDriverLicenseFile(targetId, licenseFile);
+          payload.licenseName = licenseFile.name;
+          payload.licenseUrl = uploadInfo.url;
+          payload.licenseStoragePath = uploadInfo.path;
+          delete payload.licenseDataUrl;
+        }
+        await driversCollection().doc(targetId).set(payload, {merge:true});
+        const localIndex = drivers.findIndex(x => x.id === targetId);
+        if(localIndex >= 0){
+          drivers[localIndex] = Object.assign({}, drivers[localIndex], payload);
+        }else{
+          drivers.push(payload);
+        }
+        renderAll();
+        openSystemDriver(targetId);
+      }catch(err){
+        console.error(err);
+        alert('לא הצלחנו לשמור את הנהג ב-Firebase');
+      }
+    }
+
+
+    function cleanStorageFileName(name){
+      return String(name || 'license').replace(/[\\/#?%*:|"<>]/g,'_').slice(0,90) || 'license';
+    }
+
+    async function uploadDriverLicenseFile(driverId, file){
+      const storage = getFirebaseStorage();
+      const safeName = cleanStorageFileName(file.name);
+      const path = `businesses/${BUSINESS_ID}/drivers/${driverId}/license_${Date.now()}_${safeName}`;
+      const ref = storage.ref().child(path);
+      await ref.put(file, {contentType:file.type || 'application/octet-stream'});
+      const url = await ref.getDownloadURL();
+      return {url, path};
+    }
+
+
+    function handleSystemDriverLicenseSelected(input){
+      const file = input.files && input.files[0];
+      const btn = $('#systemDriverLicenseBtn');
+      if(!file || !btn) return;
+      btn.textContent = '📄 ' + file.name;
+      btn.dataset.fileName = file.name;
+      btn.classList.add('selected');
+      btn.dataset.fileData = '';
+    }
+    function openSystemDriverLicense(driverId){
+      const d = drivers.find(x => x.id === driverId); if(!d || !d.licenseName){return}
+      const licenseUrl = d.licenseUrl || d.licenseDataUrl || '';
+      const isImage = String(d.licenseName || licenseUrl).toLowerCase().match(/\.(png|jpe?g|webp|gif)(\?|$)/) || String(licenseUrl).startsWith('data:image/');
+      const content = licenseUrl && isImage ? `<img src="${safeAttr(licenseUrl)}" style="width:100%;max-height:360px;object-fit:contain;border-radius:18px;border:1px solid var(--line);background:#f7fafc">` : `<div class="admin-doc-preview"><div><span>📄</span><div>${escapeHtml(d.licenseName)}</div></div></div>`;
+      const openLink = licenseUrl ? `<a class="admin-doc-open" href="${safeAttr(licenseUrl)}" target="_blank" rel="noopener">פתח קובץ</a>` : '';
+      document.querySelector('#adminPopupContent').innerHTML = `<div class="admin-popup-head"><button class="admin-popup-close" onclick="openSystemDriver('${safeAttr(driverId)}')">×</button><div class="admin-popup-plate" style="font-size:30px">רישיון נהיגה</div></div>${content}<div class="system-driver-actions"><button class="close" onclick="openSystemDriver('${safeAttr(driverId)}')">סגירה</button>${openLink}</div>`;
+    }
+    async function deleteSystemDriver(driverId){
+      const d = drivers.find(x => x.id === driverId); if(!d) return;
+      const assigned = orders.some(o => o.driverId === driverId && isWorkOrder(o));
+      if(assigned){alert('לא ניתן למחוק נהג שמשויך לשינוע פעיל');return}
+      if(!confirm(`למחוק את הנהג ${d.name}?`)) return;
+      try{
+        await driversCollection().doc(driverId).delete();
+        const index = drivers.findIndex(x => x.id === driverId);
+        if(index >= 0) drivers.splice(index,1);
+        renderAll();
+        openDriversManagement();
+      }catch(err){
+        console.error(err);
+        alert('לא הצלחנו למחוק את הנהג מ-Firebase');
+      }
+    }
+    function closeDrawer(){document.querySelector('#driverDrawer').classList.remove('active')}
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.id === 'driverDrawer') closeDrawer();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeDrawer();
+    });
+
+    function driverWazeUrl(o){
+      if(o.lat && o.lng){
+        return `https://waze.com/ul?ll=${encodeURIComponent(o.lat + ',' + o.lng)}&navigate=yes`;
+      }
+      const query = [o.address, o.city].filter(Boolean).join(', ');
+      return `https://waze.com/ul?q=${encodeURIComponent(query)}&navigate=yes`;
+    }
+
+
+
+    function driverPopupData(orderId){
+      const o = orders.find(x=>x.id===orderId);
+      if(!o) return null;
+      return {
+        order:o,
+        time:escapeHtml(o.time || '—'),
+        city:escapeHtml(o.city || '—'),
+        street:escapeHtml(streetOnly(o.address || '—', o.city || '')),
+        plate:escapeHtml(formatPlate(o.plate || '—')),
+        notes:escapeHtml(o.notes || '—'),
+        phone:String(o.phone || ''),
+        cleanPhone:String(o.phone || '').replace(/\D/g,''),
+        wazeUrl:driverWazeUrl(o)
+      };
+    }
+
+    function driverPopupWaiting(d){
+      return `
+      <div class="driver-popup-live">
+        <div class="phone">
+          <article class="popup">
+            <button class="driver-close-x" onclick="closeDrawer()" aria-label="סגור">×</button>
+            <div class="hero">
+              <div class="time">${d.time}</div>
+              <div class="city">${d.city}</div>
+              <div class="street">${d.street}</div>
+            </div>
+            <div class="plate">${d.plate}</div>
+            <div class="notes"><span>הערות</span>${d.notes}</div>
+            <div class="actions">
+              <div class="row-actions">
+                <a class="btn light" href="tel:${escapeHtml(d.phone)}">התקשר</a>
+                <a class="btn light" href="https://wa.me/${escapeHtml(d.cleanPhone)}" target="_blank" rel="noopener">וואטסאפ</a>
+              </div>
+              <a class="btn blue" href="${d.wazeUrl}" target="_blank" rel="noopener">נווט ללקוח</a>
+              <button class="btn dark" onclick="setStatusFromDriver('${d.order.id}','נאסף');closeDrawer()">אספתי את הרכב</button>
+            </div>
+          </article>
+        </div>
+      </div>`;
+    }
+
+    function driverPopupPicked(d){
+      return `
+      <div class="driver-popup-live">
+        <div class="phone">
+          <article class="popup">
+            <button class="driver-close-x" onclick="closeDrawer()" aria-label="סגור">×</button>
+            <div class="hero">
+              <div class="time">${d.time}</div>
+              <div class="city">${d.city}</div>
+              <div class="street">${d.street}</div>
+            </div>
+            <div class="plate">${d.plate}</div>
+            <div class="notes">
+              <span class="notes-title">הערות</span>
+              ${d.notes}
+            </div>
+            <div class="actions">
+              
+              <a class="btn blue" href="${d.wazeUrl}" target="_blank" rel="noopener">נווט חזרה ללקוח</a>
+              <button class="btn dark" onclick="setStatusFromDriver('${d.order.id}','בדרך חזרה');closeDrawer()">מחזיר רכב ללקוח</button>
+            </div>
+          </article>
+        </div>
+      </div>`;
+    }
+
+    function driverPopupReturning(d){
+      return `
+      <div class="driver-popup-live">
+        <div class="phone">
+          <article class="popup">
+            <button class="driver-close-x" onclick="closeDrawer()" aria-label="סגור">×</button>
+            <div class="hero">
+              <div class="time">${d.time}</div>
+              <div class="city">${d.city}</div>
+              <div class="street">${d.street}</div>
+            </div>
+            <div class="plate">${d.plate}</div>
+            <div class="notes">
+              <span class="notes-title">הערות</span>
+              ${d.notes}
+            </div>
+            <div class="actions">
+              <button class="btn dark" onclick="setStatusFromDriver('${d.order.id}','הוחזר');closeDrawer()">החזרתי את הרכב ללקוח</button>
+            </div>
+          </article>
+        </div>
+      </div>`;
+    }
+
+    function driverPopupDone(d){
+      return `
+      <div class="driver-popup-live">
+        <div class="phone">
+          <article class="popup">
+            <button class="driver-close-x" onclick="closeDrawer()" aria-label="סגור">×</button>
+            <div class="hero">
+              <div class="time">${d.time}</div>
+              <div class="city">${d.city}</div>
+              <div class="street">${d.street}</div>
+            </div>
+            <div class="plate">${d.plate}</div>
+            <div class="success">
+              <div class="success-icon">✓</div>
+              <div class="success-title">השינוע הושלם</div>
+            </div>
+            <div class="notes">
+              <span class="notes-title">הערות</span>
+              ${d.notes}
+            </div>
+            <div class="actions">
+              <button class="btn dark" onclick="closeDrawer()">סגור</button>
+            </div>
+          </article>
+        </div>
+      </div>`;
+    }
+
+    function openDriverOrderDetails(orderId){
+      const d = driverPopupData(orderId);
+      if(!d) return;
+      let html = driverPopupWaiting(d);
+      if(d.order.status === 'נאסף') html = driverPopupPicked(d);
+      if(d.order.status === 'בדרך חזרה') html = driverPopupReturning(d);
+      if(d.order.status === 'הוחזר') html = driverPopupDone(d);
+      $('#driverDrawerContent').innerHTML = html;
+      $('#driverDrawer').classList.add('active');
+    }
+
+
+    function renderDriver(){
+      const opts={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+      $('#driverTodayText').textContent=now.toLocaleDateString('he-IL',opts);
+      const today=toISO(now);
+      const list=workOrders().filter(o=>o.date===today&&o.driverId===currentDriver?.id).sort((a,b)=>a.time.localeCompare(b.time));
+      $('#driverDaySub').textContent=`${currentDriver?.name||'נהג'} · סה״כ ${list.length} שינועים`;
+      if(!list.length){
+        $('#driverList').innerHTML='<div class="empty-state">אין שינועים משויכים אליך להיום</div>';
+        return;
+      }
+      $('#driverList').innerHTML=list.map(o=>{
+        const wazeUrl=driverWazeUrl(o);
+        const activeDot=isPickedUp(o)?'<div class="driver-active-dot"></div>':'<div></div>';
+        return `<div class="driver-row ${o.status==='הוחזר'?'completed-shipment':''}" onclick="openDriverOrderDetails('${o.id}')">
+          <div class="driver-time">${escapeHtml(o.time)}</div>
+          <div>
+            <div class="driver-city">${escapeHtml(o.city)}</div>
+            <div class="driver-address">${escapeHtml(o.address)}</div>
+          </div>
+          ${activeDot}
+        </div>`;
+      }).join('');
+    }
+        async function setStatusFromDriver(id,status){
+      const dbStatus = status === 'נאסף' ? 'picked' : (status === 'בדרך חזרה' || status === 'מחזיר רכב ללקוח') ? 'returning' : status === 'הוחזר' ? 'returned' : 'waiting_pickup';
+      const o = orders.find(x => x.id === id);
+      if(o){
+        o.rawStatus = dbStatus;
+        o.status = labelFromRawStatus(dbStatus);
+      }
+      try{
+        await getFirestoreDb()
+          .collection('businesses')
+          .doc(BUSINESS_ID)
+          .collection('orders')
+          .doc(o?.firestoreId || id)
+          .update({
+            status: dbStatus,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        renderAll();
+        if(currentDriver) renderDriver();
+      }catch(err){
+        console.error(err);
+        alert('לא הצלחנו לעדכן סטטוס');
+      }
+    }
+    
+
+function unassignedApprovedOrders(){
+return [];
+}
+function updateMailBadge(){
+const count=unassignedApprovedOrders().length;
+const badge=document.querySelector('#mailBadge');
+if(!badge)return;
+badge.style.display=count?'flex':'none';
+badge.textContent=count>99?'99+':count;
+}
+
+function updateBadgeValue(selector,count){
+const el=document.querySelector(selector);
+if(!el)return;
+el.style.display=count?'flex':'none';
+el.textContent=count>99?'99+':count;
+}
+
+function updateBadges(){
+const a=approvalOrders().length;
+const p=waitingPaymentOrders().length;
+const r=orders.filter(isRejected).length;
+const c=orders.filter(isCancelled).length;
+updateBadgeValue('#approvalBadge',a);
+updateBadgeValue('#paymentBadge',p);
+updateBadgeValue('#rejectedBadge',r);
+updateBadgeValue('#cancelledBadge',c);
+updateBadgeValue('#approvalSubBadge',a);
+updateBadgeValue('#paymentSubBadge',p);
+updateBadgeValue('#rejectedSubBadge',r);
+updateBadgeValue('#cancelledSubBadge',c);
+const chatUnread=whatsappChats.reduce((sum,c)=>sum+(Number(c.unread)||0),0);
+updateBadgeValue('#chatsBadge',chatUnread);
+}
+
+
+
+function waitingPaymentOrders(){return orders.filter(isWaitingPayment).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
+
+function renderPaymentOrders(){
+const list=waitingPaymentOrders();
+const c=document.querySelector('#paymentOrdersCount');
+const l=document.querySelector('#paymentOrderList');
+if(!c||!l)return;
+c.textContent=`${list.length} הזמנות`;
+if(!list.length){l.innerHTML='<div class="empty-state">אין הזמנות שממתינות לתשלום</div>';return;}
+l.innerHTML=list.map(o=>`<button class="approval-row" onclick="openPaymentOrder('${o.id}')"><div class="time">${o.time||'—'}</div><div><div class="city">${escapeHtml(o.city)}</div><div class="client">${escapeHtml(o.name)} · ${escapeHtml(o.plate)} · ${heDate(o.date,{day:'numeric',month:'numeric',year:'numeric'})} · ${o.amount ? '₪'+o.amount : (o.price || 'ללא סכום')}</div></div><div class="status process">לתשלום</div></button>`).join('');
+}
+
+function openPaymentOrder(id){openAdminPopup(id)}
+async function markPaymentReceived(id){const o=orders.find(x=>x.id===id);if(!o)return;if(!confirm('לסמן שהתשלום התקבל ולהעביר את ההזמנה לתאריך שנקבע לה?'))return;try{await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId || id).update({status:'waiting_pickup',paymentStatus:'paid',paidAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});o.rawStatus='waiting_pickup';o.status='ממתין';o.paymentStatus='paid';closeAdminPopup();renderAll();}catch(err){console.error(err);alert('לא הצלחנו לסמן תשלום');}}
+function openRejectedOrder(id){openAdminPopup(id)}
+async function restoreRejectedOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;if(!confirm('להחזיר את ההזמנה לרשימת לאישור?'))return;try{const cleanOldRejectionNote=String(o.notes||'').trim().startsWith('נדחה ב־');const updateData={status:'pending_approval',rejectionReason:'',rejectedAt:firebase.firestore.FieldValue.delete(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(cleanOldRejectionNote)updateData.notes='';await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId || id).update(updateData);o.rawStatus='pending_approval';o.status='ממתין לאישור';o.rejectionReason='';if(cleanOldRejectionNote)o.notes='';closeAdminPopup();renderAll();showAdminTab('approval');}catch(err){console.error(err);alert('לא הצלחנו להחזיר את ההזמנה לאישור');}}
+
+function renderRejectedOrders(){
+const list=orders.filter(isRejected);
+const c=document.querySelector('#rejectedOrdersCount');
+const l=document.querySelector('#rejectedOrderList');
+if(!c||!l)return;
+c.textContent=`${list.length} הזמנות`;
+if(!list.length){l.innerHTML='<div class="empty-state">אין הזמנות שנדחו</div>';return;}
+l.innerHTML=list.map(o=>`<button class="approval-row" onclick="openRejectedOrder('${o.id}')"><div class="time">${o.time||'—'}</div><div><div class="city">${o.city}</div><div class="client">${o.name} · ${o.plate}</div></div><div class="status rejected">נדחה</div></button>`).join('');
+}
+
+
+function openCancelledOrder(id){openAdminPopup(id)}
+async function restoreCancelledOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;if(!confirm('להחזיר את ההזמנה לרשימת לאישור?'))return;try{const updateData={status:'pending_approval',cancellationReason:'',cancellationNote:'',cancelledAt:firebase.firestore.FieldValue.delete(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('orders').doc(o.firestoreId || id).update(updateData);Object.assign(o,{rawStatus:'pending_approval',status:'ממתין לאישור',cancellationReason:'',cancellationNote:'',cancelledAt:null});closeAdminPopup();renderAll();showAdminTab('approval');}catch(err){console.error(err);alert('לא הצלחנו להחזיר את ההזמנה לאישור');}}
+
+function renderCancelledOrders(){
+const list=orders.filter(isCancelled).sort((a,b)=>(String(b.cancelledAt?.seconds||'')+b.date+b.time).localeCompare(String(a.cancelledAt?.seconds||'')+a.date+a.time));
+const c=document.querySelector('#cancelledOrdersCount');
+const l=document.querySelector('#cancelledOrderList');
+if(!c||!l)return;
+c.textContent=`${list.length} הזמנות`;
+if(!list.length){l.innerHTML='<div class="empty-state">אין הזמנות שבוטלו</div>';return;}
+l.innerHTML=list.map(o=>`<button class="approval-row" onclick="openCancelledOrder('${o.id}')"><div class="time">${o.time||'—'}</div><div><div class="city">${escapeHtml(o.city)}</div><div class="client">${escapeHtml(o.name)} · ${escapeHtml(o.plate)} · ${escapeHtml(o.cancellationReason || 'בוטל על ידי הלקוח')}</div></div><div class="status rejected">בוטל</div></button>`).join('');
+}
+
+
+function normalizePhone(phone){return String(phone||'').replace(/\D/g,'').replace(/^9720/,'972').replace(/^0/,'972')}
+function displayPhone(phone){const p=String(phone||'');return p || '—'}
+function chatInitial(name,phone){return (String(name||'').trim()[0] || String(phone||'').replace(/\D/g,'')[0] || 'ש').toUpperCase()}
+function chatTime(value){try{let d=value?.toDate?value.toDate():(value?new Date(value):null);if(!d||isNaN(d))return '';return d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});}catch(e){return ''}}
+function chatDateTime(value){try{let d=value?.toDate?value.toDate():(value?new Date(value):null);if(!d||isNaN(d))return '';return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});}catch(e){return ''}}
+function conversationDocId(phone){return normalizePhone(phone) || String(phone||'unknown').replace(/[^a-zA-Z0-9_-]/g,'_')}
+function conversationsCollection(){return getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('whatsappConversations')}
+function messagesCollection(chatId){return conversationsCollection().doc(chatId).collection('messages')}
+function linkedOrderForChat(chat){const phone=normalizePhone(chat.phone||chat.customerPhone||chat.from);const plate=String(chat.plate||'').replace(/\D/g,'');return orders.find(o=>normalizePhone(o.phone)===phone && (!plate || String(o.plate||'').replace(/\D/g,'')===plate)) || orders.find(o=>normalizePhone(o.phone)===phone) || null}
+function normalizeWhatsappChat(doc){const d=doc.data()||{};const linked=linkedOrderForChat(d)||{};return {id:doc.id,name:d.name||d.customerName||linked.name||d.profileName||displayPhone(d.phone||d.from),phone:d.phone||d.customerPhone||d.from||linked.phone||'',plate:d.plate||linked.plate||'',orderId:d.orderId||d.orderCode||linked.orderCode||linked.orderId||'',status:d.status||linked.status||linked.rawStatus||'',lastMessage:d.lastMessage||d.lastText||'',lastAt:d.lastAt||d.updatedAt||d.createdAt||null,unread:Number(d.unread||d.unreadCount||0),needsCare:!!d.needsCare,raw:d}}
+function normalizeWhatsappMessage(doc){const d=doc.data()||{};return {id:doc.id,direction:d.direction||d.type||(d.fromCustomer?'in':'out'),text:d.text||d.body||d.message||d.caption||d.preview||'',createdAt:d.createdAt||d.timestamp||d.sentAt||d.whatsappTimestamp||null,kind:d.kind||d.messageType||d.type||'text',fileName:d.fileName||d.filename||d.documentName||'',url:d.url||d.mediaUrl||d.documentUrl||'',mediaId:d.mediaId||'',mimeType:d.mimeType||d.contentType||'',latitude:d.latitude||null,longitude:d.longitude||null,locationName:d.locationName||'',locationAddress:d.locationAddress||'',status:d.status||'',source:d.source||'',orderId:d.orderId||d.orderCode||'',waMessageId:d.waMessageId||'',error:d.error||''}}
+function listenToWhatsappChats(){if(unsubscribeWhatsappChats)return;try{unsubscribeWhatsappChats=conversationsCollection().orderBy('lastAt','desc').onSnapshot(snap=>{whatsappChats=snap.docs.map(normalizeWhatsappChat);if(!activeChatId && whatsappChats.length){activeChatId=whatsappChats[0].id;listenToWhatsappMessages(activeChatId);}renderWhatsappChats();updateBadges();},err=>{console.error('whatsapp_chats_failed',err);const list=$('#chatsList');if(list)list.innerHTML='<div class="empty-state">לא הצלחנו לטעון שיחות מ-Firebase</div>';});}catch(err){console.error(err);}}
+function listenToWhatsappMessages(chatId){if(!chatId)return;if(unsubscribeWhatsappMessages)unsubscribeWhatsappMessages();try{unsubscribeWhatsappMessages=messagesCollection(chatId).orderBy('createdAt','asc').onSnapshot(snap=>{whatsappMessages[chatId]=snap.docs.map(normalizeWhatsappMessage);renderActiveWhatsappChat();},err=>{console.error('whatsapp_messages_failed',err);});}catch(err){console.error(err);}}
+function filteredWhatsappChats(){const q=($('#chatsSearchInput')?.value||'').trim().toLowerCase();if(!q)return whatsappChats;return whatsappChats.filter(c=>[c.name,c.phone,c.plate,c.orderId,c.lastMessage].some(v=>String(v||'').toLowerCase().includes(q)));}
+function renderWhatsappChats(){const listEl=$('#chatsList');if(!listEl)return;const list=filteredWhatsappChats();$('#chatsCountText').textContent=`${list.length} שיחות`;if(!list.length){listEl.innerHTML='<div class="empty-state">אין שיחות עדיין</div>';renderActiveWhatsappChat();return;}listEl.innerHTML=list.map(c=>`<button class="chat-client-row ${c.id===activeChatId?'active':''}" onclick="openWhatsappChat('${escapeHtml(c.id)}')"><div class="chat-avatar">${escapeHtml(chatInitial(c.name,c.phone))}</div><div style="min-width:0"><div class="chat-row-top"><span class="chat-row-name">${escapeHtml(c.name||displayPhone(c.phone))}</span><span class="chat-row-time">${escapeHtml(chatTime(c.lastAt))}</span></div><div class="chat-row-bottom"><span class="chat-row-last">${escapeHtml(c.lastMessage||'אין הודעות עדיין')}</span>${c.unread?`<span class="chat-unread">${c.unread>99?'99+':c.unread}</span>`:''}</div></div></button>`).join('');renderActiveWhatsappChat();}
+function openWhatsappChat(id){closeChatOrderDetails();activeChatId=id;$('#chatsCard')?.classList.add('chat-open');listenToWhatsappMessages(id);markWhatsappChatRead(id);renderWhatsappChats();}
+function closeMobileChat(){$('#chatsCard')?.classList.remove('chat-open')}
+async function markWhatsappChatRead(id){try{const c=whatsappChats.find(x=>x.id===id);if(c&&c.unread)await conversationsCollection().doc(id).set({unread:0,unreadCount:0},{merge:true});}catch(err){console.error('mark_read_failed',err)}}
+function whatsappMediaUrl(m, linkedOrder=null){
+  if(m.url)return m.url;
+  if(isClientDocumentUploadMessage(m) && linkedOrder && Array.isArray(linkedOrder.documents)){
+    const extraDocs = linkedOrder.documents.filter(d => d && d.url && (d.source === 'מסמך נוסף' || d.source === 'הועלה ע״י לקוח' || String(d.label||'').includes('מסמך נוסף')));
+    const doc = extraDocs[extraDocs.length - 1] || linkedOrder.documents.filter(d => d && d.url).slice(-1)[0];
+    if(doc && doc.url) return doc.url;
+  }
+  if(!m.mediaId)return '';
+  const name=encodeURIComponent(m.fileName||'whatsapp-media');
+  return `https://us-central1-gal-shinua-system.cloudfunctions.net/whatsappMedia?mediaId=${encodeURIComponent(m.mediaId)}&filename=${name}`;
+}
+function isClientDocumentUploadMessage(m){
+  const txt = String(m?.text || '').trim();
+  return String(m?.source || '') === 'client_document_upload' || txt.includes('הלקוח העלה מסמך נוסף') || txt.includes('מסמך חדש');
+}
+function whatsappMapUrl(m){if(!m.latitude||!m.longitude)return '';return `https://waze.com/ul?ll=${encodeURIComponent(m.latitude+','+m.longitude)}&navigate=yes`;}
+function whatsappMessageContent(m, linkedOrder=null){
+  const kind=String(m.kind||'text').toLowerCase();
+  const text=escapeHtml(isClientDocumentUploadMessage(m) ? 'מסמך חדש' : (m.text||''));
+  const media=whatsappMediaUrl(m, linkedOrder);
+  if(kind==='image' && media){return `<a class="chat-media-link" href="${media}" target="_blank" rel="noopener">📷 תמונה${m.text?`<br><span>${text}</span>`:''}</a>`;}
+  if(kind==='video' && media){return `<a class="chat-media-link" href="${media}" target="_blank" rel="noopener">🎥 וידאו${m.text?`<br><span>${text}</span>`:''}</a>`;}
+  if((kind==='audio'||kind==='voice') && media){return `<a class="chat-media-link" href="${media}" target="_blank" rel="noopener">🎙️ הודעה קולית</a>`;}
+  if((kind==='document' || isClientDocumentUploadMessage(m)) && media){return `<a class="chat-media-link" href="${media}" target="_blank" rel="noopener">📎 ${text || 'מסמך חדש'}</a>`;}
+  if(kind==='sticker' && media){return `<a class="chat-media-link" href="${media}" target="_blank" rel="noopener">מדבקה</a>`;}
+  if(kind==='location'){
+    const map=whatsappMapUrl(m);
+    const label=text || escapeHtml([m.locationName,m.locationAddress].filter(Boolean).join(' · ') || 'מיקום');
+    return map ? `<a class="chat-media-link" href="${map}" target="_blank" rel="noopener">📍 ${label}</a>` : `📍 ${label}`;
+  }
+  if(kind==='template')return `📩 ${text || escapeHtml(m.templateName||'הודעת מערכת')}`;
+  if(kind==='error')return `⚠️ ${text || escapeHtml(m.error||'שגיאת וואטסאפ')}`;
+  return text || escapeHtml(m.fileName||m.preview||'הודעה');
+}
+
+function chatDocSvg(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>';}
+function renderChatOrderDetailDocs(o){
+  const docs=(o && o.documents) ? o.documents.filter(d=>d && d.url) : [];
+  const mainKeys=['license','insurance','id'];
+  const mainDocs=mainKeys.map(key=>docs.find(d=>d.key===key)).filter(Boolean);
+  const fallback=docs.filter(d=>!mainDocs.includes(d)).slice(0, Math.max(0, 3-mainDocs.length));
+  const firstThree=[...mainDocs, ...fallback].slice(0,3);
+  const used=new Set(firstThree);
+  const extra=docs.filter(d=>!used.has(d));
+  if(!firstThree.length && !extra.length) return '<span>אין מסמכים</span>';
+  const icon=chatDocSvg();
+  const regular=firstThree.map(d=>`<a class="chat-order-detail-doc" href="${escapeHtml(d.url)}" target="_blank" rel="noopener" title="${escapeHtml(d.label||d.name||'מסמך')}" aria-label="פתח ${escapeHtml(d.label||d.name||'מסמך')}">${icon}</a>`).join('');
+  const emptySlots=Array.from({length:Math.max(0,3-firstThree.length)},()=>`<span class="chat-order-detail-doc" aria-hidden="true">${icon}</span>`).join('');
+  const extraBtn=extra.length ? `<button class="chat-order-detail-extra-doc active" type="button" onclick="openChatExtraDocs('${escapeHtml(o.id)}')" title="${escapeHtml(extra.length+' מסמכים נוספים')}" aria-label="פתח מסמכים נוספים">${icon}<span class="badge">${extra.length}</span></button>` : `<span class="chat-order-detail-extra-doc" title="אין מסמכים נוספים" aria-hidden="true">${icon}</span>`;
+  return `<div class="chat-order-detail-docs">${regular}${emptySlots}${extraBtn}</div>`;
+}
+function chatExtraDocs(o){
+  const docs=(o && o.documents) ? o.documents.filter(d=>d && d.url) : [];
+  const mainKeys=['license','insurance','id'];
+  const mainDocs=mainKeys.map(key=>docs.find(d=>d.key===key)).filter(Boolean);
+  const fallback=docs.filter(d=>!mainDocs.includes(d)).slice(0, Math.max(0, 3-mainDocs.length));
+  const firstThree=[...mainDocs, ...fallback].slice(0,3);
+  const used=new Set(firstThree);
+  return docs.filter(d=>!used.has(d));
+}
+function openChatExtraDocs(id){
+  const o=orders.find(x=>x.id===id);
+  const panel=$('#chatOrderDetailsPanel');
+  if(!panel || !o)return;
+  const extra=chatExtraDocs(o);
+  const icon=chatDocSvg();
+  panel.innerHTML=`<div class="chat-order-details-head"><span>מסמכים נוספים</span><button class="chat-order-details-close" onclick="openChatOrderDetails('${escapeHtml(id)}')" aria-label="חזור">×</button></div><div class="chat-order-details-body"><div class="chat-order-detail-row"><div class="chat-order-detail-label">מסמכים</div><div class="chat-order-detail-value">${extra.length?extra.map((d,i)=>`<a class="chat-order-detail-extra-link" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">${icon}<span>${escapeHtml(d.label||d.name||('מסמך נוסף '+(i+1)))}</span></a>`).join(''):'אין מסמכים נוספים'}</div></div></div>`;
+  panel.classList.add('active');
+}
+function openChatOrderDetails(id){
+  const o=orders.find(x=>x.id===id);
+  const panel=$('#chatOrderDetailsPanel');
+  if(!panel || !o) return;
+  const amount=o.amount?`₪${o.amount}`:(o.price||'—');
+  panel.innerHTML=`<div class="chat-order-details-head"><span>פרטי הזמנה</span><button class="chat-order-details-close" onclick="closeChatOrderDetails()" aria-label="סגור">×</button></div><div class="chat-order-details-body"><div class="chat-order-detail-row"><div class="chat-order-detail-label">לקוח</div><div class="chat-order-detail-value">${escapeHtml([o.name,o.phone].filter(Boolean).join(' · ')||'—')}</div></div><div class="chat-order-detail-row"><div class="chat-order-detail-label">מועד</div><div class="chat-order-detail-value ltr">${escapeHtml([o.date?heDate(o.date,{day:'2-digit',month:'2-digit',year:'numeric'}):'',o.time||''].filter(Boolean).join(' · ')||'—')}</div></div><div class="chat-order-detail-row"><div class="chat-order-detail-label">כתובת</div><div class="chat-order-detail-value">${escapeHtml(o.address||'—')}</div></div><div class="chat-order-detail-row"><div class="chat-order-detail-label">מסמכים</div><div class="chat-order-detail-value">${renderChatOrderDetailDocs(o)}</div></div><div class="chat-order-detail-money"><span>לתשלום</span><b>${escapeHtml(amount)}</b></div></div>`;
+  panel.classList.add('active');
+  $('#chatsCard')?.classList.add('chat-order-details-open');
+}
+function closeChatOrderDetails(){
+  const panel=$('#chatOrderDetailsPanel');
+  if(panel){panel.classList.remove('active');panel.innerHTML='';}
+  $('#chatsCard')?.classList.remove('chat-order-details-open');
+}
+
+function renderActiveWhatsappChat(){const chat=whatsappChats.find(c=>c.id===activeChatId);const box=$('#activeChatMessages');if(!box)return;if(!chat){closeChatOrderDetails();$('#activeChatName').textContent='בחר שיחה';$('#activeChatMeta').textContent='הודעות נכנסות מהוואטסאפ יופיעו כאן';$('#activeChatAvatar').textContent='ש';const activeChatOrderStrip=$('#activeChatOrderStrip');if(activeChatOrderStrip)activeChatOrderStrip.innerHTML='';const orderBtn=$('#activeChatCall');if(orderBtn){orderBtn.classList.add('hidden');orderBtn.onclick=null;}box.innerHTML='<div class="chat-empty">בחר שיחה מהרשימה</div>';return;}const linked=linkedOrderForChat(chat);$('#activeChatName').textContent=chat.name||displayPhone(chat.phone);$('#activeChatMeta').textContent=[displayPhone(chat.phone),(chat.plate||linked?.plate)?formatPlate(chat.plate||linked.plate):'',labelFromRawStatus(chat.status||linked?.rawStatus||linked?.status||'')].filter(Boolean).join(' · ');$('#activeChatAvatar').textContent=chatInitial(chat.name,chat.phone);const orderBtn=$('#activeChatCall');if(orderBtn&&linked){orderBtn.textContent='📄';orderBtn.title='פרטי הזמנה';orderBtn.setAttribute('aria-label','פרטי הזמנה');orderBtn.onclick=()=>openChatOrderDetails(linked.id);orderBtn.classList.remove('hidden')}else if(orderBtn){orderBtn.classList.add('hidden');orderBtn.onclick=null;}const activeChatOrderStrip=$('#activeChatOrderStrip');if(activeChatOrderStrip)activeChatOrderStrip.innerHTML=[chat.status||linked?.status||linked?.rawStatus?`<span class="chat-pill status">${escapeHtml(labelFromRawStatus(chat.status||linked.rawStatus||linked.status))}</span>`:'',linked?.date?`<span class="chat-pill">${escapeHtml(heDate(linked.date,{day:'2-digit',month:'2-digit'}))} · ${escapeHtml(linked.time||'')}</span>`:'',linked?.driverId?`<span class="chat-pill">נהג: ${escapeHtml(driverNameById(linked.driverId))}</span>`:'',linked?.amount?`<span class="chat-pill">₪${escapeHtml(linked.amount)}</span>`:''].filter(Boolean).join('');const msgs=whatsappMessages[activeChatId]||[];if(!msgs.length){box.innerHTML='<div class="chat-empty">אין הודעות בשיחה הזו עדיין</div>';return;}box.innerHTML='<div class="chat-day">היסטוריית שיחה</div>'+msgs.map(m=>{const docUpload=isClientDocumentUploadMessage(m);const dir=docUpload?'in':((m.direction==='out'||m.direction==='outbound'||m.direction==='admin')?'out':(m.direction==='system'?'system':'in'));const status=m.status==='failed'?'לא נשלח':(m.status==='queued'?'ממתין לשליחה':(m.status||''));return `<div class="chat-msg ${dir}">${whatsappMessageContent(m, linked)}<small>${escapeHtml(chatTime(m.createdAt) || status || '')}</small></div>`}).join('');box.scrollTop=box.scrollHeight;}
+function setQuickReply(text){const input=$('#chatReplyInput');if(input){input.value=text;input.focus();}}
+async function sendWhatsappReply(){const chat=whatsappChats.find(c=>c.id===activeChatId);const input=$('#chatReplyInput');const text=(input?.value||'').trim();if(!chat||!text)return;try{const nowField=firebase.firestore.FieldValue.serverTimestamp();const msgRef=messagesCollection(chat.id).doc();await msgRef.set({direction:'out',kind:'text',text,createdAt:nowField,updatedAt:nowField,status:'queued',source:'admin'});await conversationsCollection().doc(chat.id).set({phone:chat.phone,name:chat.name,lastMessage:text,lastAt:nowField,updatedAt:nowField,unread:0,unreadCount:0},{merge:true});await getFirestoreDb().collection('businesses').doc(BUSINESS_ID).collection('messageRequests').add({type:'free_text',channel:'whatsapp',to:chat.phone,phone:chat.phone,name:chat.name,text,conversationId:chat.id,localMessageId:msgRef.id,status:'queued',createdAt:nowField});input.value='';}catch(err){console.error('send_whatsapp_reply_failed',err);alert('לא הצלחנו לשלוח הודעה. ודא שפונקציית הוואטסאפ מחוברת ל-messageRequests.');}}
+
+listenToDrivers();
+renderHeader();
+  </script>
+</body>
+</html>
