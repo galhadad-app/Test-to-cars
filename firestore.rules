@@ -5,37 +5,39 @@ service cloud.firestore {
 
     match /businesses/{businessId}/orders/{orderId} {
       allow read: if true;
-      allow create: if businessId == 'shinua';
-      allow update: if businessId == 'shinua';
-      allow delete: if businessId == 'shinua';
+      allow create, update, delete: if businessId == 'shinua';
+
+      match /whatsappMessages/{messageId} {
+        allow read, create, update, delete: if businessId == 'shinua';
+      }
+    }
+
+    match /businesses/{businessId}/drivers/{driverId} {
+      allow read, create, update, delete: if businessId == 'shinua';
     }
 
     match /businesses/{businessId}/messageRequests/{requestId} {
-      allow read: if businessId == 'shinua';
-      allow create: if businessId == 'shinua';
-      allow update: if businessId == 'shinua';
-      allow delete: if businessId == 'shinua';
+      allow read, create, update, delete: if businessId == 'shinua';
     }
 
     match /businesses/{businessId}/whatsappConversations/{conversationId} {
-      allow read: if businessId == 'shinua';
-      allow create: if businessId == 'shinua';
-      allow update: if businessId == 'shinua';
-      allow delete: if businessId == 'shinua';
+      allow read, create, update, delete: if businessId == 'shinua';
 
       match /messages/{messageId} {
-        allow read: if businessId == 'shinua';
-        allow create: if businessId == 'shinua';
-        allow update: if businessId == 'shinua';
-        allow delete: if businessId == 'shinua';
+        allow read, create, update, delete: if businessId == 'shinua';
       }
 
       match /statusEvents/{eventId} {
-        allow read: if businessId == 'shinua';
-        allow create: if businessId == 'shinua';
-        allow update: if businessId == 'shinua';
-        allow delete: if businessId == 'shinua';
+        allow read, create, update, delete: if businessId == 'shinua';
       }
+    }
+
+    match /businesses/{businessId}/settings/{settingId} {
+      allow read, create, update, delete: if businessId == 'shinua';
+    }
+
+    match /businesses/{businessId}/pushDevices/{deviceId} {
+      allow read, create, update, delete: if businessId == 'shinua';
     }
 
     match /{document=**} {
